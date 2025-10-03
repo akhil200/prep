@@ -1,0 +1,60 @@
+Implement a system to track the popularity of content based on user interactions (thumbs up or thumbs down). Your task is to design an interface called ContentPopularity with the following methods:
+
+1. increasePopularity(contentId: int) -> None: Increases the popularity of the specified content ID by one (representing a thumbs up).
+
+2. decreasePopularity(contentId: int) -> None: Decreases the popularity of the specified content ID by one (representing a thumbs down). 
+
+3. mostPopular() -> int: Returns the content ID with the highest popularity. If there are ties, return any one of them. -1 if no content.
+
+Approach 1-:
+Sorted doubly linked list based on popularity of the content.
+A->B->C->D->E
+A- least popular.
+E- most popular.
+
+unordered_map<contentID,Node*> mp1;
+struct Node{
+    Node* prev;
+    Node* next;
+    int contentId;
+}
+int maxFreq;
+unordered_map<contentID,freq> mp2;
+unordered_map<freq,set<contentids>> mp3;
+
+Function1 ->
+increasePopularity
+mp2,mp3, maxFreq
+if maxFreq updated
+
+else
+
+
+decreasePopularity
+mp2,mp3,maxFreq
+if maxFreq updated
+
+else
+
+
+Challenges - O(1) op for maintaining monotonic dequeue
+
+
+
+Approach 2 
+
+Doubly linked list of frequencies and their keys sorted by frequency.
+struct Node{
+    Node* prev;
+    Node* next;
+    int freq;
+    unordered_set<int> keys;
+}
+unordered_map<int,Node*> mp;
+Node* head;
+Node* tail;
+
+
+increasePopularity
+
+

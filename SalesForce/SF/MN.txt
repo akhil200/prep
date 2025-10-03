@@ -1,0 +1,56 @@
+Techno-Managerial
+Scale a service to handle double load.
+General Behavioral Questions.
+
+---
+1. Discussion around prior experience and past projects. 
+2. Was asked to walkthrough the architecture of one of the complex projects worked so far. Questions around the design decisions made, cost consideration etc.
+3. Questions around the execution strategy of a project that requires collaboration. Strategy to get things prioritized with stakeholders etc.
+
+---
+This was an in office face to face round with Hiring Manager.
+The HM was a delight to talk to and made me very confirtable with him, he was very polite and a good listener.
+
+Deep dive on a project you have worked on, what component you own and how did you implement that.
+How do you get your Design doc approved
+What are the tools, language and infra you used for the project.
+What were the most challenging part of your project
+If you have to do it all over again how you do your project, of you don't have any restriction of using Azure cloud and free to use open source.
+Talked about testing strategies and migration strategies of the feature making sure the existing feature would not break
+Rollback strategies and Monitoring dashboards and alerts.
+Some standard behavioural questions:
+
+How did you resolve confict in your workplace?
+How do you handle on-call issues with example
+How do you convince your seniors and managers for a work related confict.
+---
+HM round :-  Surprisingly this round also had a DSA problem which was same as 894. All Possible Full Binary Trees, have never seen before so messed up a bit, follow up problem was to return the total number of unique combinations. Then came the CV deep dive, panel had one IC and one HM. Almost all of the technical answers that I gave was invalidated by the IC, and it seemed to me as if HM had quite less technical knowledge since they were totally relying on IC's feedback, they asked some behavioral questions on SDLC, agile as well which was answered correctly and HM seemed satisfied with my answers, but dealing with that IC was a nightmare since he was quite specific regarding the answers that he wanted to hear.
+The appln is still stuck with interview committee but the initial feedback is negative for the last round.
+
+---
+Round 4: (Manager Round) (1hr) (3rd week of April)
+
+Got a Call from HR, and she told, u got mixed reviews from past manager round, but very postive response from DSA round. So she went ahead and scheduled another manager road. He started with current project and how did u designed the system and Again He asked lot of Behavioral and culture fit questions.
+
+---
+Round 3: HM round
+Discussion about current project, system design concepts, a couple of behavioural questions
+
+Round 4: Round with the Director
+Discussion about the current project, a lot of behavioural questions and discussion about concepts related to asynchronous jobs, debugging issues, optimization and scaling techniques.
+---
+Coding :
+Given a list of directed edges[ui, vi] and a list of queries[ai, bi] , return a list of integers, where each element is the number of hops to reach from ai to bi
+Given two strings s1 and s2, which contain alphabets and # (where # indicates a backspace), return true if s1 = s2 after applying all backspaces, false otherwise.
+---
+Manager round: The Manager was a delight to talk to, it was mostly conversational and it was one of the best managerial rounds I got to be a part of.
+First, he asked me given you worked at two big corporations, Amazon and Microsoft, what is the major difference in the two that you have learnt. (I quoted the agility and customer obsession at Amazon vs the caution and Robustness at Micrososft).
+Instead of directly asking questions from my previous experience(which I was mostly prepared for), the interviwer asked me what is the problem I liked from my previous rounds. I said the parking lot one, as it made me think of a lot of constraints.
+He started off from here, put various constraints on the app and asked me questions along the following lines:
+Given what you have earlier queoted (customer obsession vs Robustness), how should we modify our application along these two lines, what tradeoffs do we make, and why.
+What would be important for you, your customer, or the customers customer.
+Different failure handling and detection Mechanisms.
+An instance in my career where I knew nothing about a system but had to debug a high sev incident, what were the steps taken.
+There was a shadow interviewer, he made me simulate two cases with her :
+There is an upcoming launch and we discover something is broken, the other team owns it. Walk me through the process of error discovery, identifying the right owner and fixing the issue before the big launch tomorrow.
+If we have to co-develop an app with help from partner team, what are the things you'd do to ensure faster delivery (he was looking for answer from a tech perspective and not process perspective).

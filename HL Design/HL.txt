@@ -1,0 +1,110 @@
+HL
+Question 
+Alexa is already serving millions of users worldwide. Alexa+ is launched, which is a new premium tier. This is going to be rolled out in a phased manner.
+Design a service for managing this eligibility check.
+At first, the criteria will be,
+	1. Prime members
+	2. Alexa customers with certain device type (devices with displays) and so on.
+
+Discussion.
+1M customers having Alexa.
+New version of Alexa - Alexa +. 
+customer have eligibilities to use Alexa+
+we want to add the customer in phase wise manner -
+customer base will be changing, 
+Device type 
+manage eligibility check.
+
+
+Entities - User, Device, Criterias(2 to start with , added along the way once in a while),
+
+
+Task1-:
+Gather the data for DB - User,Device based on external service.
+fetch the Data related to the prime membership.
+--Store the data as well in DB.
+
+Service on top of it to manage this eligibilty of customers. 
+
+OUT OF SCOPE - AUTH, ROLL OUT.
+
+Flow - 
+Customer requested for extra features.
+will have to determine the features is part of alexa+ -S.
+
+System will determine.
+
+
+Eligbility check Service 
+inputs - customer, device data, request raised by customer.
+
+Run its own execution engine and figure out if customer is eligible based on criterias 
+then output - eligibility flag - yes or no.
+
+fetch data via external service  api calls - real time.
+User name ,device name,Device type, user id.
+
+Device - name, 
+service calls not feasible since rate limiting by external.
+
+Alternative - 
+APIs - fetch the data from their system and push it to Inmemory DB - Cache evicted after 7days. 
+range can be configured based on customer request parameters. 
+1000 devices - roll out only to 100 type of devices.
+
+request comes to eligibility Service - User,device,list of devices.
+
+ 
+body:
+{customer_id,
+device type/model
+}
+
+headers: auth outside scope.
+
+response - {
+flag - true/false.}
+
+Implementation details;
+
+Check Criteria-:
+prime - via api call - throttling.
+
+2nd criteria - allowed device type.
+
+config for next set of rolled devices in Redis - input from business.
+call to that config. 
+
+
+
+Background service to populate the cache data = 
+Customer, prime Membership flag.
+fill in the cache.
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+

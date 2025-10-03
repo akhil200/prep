@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/SalesForce/LLD/BMSMera/BMSMera.iml" filepath="$PROJECT_DIR$/SalesForce/LLD/BMSMera/BMSMera.iml" />
+      <module fileurl="file://$PROJECT_DIR$/SalesForce/LLD/ParkingLot/ParkingLot.iml" filepath="$PROJECT_DIR$/SalesForce/LLD/ParkingLot/ParkingLot.iml" />
+      <module fileurl="file://$PROJECT_DIR$/SalesForce/LLD/YouTubeNotifications/YouTubeNotifications.iml" filepath="$PROJECT_DIR$/SalesForce/LLD/YouTubeNotifications/YouTubeNotifications.iml" />
+      <module fileurl="file://$PROJECT_DIR$/conceptandcoding.iml" filepath="$PROJECT_DIR$/conceptandcoding.iml" />
+    </modules>
+  </component>
+</project>

@@ -1,0 +1,132 @@
+import java.io.*;
+import java.util.*;
+import java.text.*;
+import java.math.*;
+import java.util.regex.*;
+
+public class Solution {
+
+    private static int countCourt=1;
+    public List<Court> assignCourts(List<BookingRecord> bookingRecords, int bufferTime, int numberOfBookingsForMaint){
+        Queue<QueuePair> bookingQueue=new LinkedList<>();
+        HashSet<Court> set=new HashSet<>();
+
+        int lengthBooking = bookingRecords.size();
+        Collections.sort(bookingRecords,(a,b)->a.finish_time-b.finish_time);
+
+        for(BookingRecord bRecord: bookingRecords){
+            if(bookingQueue.size()!=0 && bookingQueue.peek().last_finish_time<=bRecord.start_time){
+                QueuePair popedQueuePair = bookingQueue.poll();
+                Court courtPop= popedQueuePair.courtI;
+                courtPop.bookings.add(bRecord);
+                int endTime = bRecord.finish_time;
+                while((courtPop.bookings.size()-courtPop.lastMaintainceBookingIndex)>=numberOfBookingsForMaint-1){
+                    courtPop.lastMaintainceBookingIndex=courtPop.bookings.size()-1;
+                    endTime = bRecord.finish_time+bufferTime;
+                    bookingQueue.add(new QueuePair(courtPop, endTime));
+                    courtPop=bookingQueue.poll().courtI;
+                }
+
+
+
+            }else{
+                Court newCourt=new Court(countCourt++);
+                newCourt.bookings=new ArrayList<>();
+                newCourt.bookings.add(bRecord);
+                set.add(newCourt);
+                int endTime = bRecord.finish_time;
+                if(newCourt.bookings.size()>=numberOfBookingsForMaint-1){
+                    endTime = bRecord.finish_time+bufferTime;
+                }
+                bookingQueue.add(new QueuePair(newCourt, endTime));
+            }
+        }
+        return new ArrayList<>(set);
+
+    }
+
+    public static void main(String[] args) {
+
+        Solution tennisBooking=new Solution();
+        List<BookingRecord> bookingRecords=new ArrayList<>();
+
+
+        bookingRecords.add(new BookingRecord(1,4,10));
+        bookingRecords.add(new BookingRecord(2,5,7));
+        bookingRecords.add(new BookingRecord(3,6,9));
+        bookingRecords.add(new BookingRecord(4,10,11));
+        bookingRecords.add(new BookingRecord(5,1,4));
+
+
+
+        List<Court> courts = tennisBooking.assignCourts(bookingRecords,2);
+        for(Court c: courts){
+            System.out.println("Court ID " + c.id);
+            for(BookingRecord br: c.bookings){
+                System.out.println("Booking ID " +br.id);
+                System.out.println("Booking ID start " +br.start_time);
+                System.out.println("Booking ID end " +br.finish_time);
+            }
+
+            System.out.println("SINGLE COURT END");
+        }
+
+        // System.out.println(sum);
+    }
+}
+
+
+class BookingRecord{
+  int id ; // ID of the booking.
+  int start_time;
+  int finish_time;
+  BookingRecord(int id, int start, int end){
+    this.id=id;
+    this.start_time=start;
+    this.finish_time=end;
+  }
+}
+
+class QueuePair{
+   Court courtI; // ID of the court.
+   int last_finish_time;
+   QueuePair(Court courtI, int last_finish_time){
+        this.courtI=courtI;
+        this.last_finish_time=last_finish_time;
+   }
+}
+
+class Court{
+   int id; // ID of the court.
+   List<BookingRecord>  bookings;
+   int lastMaintainceBookingIndex;
+   Court(int id){
+        this.id=id;
+        this.lastMaintainceBookingIndex=-1;
+   }
+}
+
+// sort bookingrecords on finish_time
+// HashSet<Court>
+// Queue<<Court,finish_time>>
+// satrt time as inclusive and start time as exclusive.
+
+
+
+//class BookingRecord:
+//   id: int // ID of the booking.
+//   start_time: int
+//   finish_time: int
+
+// List<Court> assignCourts(List<BookingRecord> bookingRecords)
+
+//class Court:
+//   id: int // ID of the court.
+//   bookings: List<BookingRecords>  // The list of bookings occupying this court.
+
+// [ 4, 10] 2
+// [ 5, 7] 1
+// [ 6, 9] 3
+// [ 10, 11] 1
+// [1,4] 1
+

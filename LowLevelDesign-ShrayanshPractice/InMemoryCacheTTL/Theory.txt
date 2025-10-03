@@ -1,0 +1,112 @@
+List functional requirements for low level design of in memory key value store with TTL/expiration for mid level software engineer at Microsoft.
+Identify and model the entities and identify the relationships b/w them.Create a UML class diagram in PlantUML format following SOLID principles and OOP concepts.Explain the need/significance of relationship b/w 2 entites.
+Add service layer to the above design, Discuss flows on uber level, i.e, how functionalities will be achieved by the system mentioning the key challenges and how to address those, Discuss the approaches and tradeoffs,Handle failure and edge scenarios.Write Java code following SOLID principles 
+Discuss follow up questions.
+
+
+
+FRs
+1. **Basic Key-Value Operations**
+
+   * `put(key, value, ttl)` – Insert or update a key with value and optional time-to-live (TTL).
+   * `get(key)` – Retrieve the value for a given key, if it exists and is not expired.
+   * `delete(key)` – Remove a key explicitly before TTL.
+
+key and value are generic
+
+2. **Expiration Handling**
+
+   * Keys should automatically expire after their TTL has passed.
+   * Expired keys should not be returned by `get`.
+   * Expired keys should eventually be removed to free memory (active cleanup or lazy deletion).
+
+Eviction Policy??
+Concurrency - Thread Safe.
+O(1) operations
+
+Questions - size of keys and values, value can be list,set,string etc.
+
+
+
+
+Entities
+
+Cache<K,V> (interface) — public API: get/put/delete/exists/touch.
+
+InMemoryCache<K,V> — concrete impl; holds a Map<K, CacheEntry<V>>, enforces TTL lazily on access.
+
+CacheEntry<V> — value + expireAtMillis.
+
+Clock (interface) and SystemClock — small seam for testability; you can drop this if you want absolute minimum.
+
+@startuml
+skinparam classAttributeIconSize 0
+skinparam packageStyle rect
+
+package "api" {
+  interface Cache<K, V> {
+    +V get(K key)                   ' returns null if not found/expired
+    +void put(K key, V value, long ttlMillis)  ' ttlMillis may be null/<=0 for no TTL
+    +boolean delete(K key)
+    +boolean exists(K key)          ' check without returning value
+    +boolean touch(K key, long ttlMillis)  ' reset TTL; false if absent/expired
+  }
+}
+
+package "core" {
+  class InMemoryCache<K, V> implements Cache {
+    -java.util.Map<K, CacheEntry<V>> store
+    -Clock clock
+    -long defaultTtlMillis
+    +InMemoryCache(long defaultTtlMillis, Clock clock)
+    +V get(K key)
+    +void put(K key, V value, long ttlMillis)
+    +boolean delete(K key)
+    +boolean exists(K key)
+    +boolean touch(K key, long ttlMillis)
+    -boolean isExpired(CacheEntry<V> e, long now)
+    -long computeExpireAt(long now, long ttlMillis)
+  }
+
+  class CacheEntry<V> {
+    -V value
+    -Long expireAtMillis   ' null or <=0 means no expiry
+    +V value()
+    +Long expireAtMillis()
+  }
+}
+
+package "time" {
+  interface Clock {
+    +long nowMillis()
+  }
+  class SystemClock implements Clock {
+    +long nowMillis()
+  }
+}
+
+' ===== Relationships =====
+InMemoryCache ..|> Cache
+InMemoryCache *-- CacheEntry
+InMemoryCache o-- Clock
+SystemClock ..|> Clock
+
+' ===== Notes =====
+note right of InMemoryCache
+- Minimal design, lazy expiration only
+- TTL enforced on reads/writes:
+  * get/exists/touch: drop if expired
+  * put: computes expireAtMillis
+- Single responsibility: orchestrate map + TTL
+end note
+
+note bottom of CacheEntry
+Holds value + absolute expiry timestamp.
+No size/metrics/eviction to keep it minimal.
+end note
+
+note top of Clock
+Tiny seam for tests (inject fake clock).
+Remove if you want absolute minimum.
+end note
+@enduml

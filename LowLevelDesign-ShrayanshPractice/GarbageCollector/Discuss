@@ -1,0 +1,326 @@
+https://medium.com/double-pointer/system-design-interview-designing-a-garbage-collection-system-81a54eb1a582#:~:text=Designing%20Garbage%20Collection%20System
+
+
+Given a string containing parentheses, the goal is to remove the minimum number of invalid parentheses to make the string valid. Hint:-The solution requires efficient use of stacks or DFS.
+
+
+
+
+#include <iostream>
+#include <string>
+#include <vector>
+#include <queue>
+#include <unordered_set>
+using namespace std;
+
+// Helper to check if string is valid parentheses
+bool isValid(const string& s) {
+    int count = 0;
+    for (char c : s) {
+        if (c == '(') count++;
+        else if (c == ')') {
+            count--;
+            if (count < 0) return false;
+        }
+    }
+    return count == 0;
+}
+
+vector<string> removeInvalidParentheses(string s) {
+    vector<string> results;
+    unordered_set<string> visited;
+    queue<string> q;
+    q.push(s);
+    visited.insert(s);
+    bool found = false;
+    
+    while (!q.empty()) {
+        string curr = q.front();
+        q.pop();
+        if (isValid(curr)) {
+            results.push_back(curr);
+            found = true;
+        }
+        if (found) continue; // If at this level we've found valid, don't generate next level
+
+        for (size_t i = 0; i < curr.length(); ++i) {
+            if (curr[i] != '(' && curr[i] != ')') continue;
+            string next = curr.substr(0, i) + curr.substr(i+1);
+            if (!visited.count(next)) {
+                visited.insert(next);
+                q.push(next);
+            }
+        }
+    }
+    return results;
+}
+
+// Example usage
+int main() {
+    string s = "(a)())()";
+    vector<string> valid = removeInvalidParentheses(s);
+    for (const string& v : valid)
+        cout << v << endl; // Output: (a())() and (a)()()
+    return 0;
+}
+#include <iostream>
+#include <string>
+#include <vector>
+#include <unordered_set>
+using namespace std;
+
+// Helper to calculate minimum parentheses to remove
+void getMinRemovals(const string& s, int& rem_left, int& rem_right) {
+    for (char c : s) {
+        if (c == '(') {
+            rem_left++;
+        } else if (c == ')') {
+            if (rem_left > 0)
+                rem_left--;
+            else
+                rem_right++;
+        }
+    }
+}
+
+void dfs(const string& s, int idx, int rem_left, int rem_right, int open, string path,
+         unordered_set<string>& results) {
+    if (idx == s.length()) {
+        if (rem_left == 0 && rem_right == 0 && open == 0)
+            results.insert(path);
+        return;
+    }
+
+    char c = s[idx];
+    if (c == '(') {
+        // Option 1: Remove this '('
+        if (rem_left > 0)
+            dfs(s, idx + 1, rem_left - 1, rem_right, open, path, results);
+        // Option 2: Keep this '('
+        dfs(s, idx + 1, rem_left, rem_right, open + 1, path + '(', results);
+    } else if (c == ')') {
+        // Option 1: Remove this ')'
+        if (rem_right > 0)
+            dfs(s, idx + 1, rem_left, rem_right - 1, open, path, results);
+        // Option 2: Keep this ')', only if there is a matching '('
+        if (open > 0)
+            dfs(s, idx + 1, rem_left, rem_right, open - 1, path + ')', results);
+    } else {
+        // Not a parenthesis, always keep it
+        dfs(s, idx + 1, rem_left, rem_right, open, path + c, results);
+    }
+}
+
+vector<string> removeInvalidParentheses(string s) {
+    int rem_left = 0, rem_right = 0;
+    getMinRemovals(s, rem_left, rem_right);
+    unordered_set<string> results;
+    dfs(s, 0, rem_left, rem_right, 0, "", results);
+    return vector<string>(results.begin(), results.end());
+}
+
+// Example usage
+int main() {
+    string s = "(a)())()";
+    vector<string> valid = removeInvalidParentheses(s);
+    for (const string& v : valid)
+        cout << v << endl;
+    return 0;
+}
+
+First pass:
+
+Count how many ( and ) are unmatched (need to remove).
+
+DFS Recursion:
+
+At each character:
+
+If it’s ( or ), you have the option to remove it (if you still have to remove some).
+
+Or keep it:
+
+If (: increment open count.
+
+If ): only keep if there’s a matching open.
+
+Recurse to next character.
+
+At the end, if string is valid and removal counts are zero, add to result set.
+
+
+
+getMinRemovals: Computes how many ( and ) must be removed to possibly get a valid string.
+
+dfs: For each character, decide whether to remove or keep (if possible), track current open parenthesis count, and build the path.
+
+Base case: At the end, only add if the path is valid and all required removals are done.
+
+Deduplication: unordered_set ensures unique results.
+
+int divide(int dividend, int divisor) {
+    // 1. Handle overflow
+    if (dividend == Integer.MIN_VALUE && divisor == -1)
+        return Integer.MAX_VALUE;
+
+    // 2. Work with absolute values (use long to avoid overflow)
+    long dvd = Math.abs((long) dividend);
+    long dvs = Math.abs((long) divisor);
+    int result = 0;
+
+    // 3. Loop from high bit to low (31 down to 0)
+    for (int i = 31; i >= 0; i--) {
+       // if ((dvd >> i) >= dvs) {        // If divisor * 2^i fits in dividend
+            if((dvs*(1<<i))<=dvd){
+               dvd -= dvs << i;            // Subtract that value
+               result += 1 << i;           // Add 2^i to result
+            }
+        }
+    }
+
+    // 4. Adjust sign
+    if ((dividend > 0) ^ (divisor > 0))
+        result = -result;
+
+    // 5. Return result
+    return result;
+}
+
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ * };
+ */
+class Solution {
+public:
+    int maxSum = INT_MIN;
+
+    int maxGain(TreeNode* node) {
+        if (!node) return 0;
+
+        // Ignore negative paths by taking max with 0
+        int leftGain = max(maxGain(node->left), 0);
+        int rightGain = max(maxGain(node->right), 0);
+
+        // Current path sum through this node
+        int currentPathSum = node->val + leftGain + rightGain;
+
+        // Update global max if current path is better
+        maxSum = max(maxSum, currentPathSum);
+
+        // Return max gain if this node is part of the path (only one direction allowed)
+        return node->val + max(leftGain, rightGain);
+    }
+
+    int maxPathSum(TreeNode* root) {
+        maxGain(root);
+        return maxSum;
+    }
+};
+
+Absolutely! Here’s a **C++ greedy solution** for your interview scheduling/maximum knowledge problem. This approach is efficient, simple, and works well when `n` and `d` are moderate in size.
+
+---
+
+## **Problem Restatement**
+
+* There are `d` days.
+* There are `n` interviews.
+* Each interview `i` has:
+
+  * `start[i]`, `end[i]` (inclusive, days)
+  * `knowledge[i]` (knowledge gained if scheduled)
+* Each day, at most **`k` interviews can be scheduled**.
+* **No two interviews overlap on the same day for a person (assumed per day capacity), but interviews can overlap in time as long as day capacity is not exceeded.**
+
+**Goal:**
+Pick a subset of interviews to maximize total knowledge, **ensuring for each day, at most `k` interviews are scheduled** (overlaps are OK as long as day quota isn’t violated).
+
+---
+
+## **Greedy Approach**
+
+1. **Sort interviews by descending knowledge.**
+2. Try to schedule each interview **if** all days in its interval still have < `k` interviews assigned.
+3. Track per-day interview counts.
+
+---
+
+### **C++ Implementation**
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+struct Interview {
+    int start, end, knowledge, idx;
+};
+
+int maximizeKnowledge(int d, int n, vector<int>& start, vector<int>& end, vector<int>& knowledge, int k) {
+    vector<Interview> interviews;
+    for (int i = 0; i < n; ++i)
+        interviews.push_back({start[i], end[i], knowledge[i], i});
+    // Sort by descending knowledge
+    sort(interviews.begin(), interviews.end(), [](const Interview& a, const Interview& b) {
+        return a.knowledge > b.knowledge;
+    });
+
+    // Track for each day how many interviews are scheduled
+    vector<int> dayCount(d + 2, 0); // 1-based, days 1..d
+    int total = 0;
+    for (const Interview& iv : interviews) {
+        bool canSchedule = true;
+        for (int day = iv.start; day <= iv.end; ++day) {
+            if (dayCount[day] >= k) {
+                canSchedule = false;
+                break;
+            }
+        }
+        if (canSchedule) {
+            for (int day = iv.start; day <= iv.end; ++day)
+                dayCount[day]++;
+            total += iv.knowledge;
+        }
+    }
+    return total;
+}
+
+int main() {
+    int d = 5, n = 4, k = 2;
+    // Interview i: start[i], end[i], knowledge[i]
+    vector<int> start = {1, 2, 1, 4};
+    vector<int> end =   {3, 4, 2, 5};
+    vector<int> knowledge = {10, 20, 15, 10};
+    cout << maximizeKnowledge(d, n, start, end, knowledge, k) << endl;
+    // Output: 45
+}
+```
+
+---
+
+## **How it works:**
+
+* For each interview (starting from highest knowledge):
+
+  * Check if there’s capacity for every day it covers.
+  * If so, schedule it (increment per-day counts), add knowledge.
+* Returns the **maximum total knowledge** gained.
+
+---
+
+## **Complexity**
+
+* Time: `O(n log n + n*d)` (sorting + for each interview, check and possibly update O(d) days).
+* Space: O(n + d)
+
+---
+
+**Let me know if you need a DP solution for small n, or want the code to also output which interviews are chosen!**

@@ -1,0 +1,191 @@
+Requirements
+
+User - Login, 
+        share the location
+       request a ride - search the nearby cabs - bike,car,auto.
+       reserve the cab.
+       end the ride and make the payment.
+
+
+Driver - Show Nearby Rides,
+        Accept a Ride.
+
+
+Riders should be able to input a start location and a destination and get an estimated fare
+Riders should be able to request a ride based on the estimated fare
+Upon request, riders should be matched with a driver who is nearby and available
+Drivers should be able to accept/decline a request and navigate to pickup/drop-off
+
+Geospatial indexes to make the location searches faster.
+Implement at least the "good solution" for the ride request locking problem.
+
+System - 
+Users,Driver, Show nearby Rides,Assignemnt Strategy.
+components - 
+
+- Strategy
+
+If a ride is confirmed/booked successfully/ongoing till the ride ends, another ride should not be booked.
+
+Entities
+
+User - Driver and customer
+Driver - Vehichle,Id,Name, Location,Bool TripAssigned, acceptRide(),
+Customer - Address,id,name,Location(x,y coordinates).
+
+Ride - source location, Destination location, Assigned Driver,start time,
+       duration,cost.
+       Status - not started/Waiting,in progress,completed,cancelled.
+
+System/RideService()- driverAssignmentStrategy(),potentialRidesforDriver(),confirmRide(),
+                        startride(),endRide(), acceptpayment(),trackLocation().
+
+
+Payment Object - Payment method<Interface> implementing classes  - Card,Bank,UPI.
+
+Notification - notifyUsers()- proximity of the driver - Observer Pattern.
+
+observer - customer - update(time) 
+observable system notifyCustomer{ customer.update(wait time)} - and 
+event- driver location/proximity change.
+
+
+RideDB = Ride information.
+Driver
+    Vehichle,Id,Name, Location,Bool TripAssigned, 
+    
+    updateRide(Ride metadata){
+        // accept - acceptRide()
+        //reject  - rejectRide()
+        //ignore - ignoreRide()
+    }
+    acceptRide(){
+        RideSharingService.updateDriver(Rideid,driverid);
+    }
+    
+
+User
+    Address,id,name,Location(x,y coordinates),RideService??
+    requestRide(location,destination,vehichleType){
+        RideService.requestRide(location,destination,vehichleType)
+    }
+    updateRideConfirmation
+System
+     // system gets request, figure out potential drivers, show the request to those drivers,
+        driver accepts the ride,customer gets a notification about the ride confirmation,
+        updates regarding wait time, share the otp and start the ride, and end the ride.
+    List<Drivers>
+    List<Customers>
+    requestRide(SourceLocation,destinationLocation,vehichleType){
+        Ride ride = new Ride(.,.,.);
+        //determine price based on vehichle type = polymorphism
+        //decorator pattern for previous pending payment.
+        List<Driver> driverList=driverAssignmentStrategy();
+        for(driver:Drivers){
+            notifyDrivers(driver);
+        }
+        notifyDriver(Driver){
+            driver.updateRide(metadata);
+        }
+    }
+
+    synchronized updateDriver(Rideid,driverid){
+        // driver has accepted a ride.
+        //validate if this driver has an existing ride.
+        else 
+        return null;
+        ride.driver=driverName;
+        ride.status=Confirmed.
+        notifyCustomer(rideStatus);
+
+    }
+
+    notifyCustomer(Booking Book,Ride ride){
+        customer.updateRideStatus(rideStatus);
+    }
+
+driver finding
+// approach 1  - sort by difference of distances = customer wait time is reduced.
+//approach 2 - send to drivers in that radius - chances of booking increase.
+    
+    
+    confirmRide(),
+    startride(),
+    endRide(), 
+    acceptpayment(),
+    trackLocation().
+
+
+
+Main 
+
+    create user,create drivers,system.
+    user.requestRide(SourceLocation,destinationLocation,vehichleType) - System.requestRide()
+    // system gets request, figure out potential drivers, show the request to those drivers,
+        driver accepts the ride,customer gets a notification about the ride confirmation,
+        updates regaridng wait time, share the otp and start the ride, and end the ride.
+
+    driver.acceptRide(); -Driver Class {System.updateDriver(Rideid,driverid);}
+
+    System.startRide(customer,driver,otp,time);
+
+DB schema - 
+
+Semi structured,
+acid - not required, 
+
+scalable- needed.
+
+dynamoDB.
+
+User - Type,id,name,Address.
+Ride - source coordinate, Destination coordinate, Assigned Driver,start time,
+       duration,cost,customer,Status
+Driver - id,name,Vehichle,status,ride id.
+
+
+Location 
+
+Flows
+
+
+DB Schema 
+
+Ride 
+
+Alexa Device Input-Output Object-Oriented Design
+Echo Dot{
+    Input
+    Output
+    Battery;
+    processInput(Input input){
+        return new Output(display,battery.getPercentage());
+    }
+}
+
+Output{
+    Type;
+    value;
+}
+
+System{
+dot,show.
+processInput(Input input)
+if(input.type==voice){
+    dot.processInput(input);
+}
+if(input.type==typing){
+    show.processInput(input);
+}
+}
+
+Main{
+    system
+    sysyem.processInput(input);
+}
+
+Booking System
+"No Double Booking" problem with at least the "Good Solution" which uses status field, timeout, and cron job
+
+clearly defined the API endpoints and data model
+landed on a high-level design that is functional for all of uploading, downloading, and sharing.

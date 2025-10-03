@@ -1,0 +1,68 @@
+Given a 2D matrix, where 0s represent the locations of delivery personnel and 1s represent warehouse positions, 
+the objective is to find, for each delivery person, the shortest distance to the nearest warehouse.
+
+
+Input
+[[0, 0, 0, 1]
+[0, 0, 1, 1] 
+[0, 1, 1, 0]]
+
+Output
+[[3, 2, 1, 0]
+[2, 1, 0, 0]
+[1, 0, 0, 1]]
+
+
+using PII = pair<int, int>;
+
+vector<vector<int>> nearestWareHouse(vector<vector<int>> location){
+    int rows=location.size();
+    int col=location[0].size();
+    queue<pair<PII,int>> q;
+    vector<vector<int>> shortestDistance(rows, vector<int>(col, -1));
+    if(rows==0 || col == 0)
+        return shortestDistance;
+    vector<vector<bool>> visited(rows, vector<bool>(col, false));
+    for(int i=0;i<location.size();i++){
+        for(int j=0;j<location[0].size();j++){
+            if(location[i][j]==1){
+                PII element=make_pair(i,j);
+                q.push(make_pair(element,0));
+                visited[i][j] = true;
+                shortestDistance[i][j] = 0;
+            }
+        }
+    }
+    
+     
+    int dx[]={-1,1,0,0,-1,-1,1,1};
+    int dy[]={0,0,-1,1,-1,1,-1,1};
+
+    while(!q.empty()){
+        int size=q.size();
+        for(int index=0;index<size;index++){
+            pair<PII,int> top=q.front();
+            q.pop();
+            //traverse neighbours
+            //push in q and update shortestDistance.
+            for(int i=0;i<8;i++){
+                int x=top.first.first+dx[i];
+                int y=top.first.second+dy[i];
+                if(isValid(x,y,rows,col) && location[x][y]==0 && visited[x][y]==false){
+                    PII ele=make_pair(x,y);
+                    pair<PII,int> element=make_pair(ele,top.second+1);
+                    shortestDistance[x][y]=top.second+1;
+                    visited[x][y]=true;
+                    q.push(element);
+                }
+            }
+        }
+    }
+    return shortestDistance;
+}
+
+bool isValid(int x,int y,int rows,int col){
+    if(x<rows && x>=0 && y<col && y>=0)
+        return true;
+    return false;
+}

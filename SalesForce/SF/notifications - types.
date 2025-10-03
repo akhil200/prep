@@ -1,0 +1,10 @@
+notifications - types. 
+schedule and retry.
+rate limiting and multiple channels
+
+Post v1/notifications.
+
+Notification service puts in db ->scheduler service scans DB and puts in -> queue -> worker nodes
+depending on type of request,it routes to appropriate channel handler.
+
+retries in case of failures.

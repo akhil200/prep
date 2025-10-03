@@ -1,0 +1,164 @@
+Design an extensible solution to implement a search filter in OOD for a directory, matching files by size or name.
+Design a library to read a directory and perform operations such as filtering by file type and size constraints.
+
+
+
+
+public class Node{
+    type - file/dir.
+    private Node children[26];
+    string content;
+    string name;
+    private Node parent; //for pwd 
+    int size;
+}
+ls,pwd,mkdir,addfile,find
+node can be dir or file.
+
+
+Filesystem have a filterCriteria.
+Node root;
+public void filter(String dirName,String criteria,String value){
+    if(criteria=="fileType")
+        this.filterCriteria=new FileTypeFilter(value);
+    Node node= find(root,dirName);
+    traverse the children, call matches method of filter and put in output list.
+}
+
+Interface Filtercriteria
+FileTypeFilter implements Filtercriteria
+FileSizeFilter implements Filtercriteria
+FileNameFilter 
+public class NameFilter implements FileFilter {
+    private String keyword;
+
+    public NameFilter(String keyword) {
+        this.keyword = keyword;
+    }
+
+    public boolean matches(FileEntity file) {
+        return file.getName().contains(keyword);
+    }
+}
+
+public class CompositeFilter implements FileFilter {
+    public enum Mode { AND, OR }
+
+    private List<FileFilter> filters;
+    private Mode mode;
+
+    public CompositeFilter(List<FileFilter> filters, Mode mode) {
+        this.filters = filters;
+        this.mode = mode;
+    }
+
+    public boolean matches(FileEntity file) {
+        if (mode == Mode.AND) {
+            return filters.stream().allMatch(f -> f.matches(file));
+        } else {
+            return filters.stream().anyMatch(f -> f.matches(file));
+        }
+    }
+}
+
+Usage in main - 
+Filesystem.filter(dirname,"fileType","xml");
+
+3 things-  
+basic Filesystem
+extensibility of the system
+strategy pattern
+
+given a node, traverse its childrens and keep only those matching the criteria.
+
+SOLID principles.
+Abstraction,Encapsualtion,Inheritance,Polymorphism.
+Association,Composition,uses, implements.
+Singleton,Factory,Builder
+Strategy,Command,Observer
+Composite,Adapter,Decorator
+
+Composition over inheritance
+Abstractionism
+
+In Memory DB - 
+key,value? ya list<objects>
+SQl or Nosql?
+
+
+Table - Name,creationTime,List<String> columnNames,ConcurrentHashMap<Key,Record>, Key key 
+Record- List<Object> values;
+Key - List<Object> fields;
+Composition
+
+ops - Create Table,CRUD records.
+Search by keys.
+
+public class DBManager{
+    List<Tables> tableList;
+    Table createTable(String name,List<String> fieldNames,List<Object> keys){
+
+    }
+    public void dropTable(){
+
+    }
+    public Record retrieveRecord(Table table,List<Object> keys){
+        return table.get(keys);
+    }
+}
+
+public class RowManager(){
+    public Record createRecord(List<Object> fieldValues){
+        Record record = new Record(fieldValues);
+    }
+    public Bool insertRow(Table table,List<Object> fieldValues){
+        return table.getRecords().put(table.extractKeys(fieldValues),createRecord(table,fieldValues));
+    }
+    public Bool synchronized updateRow(List<Object> fieldValues){
+
+    }
+    public Bool deleteRows(List<Object> keys){
+
+    }
+}
+public class InMemoryDB{
+    //singleton pattern for DBManager.
+    DBManager dbManager;
+    RowManager rowManager;
+    //createTable.
+    //insertRow.
+    //updaterow
+    //deleteRow.
+    //searchRow.
+}
+
+//synchronized on one table.
+
+
+public class Main{
+    public static void main(String args[]){
+        InMemoryDB db= new InMemoryDB();
+        db.createTable();
+        db.insertRow(); - 10 times.
+        db.updateRow();
+        db.searchrow();
+    }
+}
+//rangequeries.
+performance 
+limit read by pagination.
+Parallel Writes
+
+For very large batches:
+
+Divide into chunks by thread
+
+Use multiple threads, each writing to a separate shard
+ExecutorService executor = Executors.newFixedThreadPool(8);
+for (List<Object> chunk : chunks) {
+    executor.submit(() -> insertRows(table, chunk));
+}
+
+
+put(key,value)
+get(key,value)

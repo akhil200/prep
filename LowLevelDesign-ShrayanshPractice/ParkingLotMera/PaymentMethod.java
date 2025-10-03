@@ -1,0 +1,3 @@
+public interface PaymentMethod{
+    pay();
+}

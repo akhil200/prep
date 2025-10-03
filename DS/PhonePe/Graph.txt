@@ -1,0 +1,534 @@
+Graphs 
+https://leetcode.com/discuss/post/969327/graph-algorithms-one-place-dijkstra-bell-asgf/
+
+#1.C++ Code: Cycle Detection in undirected Graph
+
+#include <iostream>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
+
+using namespace std;
+
+class Graph {
+private:
+    unordered_map<int, vector<int>> adj;
+
+    // DFS utility for cycle detection
+    bool dfs(int node, int parent, unordered_set<int>& visited) {
+        visited.insert(node);
+
+        for (int neighbor : adj[node]) {
+            if (visited.find(neighbor) == visited.end()) {
+                if (dfs(neighbor, node, visited))
+                    return true;
+            } else if (neighbor != parent) {
+                // If neighbor is visited and not parent → cycle
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+public:
+    void addEdge(int u, int v) {
+        adj[u].push_back(v);
+        adj[v].push_back(u); // Undirected graph: add both ways
+    }
+
+    bool hasCycle() {
+        unordered_set<int> visited;
+
+        for (const auto& [node, _] : adj) {
+            if (visited.find(node) == visited.end()) {
+                if (dfs(node, -1, visited))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+};
+
+int main() {
+    Graph g;
+    g.addEdge(0, 1);
+    g.addEdge(1, 2);
+    g.addEdge(2, 3);
+    g.addEdge(3, 4);
+    g.addEdge(4, 1); // Cycle here
+
+    if (g.hasCycle())
+        cout << "Cycle detected in the undirected graph.\n";
+    else
+        cout << "No cycle in the undirected graph.\n";
+
+    return 0;
+}
+
+#2.C++ Code: Cycle Detection in Directed Graph
+
+#include <iostream>
+#include <unordered_map>
+#include <unordered_set>
+#include <unordered_map>
+#include <vector>
+
+using namespace std;
+
+class Graph {
+private:
+    unordered_map<int, vector<int>> adj;
+
+    bool dfs(int node, unordered_map<int, int>& visited) {
+        visited[node] = 1; // Mark as visiting
+
+        for (int neighbor : adj[node]) {
+            if (visited[neighbor] == 0) {
+                if (dfs(neighbor, visited))
+                    return true;
+            } else if (visited[neighbor] == 1) {
+                // Back edge found → cycle
+                return true;
+            }
+        }
+
+        visited[node] = 2; // Mark as fully visited
+        return false;
+    }
+
+public:
+    void addEdge(int u, int v) {
+        adj[u].push_back(v); // Directed edge u → v
+        if (adj.find(v) == adj.end())
+            adj[v] = {}; // Ensure all nodes are tracked
+    }
+
+    bool hasCycle() {
+        unordered_map<int, int> visited; // node → 0/1/2
+
+        for (const auto& [node, _] : adj) {
+            if (visited[node] == 0) {
+                if (dfs(node, visited))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+};
+
+int main() {
+    Graph g;
+    g.addEdge(0, 1);
+    g.addEdge(1, 2);
+    g.addEdge(2, 0); // Introduces a cycle
+    g.addEdge(2, 3);
+
+    if (g.hasCycle())
+        cout << "Cycle detected in the directed graph.\n";
+    else
+        cout << "No cycle in the directed graph.\n";
+
+    return 0;
+}
+
+
+#3.DSU 
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+class DSU {
+private:
+    vector<int> parent;
+    vector<int> rank;
+
+public:
+    DSU(int n) {
+        parent.resize(n);
+        rank.resize(n, 0);
+
+        // Initially, each node is its own parent
+        for (int i = 0; i < n; ++i)
+            parent[i] = i;
+    }
+
+    // Find with path compression
+    int find(int x) {
+        if (parent[x] != x)
+            parent[x] = find(parent[x]); // Path compression
+        return parent[x];
+    }
+
+    // Union by rank
+    bool unite(int x, int y) {
+        int rootX = find(x);
+        int rootY = find(y);
+
+        if (rootX == rootY)
+            return false; // Already connected → cycle if used in graph
+
+        // Union by rank
+        if (rank[rootX] < rank[rootY])
+            parent[rootX] = rootY;
+        else if (rank[rootX] > rank[rootY])
+            parent[rootY] = rootX;
+        else {
+            parent[rootY] = rootX;
+            rank[rootX]++;
+        }
+
+        return true;
+    }
+};
+
+
+#4.Topological sort - Course Schedule etc.
+4.1 Normal 
+#include <iostream>
+#include <unordered_map>
+#include <vector>
+#include <stack>
+#include <unordered_set>
+
+using namespace std;
+
+class Graph {
+private:
+    unordered_map<int, vector<int>> adj;
+
+    void dfs(int node, unordered_set<int>& visited, stack<int>& st) {
+        visited.insert(node);
+
+        for (int neighbor : adj[node]) {
+            if (visited.find(neighbor) == visited.end()) {
+                dfs(neighbor, visited, st);
+            }
+        }
+
+        st.push(node);
+    }
+
+public:
+    void addEdge(int u, int v) {
+        adj[u].push_back(v);  // Directed edge u → v
+        // Optional: ensure v is in the map
+        if (adj.find(v) == adj.end())
+            adj[v] = {};
+    }
+
+    void topologicalSort() {
+        unordered_set<int> visited;
+        stack<int> st;
+
+        for (const auto& pair : adj) {
+            int node = pair.first;
+            if (visited.find(node) == visited.end()) {
+                dfs(node, visited, st);
+            }
+        }
+
+        cout << "Topological Sort (DFS with unordered_map): ";
+        while (!st.empty()) {
+            cout << st.top() << " ";
+            st.pop();
+        }
+        cout << "\n";
+    }
+};
+
+int main() {
+    Graph g;
+    g.addEdge(5, 2);
+    g.addEdge(5, 0);
+    g.addEdge(4, 0);
+    g.addEdge(4, 1);
+    g.addEdge(2, 3);
+    g.addEdge(3, 1);
+
+    g.topologicalSort();
+
+    return 0;
+}
+
+4.2 Kahn Algo
+
+#include <iostream>
+#include <unordered_map>
+#include <vector>
+#include <unordered_set>
+#include <queue>
+
+using namespace std;
+
+class Graph {
+private:
+    unordered_map<int, vector<int>> adj;
+
+public:
+    // Add edge to the graph
+    void addEdge(int u, int v) {
+        adj[u].push_back(v);   // Directed edge u → v
+        if (adj.find(v) == adj.end())
+            adj[v] = {};       // Ensure v is included in the node list
+    }
+
+    // Kahn's Algorithm for Topological Sort
+    void topologicalSort() {
+        unordered_map<int, int> inDegree;
+        queue<int> q;
+        vector<int> topo;
+
+        // Step 1: Initialize in-degree of all nodes
+        for (const auto& [u, neighbors] : adj) {
+            if (inDegree.find(u) == inDegree.end())
+                inDegree[u] = 0;
+            for (int v : neighbors) {
+                inDegree[v]++;
+            }
+        }
+
+        // Step 2: Push nodes with in-degree 0
+        for (const auto& [node, deg] : inDegree) {
+            if (deg == 0)
+                q.push(node);
+        }
+
+        // Step 3: Process queue
+        while (!q.empty()) {
+            int u = q.front();
+            q.pop();
+            topo.push_back(u);
+
+            for (int v : adj[u]) {
+                inDegree[v]--;
+                if (inDegree[v] == 0)
+                    q.push(v);
+            }
+        }
+
+        // Step 4: Check for cycle
+        if (topo.size() != inDegree.size()) {
+            cout << "Cycle detected. Topological sort not possible.\n";
+            return;
+        }
+
+        // Print topological order
+        cout << "Topological Sort (Kahn's Algorithm): ";
+        for (int node : topo)
+            cout << node << " ";
+        cout << "\n";
+    }
+};
+
+int main() {
+    Graph g;
+    g.addEdge(5, 2);
+    g.addEdge(5, 0);
+    g.addEdge(4, 0);
+    g.addEdge(4, 1);
+    g.addEdge(2, 3);
+    g.addEdge(3, 1);
+
+    g.topologicalSort();
+
+    return 0;
+}
+
+
+#5. Dijsktra 
+#include <iostream>
+#include <unordered_map>
+#include <vector>
+#include <queue>
+#include <climits>
+
+using namespace std;
+
+class Graph {
+private:
+    // Node → {neighbor, weight}
+    unordered_map<int, vector<pair<int, int>>> adj;
+
+public:
+    void addEdge(int u, int v, int w) {
+        adj[u].push_back({v, w});  // Directed edge with weight
+        // Optional: ensure 'v' also exists in map
+        if (adj.find(v) == adj.end())
+            adj[v] = {};
+    }
+
+    void dijkstra(int src) {
+        // Distance map: node → distance from src
+        unordered_map<int, int> dist;
+
+        // Initialize all distances to INF
+        for (auto& [node, _] : adj) {
+            dist[node] = INT_MAX;
+        }
+        dist[src] = 0;
+
+        // Min-heap: {distance, node}
+        priority_queue<pair<int, int>, vector<pair<int, int>>, greater<>> pq;
+        pq.push({0, src});
+
+        while (!pq.empty()) {
+            auto [currDist, u] = pq.top();
+            pq.pop();
+
+            if (currDist > dist[u])
+                continue; // Skip outdated entry
+
+            for (auto& [v, weight] : adj[u]) {
+                if (dist[u] + weight < dist[v]) {
+                    dist[v] = dist[u] + weight;
+                    pq.push({dist[v], v});
+                }
+            }
+        }
+
+        // Output shortest distances
+        cout << "Shortest distances from node " << src << ":\n";
+        for (auto& [node, d] : dist) {
+            cout << "Node " << node << " → " << (d == INT_MAX ? -1 : d) << "\n";
+        }
+    }
+};
+
+int main() {
+    Graph g;
+    g.addEdge(0, 1, 4);
+    g.addEdge(0, 2, 1);
+    g.addEdge(2, 1, 2);
+    g.addEdge(1, 3, 1);
+    g.addEdge(2, 3, 5);
+
+    g.dijkstra(0);
+
+    return 0;
+}
+
+#6.Prim’s Algorithm
+
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <utility>
+using namespace std;
+
+// Type alias: pair<int, int> = (weight, node)
+typedef pair<int, int> PII;
+
+class Solution {
+public:
+    int primMST(int n, vector<vector<pair<int, int>>>& adj) {
+        vector<bool> inMST(n, false);
+        priority_queue<PII, vector<PII>, greater<PII>> pq;
+
+        int totalCost = 0;
+        pq.push({0, 0}); // (weight, starting node)
+
+        while (!pq.empty()) {
+            auto [weight, u] = pq.top();
+            pq.pop();
+
+            if (inMST[u]) continue;
+
+            totalCost += weight;
+            inMST[u] = true;
+
+            for (auto [v, wt] : adj[u]) {
+                if (!inMST[v]) {
+                    pq.push({wt, v});
+                }
+            }
+        }
+
+        return totalCost;
+    }
+};
+
+#6.2 Prim’s Algorithm with MST Edge List Output 
+
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+#include <unordered_set>
+#include <queue>
+#include <climits>
+
+using namespace std;
+
+class Graph {
+private:
+    unordered_map<int, vector<pair<int, int>>> adj;
+
+public:
+    void addEdge(int u, int v, int w) {
+        adj[u].push_back({v, w});
+        adj[v].push_back({u, w}); // Undirected graph
+    }
+
+    void primMST(int start) {
+        // Min-heap: {weight, to_node, from_node}
+        using Edge = pair<int, pair<int, int>>; // {weight, {to, from}}
+        priority_queue<Edge, vector<Edge>, greater<>> pq;
+
+        unordered_set<int> inMST;
+        vector<tuple<int, int, int>> mstEdges;
+        int totalWeight = 0;
+
+        pq.push({0, {start, -1}}); // {weight, {to, from}}
+
+        while (!pq.empty()) {
+            auto [weight, nodes] = pq.top();
+            pq.pop();
+
+            int to = nodes.first;
+            int from = nodes.second;
+
+            if (inMST.count(to)) continue;
+
+            inMST.insert(to);
+            totalWeight += weight;
+
+            if (from != -1)
+                mstEdges.push_back({from, to, weight});
+
+            for (auto& [neighbor, w] : adj[to]) {
+                if (!inMST.count(neighbor)) {
+                    pq.push({w, {neighbor, to}});
+                }
+            }
+        }
+
+        if (inMST.size() != adj.size()) {
+            cout << "Graph is disconnected. MST not possible.\n";
+            return;
+        }
+
+        // Output MST edges and total weight
+        cout << "Edges in the Minimum Spanning Tree:\n";
+        for (auto& [u, v, w] : mstEdges) {
+            cout << u << " -- " << v << " (weight: " << w << ")\n";
+        }
+        cout << "Total weight of MST: " << totalWeight << "\n";
+    }
+};
+
+int main() {
+    Graph g;
+    g.addEdge(0, 1, 10);
+    g.addEdge(0, 2, 1);
+    g.addEdge(1, 2, 3);
+    g.addEdge(1, 3, 2);
+    g.addEdge(2, 3, 8);
+    g.addEdge(3, 4, 7);
+
+    g.primMST(0);
+
+    return 0;
+}

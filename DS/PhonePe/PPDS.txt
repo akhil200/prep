@@ -1,0 +1,217 @@
+Searching sorting greedy dp tree graph greedy Union find
+
+https://leetcode.com/problem-list/2zlrh5s3/ TREES 
+https://leetcode.com/problem-list/2k3sd0q5/ DP 
+https://leetcode.com/problem-list/2u6xz97v/ Graph 
+https://leetcode.com/problem-list/nxom4oih/ Bar raiser
+https://leetcode.com/problem-list/ez6zhrt3/ A-Z
+
+https://leetcode.com/problem-list/n1em4gfr/ - Phonepe
+
+https://neetcode.io/practice
+
+Topic wise - Revision list in DS/PS/Lists google doc
+backtracking,memoization,sliding window/2 pointers,stack/queue,heap/hashing etc.
+
+
+https://github.com/liquidslr/leetcode-company-wise-problems/blob/main/PhonePe/4.%20More%20Than%20Six%20Months.csv
+https://github.com/snehasishroy/leetcode-companywise-interview-questions/blob/master/phonepe/more-than-six-months.csv
+
+
+Parameters
+Optimal 
+choice of DS/Algo
+Time and space complexity.
+2-3 questions
+
+leetcode samples suggest - medium - hard difficulty.
+
+
+
+Maximum Profit in Job Scheduling - done
+Sum of Distances in Tree - 2 pass dfs give it a try.
+Minimum Cost to Cut a Stick	- revise
+Best Time to Buy and Sell Stock III	- done
+Find Minimum Time to Finish All Jobs Approach same as split array largest sum
+Decode Ways II	- done
+----
+
+Number of Islands II - https://algo.monster/liteproblems/305
+Alien Dictionary - https://neetcode.io/problems/foreign-dictionary
+Largest Rectangle in Histogram - done
+Word Ladder	- done
+Trapping Rain Water	- done
+Split Array Largest Sum	
+Burst Balloons - done
+Frog Jump - done
+
+4 hours
+
+medium - 24 revise.
+2 hours
+try - 6-8 problems - 2 hours.
+
+practice as per above and revise oneday list before a day.
+
+
+
+tree
+graph - dsu, dijsktra,prim's,dfs/bfs, toposort,kosaraju's,cycle detection.
+bellman ford, floyd warshall.
+
+Here are some **tree-related interview questions** that candidates have encountered during PhonePe's problem-solving or data structures rounds—especially for mid‑level engineering roles:
+
+---
+
+### From GeeksforGeeks Interview Experiences
+
+1. **"Maximize score in a tree"**
+   You're given a tree where each node holds a value. You can pick any node, but if you select one, you **cannot pick its direct children**. The goal is to **maximize the total sum** of selected node values—classic *tree DP with include/exclude strategy*.
+   ([GeeksforGeeks][1])
+
+2. **"Find the k-th ancestor in a binary tree"**
+   Given a binary tree and queries asking for the *k-th ancestor* of a node, return the result or –1 if it doesn’t exist. A typical optimal solution uses **binary lifting** (a DP-style sparse table on tree paths).
+   ([GeeksforGeeks][1])
+
+---
+
+### From Glassdoor and GeeksforGeeks Interview Listings
+
+3. **Right View & Distance Between Nodes (PhonePe DSA Questions)**
+   Challenges include computing the *right-side view* of a binary tree and finding the *distance* between two nodes.
+   ([GeeksforGeeks][2], [Talentd][3])
+
+4. **Diameter of a Binary Tree**
+   A classic problem—find the longest path between any two nodes.
+   ([GeeksforGeeks][2])
+
+5. **Binary Tree Cameras**
+   Place the minimum number of cameras in nodes so every node is monitored (a leaky vertices/vertex cover variant via DP).
+   ([LeetCode][4], [GeeksforGeeks][1])
+
+6. **Burning Tree** (LeetCode problem asked during PhonePe interviews)
+   Simulate the tree burning from a node; determine the time taken to burn the entire tree using BFS/DFS.
+   ([Glassdoor][5], [LeetCode][4])
+
+---
+
+### Summary Table
+
+| Question Type                | Key Techniques                                |
+| ---------------------------- | --------------------------------------------- |
+| Max-score tree DP            | Tree DP with include/exclude strategy         |
+| K-th ancestor in binary tree | Binary lifting                                |
+| Right view of binary tree    | BFS/DFS with level tracking                   |
+| Distance between two nodes   | LCA or BFS/DFS depth tracking                 |
+| Diameter of binary tree      | DFS computing height and diameter in one pass |
+| Binary tree cameras          | Greedy/DFS DP for placing monitors            |
+| Burning tree time simulation | BFS simulation with distance tracking         |
+
+---
+
+### Practice Tip
+
+These questions highlight the importance of mastering tree traversal, dynamic programming on trees, binary lifting, and BFS/DFS variations. Let me know if you’d like sample implementations in C++, Java, or Python for any of these—happy to help!
+
+[1]: https://www.geeksforgeeks.org/interview-experiences/phonepe-interview-experience-1/?utm_source=chatgpt.com "PhonePe interview experience - GeeksforGeeks"
+[2]: https://www.geeksforgeeks.org/gfg-academy/phonepe-interview-questions/?utm_source=chatgpt.com "PhonePe Interview Questions - GeeksforGeeks"
+[3]: https://www.talentd.in/dsa-corner/companies/interview-questions/phonepe?utm_source=chatgpt.com "PhonePe Interview Questions - DSA Corner | Talentd"
+[4]: https://leetcode.com/discuss/post/4333543/phonepe-year-wise-questions/?utm_source=chatgpt.com "PhonePe Year-Wise Questions - Discuss - LeetCode"
+[5]: https://www.glassdoor.co.in/Interview/PhonePe-Software-Engineer-Interview-Questions-EI_IE2289138.0%2C7_KO8%2C25.htm?utm_source=chatgpt.com "PhonePe Software Engineer Interview Questions | Glassdoor"
+
+Graphs
+Here are several **graph-related questions** that candidates have reported facing during PhonePe's **problem-solving and data structure rounds** for mid-level software engineering roles:
+
+---
+
+## Reported Graph Questions from Real Interviews
+
+### 1. **Burning Tree** (LeetCode)
+
+* A graph/tree-centric problem where you model a burning tree – typically involves BFS/DFS and simulating fire propagation through tree nodes.
+  ([Glassdoor][1])
+
+### 2. **BFS in Graph**
+
+* Implement Breadth-First Search on a graph structure.
+  ([GeeksforGeeks][2])
+
+### 3. **Topological Sort**
+
+* Compute a topological order of a directed acyclic graph (DAG).
+  ([GeeksforGeeks][2])
+
+### 4. **Minimum Spanning Tree**
+
+* Find the minimum total weight to connect all nodes in a weighted graph.
+  ([GeeksforGeeks][2])
+
+### 5. **City And Bridges**
+
+* Often involves articulation points (finding critical nodes/edges whose removal disconnects the graph).
+  ([GeeksforGeeks][3])
+
+### 6. **Accounts Merge**
+
+* LeetCode-style problem where merging user accounts is based on overlapping email addresses—typically modeled using graph connectivity (Union-Find or DFS).
+  ([Glassdoor][4])
+
+---
+
+## Additional Graphy Challenges Mentioned
+
+* In some **SDE-Intern interviews**, candidates encountered multiple graph-related questions:
+
+  > *“First was OA ... we were asked 4 question on Graphs, DP, bit manipulation ...”*
+  > ([Glassdoor][5])
+
+* For more senior roles such as **SDE-2**, graph problems appeared alongside others:
+
+  > Problems included Priority Queue, Overlapping Intervals, Data Structures, Graph, Matrix, etc.
+  > ([Glassdoor][1], [enginebogie.com][6])
+
+* A specific interview round reportedly included:
+
+  > *“1 hard level graph and 1 hard level priority queue problem.”*
+  > ([Glassdoor][7])
+
+---
+
+## Summary Table: Graph-Related Interview Questions
+
+| **Problem / Topic**         | **Description / Common Pattern**                        |
+| --------------------------- | ------------------------------------------------------- |
+| Burning Tree                | Simulating fire spread in a tree using BFS/DFS          |
+| BFS in Graph                | Standard breadth-first traversal                        |
+| Topological Sort            | Ordering nodes in a DAG                                 |
+| Minimum Spanning Tree (MST) | Connecting all nodes in minimum total weight            |
+| City And Bridges            | Finding articulation points/bridges in a graph          |
+| Accounts Merge              | Merging records via graph connectivity (emails/users)   |
+| Hard-level Graph Problem    | Complex graph challenge (often paired with PQ problems) |
+| Multiple Graph Questions    | Interview rounds combining graphs with DP and other DSA |
+
+---
+
+## Recommendation & Prep Tips
+
+* **Strengthen core graph algorithms**: practice BFS, DFS, topological sort, MST (Kruskal’s/Prim’s), and articulation points.
+* **Tackle real-world modeling problems** like burning tree simulation and the “accounts merge” scenario.
+* **Be prepared for combinations**: PhonePe interviews may combine graph questions with DP, priority queues, or interval/heap problems—so brush up on hybrid topics.
+* **Practice under timed constraints**, as many reported rounds last 60–90 minutes with multiple problems to solve.
+
+---
+
+If you'd like, I can share similar insights on trees, dynamic programming, or system design topics asked in PhonePe interviews.
+
+[1]: https://www.glassdoor.co.in/Interview/PhonePe-Software-Engineer-Interview-Questions-EI_IE2289138.0%2C7_KO8%2C25.htm?utm_source=chatgpt.com "PhonePe Software Engineer Interview Questions | Glassdoor"
+[2]: https://www.geeksforgeeks.o rg/gfg-academy/phonepe-interview-questions/?utm_source=chatgpt.com "PhonePe Interview Questions - GeeksforGeeks"
+[3]: https://www.geeksforgeeks.org/interview-experiences/phonepe-interview-experience-1/?utm_source=chatgpt.com "PhonePe interview experience - GeeksforGeeks"
+[4]: https://www.glassdoor.com/Interview/PhonePe-Interview-Questions-E2289138.htm?utm_source=chatgpt.com "PhonePe interview questions - Glassdoor"
+[5]: https://www.glassdoor.co.in/Interview/PhonePe-Interview-Questions-E2289138.htm?utm_source=chatgpt.com "100+ PhonePe Interview Questions & Answers | Glassdoor"
+[6]: https://enginebogie.com/interview/experience/phonepe-software-development-engineer-2/141?utm_source=chatgpt.com "141. PhonePe Interview Experience for Software Development Engineer 2"
+[7]: https://www.glassdoor.ie/Interview/PhonePe-Software-Engineer-Interview-Questions-EI_IE2289138.0%2C7_KO8%2C25.htm?utm_source=chatgpt.com "PhonePe Software Engineer Interview Questions | Glassdoor"
+
+
+expedia, intuit and indeed - SDE-3
+
+

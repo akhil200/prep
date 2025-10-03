@@ -1,0 +1,119 @@
+R1: DSA
+https://leetcode.com/problems/asteroid-collision/description/
+https://leetcode.com/problems/number-of-operations-to-make-network-connected/description/
+We are given an array consisting of n integers and an integer k. We need to find the smallest subarray [l, r] (both l and r are inclusive) such that there are exactly k different numbers.
+
+--
+1. Design a LFU Cache. Expectation was to write the working code and run it.
+
+---
+Maximum Knowledge After Attending K Conferences
+
+---
+The interviewer was a new joinee in the Salesforce and she came with a plan to ask 2 questions and pass only when both the answers will be running for all her test cases.
+There was a shadow with her, who was a senior and asked a few important questions at the end.
+
+Question 1:
+Longest Substring Without Repeting Characters
+leetcode: https://leetcode.com/problems/longest-substring-without-repeating-characters/description/
+
+Note: I initially said the space complexity would be O(N) in the worst case. The shadow interviewer nudged me on this and I corrected myself as it can go at max of number of ASCII characters so O(1).
+
+Question 2:
+Vertical order traversal of a binary tree
+Leetcode https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/description/
+
+Note: I used a map initially to store elements of each level in sorted order, which added O(log N) overhead. They pointed this out after all the test cases passed. I acknowledged and mentioned that using an unordered_map could eliminate the extra time complexity.
+
+Feedback: They didn’t give a strong hire. The feedback was that I’m good and could be hired if I perform well in the next interviews. The overall impression was that they prefer candidates who don’t leave room for nitpicking. 😕
+---
+i discussed about Data structures and some technical questions around that, discussed about hashmap etc. he asked me DSA question , first i gave him brute force approach and given an optimzed solution and started to code while i compile it, i faced an issue and fixed that and he asked me why i got that issue- i explained him and got the output. then we discussed another problem with priority queue since i told we can use that data strucutre but couldnt give him clear answer.
+After 5 days i got the feedback from recruiter that i got a mixed feedback and i have been asked to come to office inperson for next 2 rounds(which is R3 tech round revolves around test automation + coding around it and R4 - managerial round)
+---
+(Onsite) : DSA
+Interviewer mentioned that this role is for Industries Cloud.
+
+You are given an array ratings[] of integers where each element represents the rating of a movie. You want to watch movies in a way that maximizes the total rating, but with the following constraint:
+You cannot skip more than one movie consecutively.
+
+Rules:
+You may choose to watch or skip any movie.
+Skipping two or more movies in a row is not allowed.
+Your goal is to select a subset of movies such that the sum of their ratings is maximized, while respecting the skip constraint.
+📥 Input:
+An integer array ratings[] of length n where -1000 ≤ ratings[i] ≤ 1000.
+📤 Output:
+Return the maximum possible sum of ratings you can achieve.
+🧪 Example:
+Input: ratings = {-3, 2, 4, -1, -2, -5}
+Output: 4
+
+---
+Round-1(virtual) 2 dsa problems, one easy based on string manipulation and other leetcode hard level, based on multi source bfs. Solved both and proceeded to next round.
+---
+Round 1: (DSA) (1st week of April)
+
+DSA: Product of Array except (LC Medium)
+Solved it with O(n) space & runtime complexity.
+
+DSA: Minimum Window Substring (LC Hard)
+Solved it with O(n) space & runtime complexity.
+Missed an edge case alone, but due to time constrainst, the interviewer said, he is okay with above solution.
+
+Round 2: (DSA) (1st week of April, Same day as Round 2)
+
+DSA: A problem given with stream of event objects and print it in the order of end time. Solved using two hashmaps. Tricky question but i would say it is LC Easy.
+Solved it in O(n) & O(n) space & time complexity.
+
+DSA: Variation of Daily Temperature LC Medium.
+Solved it in O(n) & O(n) space & time complexity.
+
+The round went very well, and answered all the problems with edge cases.
+Self Rating: (5/5)
+
+---
+Round 3: (Tech + Manager Round) (1.5hr) (IN-PERSON) (2nd week of April)
+
+Got a Call from HR, and told to come to either Banglore/Hyderabad office for final round.
+
+Two people (SMTS & Director) were sitting in a conference room.
+
+SMTS (DSA Round)
+A Tree problem, where convert the given sorted list to balanced binary tree. Variation of List to Tree LC Medium. Need to write the code/algorithm in the white board.
+
+Solved it in O(n) & O(n) space & time complexity.
+
+Director (Behavioral Round)
+He asked lot of Behavioral and culture fit questions. Some examples:
+
+How will u approach the work
+How will u react to PR comments
+How will handle critisim from seniors
+How will u react to design changes.
+The round went well, I aced the DSA, but Behavioral went okayish
+
+---
+
+Ques 1: Given an array of n distinct integers, d = [d[0], d[1], …, d[n−1]], and an integer threshold, t, determine the number of (a, b, c) index triplets that satisfy both the conditions: d[a] < d[b] < d[c], d[a] + d[b] + d[c] < t Example d = [1,2,3,4,5] t = 8 The following 4 triplets satisfy the constraints: (1,2,3) → 1 + 2 + 3 = 6 < 8 (1,2,4) → 1 + 2 + 4 = 7 < 8 Function Description Complete the function triplets in the editor below. triplets has the following parameter(s): int t: the threshold int d[n]: an array of integers Returns: long: a long integer that denotes the number of (a, b, c) triplets that sastisfy the given conditions Constraints 1 ≤ n ≤ 10^4 0 ≤ d[i] < 10^9 0 < t < 3 × 10^9
+
+Ques 2: Minimum insertions in the string to make it palindrome. Insertions can happen anywhere in string.
+Input: s = "abcda"
+Output: 2
+above string can be inserted with 2 more characters to make it palindrome.
+d and b can be inserted -> "abdcdba"
+
+---
+1 st round Interview: Completely DSA Based on hackerrank platform. Interviewer had the access too.Was given 2 DSA Based one was hard and other one was medium-hard.Was expected to code the optimised approach for all the question and passing the testcases.
+
+Question 1: Was related to Sliding window optimised approach used dequeue data structure.
+Question 2: Binary tree parent child sum with little tweak.Was expected to even write treenode class and construct a binary tree on own.
+
+---
+Round 1: DSA
+https://leetcode.com/problems/course-schedule-ii/description/
+https://leetcode.com/problems/rotting-oranges/description/
+
+Round 2: DSA
+Similar to https://leetcode.com/problems/meeting-rooms-ii/description/
+https://leetcode.com/problems/longest-substring-of-all-vowels-in-order/description/
+

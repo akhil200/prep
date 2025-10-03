@@ -1,0 +1,80 @@
+DP
+basic revision.
+Tree, string , combinatorial,Hybrid.
+pyq.
+https://leetcode.com/discuss/post/458695/dynamic-programming-patterns-by-aatalyk-pmgr/
+https://leetcode.com/problem-list/2k3sd0q5/
+
+Here are the **dynamic programming (DP)**–related questions that candidates have reported encountering during PhonePe's **problem-solving / data structures rounds** for **mid-level software engineer (SDE)** roles:
+
+---
+
+## Candidate‑Reported DP Questions in PhonePe Interviews
+
+### 1. From GeeksforGeeks Interview Experiences:
+
+* **"Pick or don’t pick" Tree DP**
+  Given a tree with values on nodes, pick nodes to maximize sum—if you pick a node, you cannot pick its direct children. Solved using tree DP with states for pick vs. not pick. ([GeeksforGeeks][1])
+
+* **Best Time to Buy and Sell Stock IV**
+  Classic DP with parameters: day index, number of transactions used, and whether holding stock. Implemented with memoization and optimized tabulation (prev/curr arrays). ([GeeksforGeeks][1])
+
+* **K-th Ancestor in a Binary Tree (via Binary Lifting)**
+  Not strictly DP in the classic sense, but uses precomputed jumps (2^i-th ancestors) for efficient querying. ([GeeksforGeeks][1])
+
+---
+
+### 2. From Other Interview Experiences:
+
+* **Flowers and Bouquets (LeetCode-style)**
+  A medium-level DP problem mentioned in multiple candidate reports. ([Glassdoor][2])
+
+* **Generic DP + Strings + “Reduce number to max(A, B)”**
+  One report mentioned three coding questions: DP, string manipulation, and a number-reduction problem (max of A and B). ([Glassdoor][2])
+
+---
+
+### 3. From On‑Campus & Block Coding Assessments (GFG experiences):
+
+* **DP + Decode String**
+  In an on-campus coding round, one of three problems was a DP-based question and another involved decoding a string. ([GeeksforGeeks][3])
+
+* **DP in Offline Coding Assessment**
+  A multi-question offline test had four coding challenges; the third was DP-based. ([GeeksforGeeks][4], [Glassdoor][2])
+
+---
+
+### Summary Table: DP‑Related Questions at a Glance
+
+| **Problem / Concept**                 | **Description**                                                                     |
+| ------------------------------------- | ----------------------------------------------------------------------------------- |
+| Tree "pick or don’t pick" DP          | Maximize sum of node values without picking parent and child simultaneously         |
+| Best Time to Buy and Sell Stock IV    | Max profit with at most k transactions—DP over day, transactions, and holding state |
+| Binary Lifting (K-th Ancestor)        | Precompute ancestors to answer queries quickly (2^i jumps)                          |
+| Flowers and Bouquets (LeetCode style) | A DP problem centered around combinatorics or optimization                          |
+| DP + “Reduce number to max(A, B)”     | Combined DP/string/number manipulation challenge                                    |
+| Decode String                         | Decode encoded strings—classic DP / recursion problem                               |
+| Generic third question in coding test | Typical DP problem in offline assessments                                           |
+
+---
+
+## What This Means for Your Preparation
+
+* **Expect DP framed across varied domains**: from trees and transaction sequences to strings and combinatorial puzzles.
+* **Practice common DP patterns**: including stateful DP with memoization/tabulation, optimizing space (prev/current arrays), and handling tree-based DP.
+* **Reinforce related techniques**:
+
+  * **Binary lifting** for tree ancestor problems (e.g., K-th ancestor).
+  * **String DP** (e.g., decoding, pattern/combinatorics).
+  * **Hybrid problems** that combine DP with greedy or number theory (e.g., “reduce number to max(A,B)” problems).
+* **Simulate test conditions**: Many rounds last 60–90 minutes; some formats include 3–4 questions, mixing DP with other topics.
+
+---
+
+Let me know if you’d like a list of specific DP problems with sample solutions, or if you want to explore topics like greedy, trees, backtracking, or strings next!
+
+[1]: https://www.geeksforgeeks.org/interview-experiences/phonepe-interview-experience-1/?utm_source=chatgpt.com "PhonePe interview experience - GeeksforGeeks"
+[2]: https://www.glassdoor.co.in/Interview/PhonePe-Software-Developer-Interview-Questions-EI_IE2289138.0%2C7_KO8%2C26.htm?utm_source=chatgpt.com "PhonePe Software Developer Interview Questions | Glassdoor"
+[3]: https://www.geeksforgeeks.org/interview-experiences/phonepe-interview-experience-on-campus-2023/?utm_source=chatgpt.com "PhonePe Interview Experience (On-Campus) 2023 - GeeksforGeeks"
+[4]: https://www.geeksforgeeks.org/interview-experiences/phonepe-interview-experience-for-software-engineer-2023/?utm_source=chatgpt.com "PhonePe Interview Experience for Software Engineer 2023"
+

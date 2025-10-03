@@ -1,0 +1,176 @@
+https://www.geeksforgeeks.org/gfg-academy/phonepe-interview-questions/?utm_source=chatgpt.com
+
+
+Got it! You're looking for a consolidated list of the **problem-solving and data structure (DSA)** questions typically asked in **PhonePe’s mid-level software engineer interviews**. Here’s what I found based on credible candidate reports and curated sources:
+
+---
+
+### GeeksforGeeks — Interview Question Compilation
+
+From GeeksforGeeks’ PhonePe Interview Questions page (updated August 6, 2025), here’s a robust list of DSA problems frequently featured:
+
+* Distance between two nodes of a Tree
+* Unlock Briefcase
+* Dijkstra’s shortest path
+* Search in a row-wise and column-wise sorted matrix
+* Circular tour
+* Count palindrome substrings of a string
+* Next greater element
+* Reverse words in a string
+* Largest rectangular sub‑matrix whose sum is 0
+* City and Bridges (articulation points)
+* Number of Islands
+* Reverse a Linked List
+* Snake and Ladder
+* Minimum number of deletions and insertions
+* Validate IP address
+* Pairs with difference K
+* Right View of a tree
+* Aggressive Cows
+* Form a Triangle
+* COVID Vaccination (possibly number of ways/distribution)
+* Insertion in AVL Tree
+* Best Time to Buy and Sell Stock
+* Median in a stream
+* AVL Tree Deletion
+* Sort 0, 1, 2
+* Accounts Merge
+* Count ways to reach the N-th stair
+* Diameter of Binary Tree
+* Find the repeating and missing number
+* K-th largest element in a stream
+* Intersection point in Y-shaped linked lists
+* BFS in Graph
+* Probability of Knight
+* Find k most frequent elements in linear time
+* Maximum path sum
+* Burning Tree
+* Cycle detection in a singly linked list
+* Topological sort
+* Search in a rotated array
+* Container with most water
+* Minimum spanning tree
+* Max sum without adjacent elements
+* Largest number formed from an array
+* Zero-sum subarrays
+* Total decoding messages
+* Rotate array
+* Split a circular linked list into two halves
+* Capacity to ship packages within D days
+* Chocolate distribution problem
+* Tower of Hanoi
+* Rotten oranges
+* Zigzag tree traversal
+* Next permutation
+* Egg dropping puzzle
+* Palindromic partitioning
+* Alien Dictionary
+  ([Glassdoor][1], [GeeksforGeeks][2])
+
+---
+
+### Interviewer & Candidate‑Reported Experiences (Glassdoor & GeeksforGeeks)
+
+#### From GeeksforGeeks Interview Experience (On-Campus)
+
+* **Round 1 (DSA-focused)**: Three problems from **dynamic programming**, **trees**, and **graphs**. Examples:
+
+  * **Tree pick-or-don’t-pick DP** (maximum sum with node selection constraints)
+  * **Best Time to Buy and Sell Stock IV**
+  * **K-th ancestor in a binary tree** using **binary lifting**
+    ([GeeksforGeeks][3])
+
+* **Round 2**:
+
+  * **Disjoint Set Union (DSU)** with **offline queries** (e.g., handle edge deletions)
+  * **Geometry problem**: Find maximum slope among points and connect them
+    ([GeeksforGeeks][3])
+
+#### From GeeksforGeeks 2023 Software Engineer Interview Experience
+
+* **Round 1 (Coding assessment)**:
+
+  * Binary search (easy–medium)
+  * Trees + expected value calculations
+  * A dynamic programming problem (unspecified)
+    ([GeeksforGeeks][4])
+
+* **Round 2**:
+
+  * **Frequency operations**: support operations to add/remove elements, and retrieve min/max frequency. Solved using a hashmap.
+  * **Prime‑based journey cost**: number transformation to determine connectivity and cost; medium-level problem.
+    ([GeeksforGeeks][4])
+
+* **Round 3**:
+
+  * **Bread & sauce selection near a budget**: 0/1 knapsack dynamic programming with backtracking to reconstruct choices.
+  * **Array adjustment problem**: apply ±k to each element once to minimize the range (max–min). Some interviewer hinting required.
+    ([GeeksforGeeks][4])
+
+---
+
+### Sample Candidate Interview Questions (From Glassdoor Reports)
+
+* **Trees, graphs, and DP** problems (LeetCode medium level)
+  ([Glassdoor][5])
+* **“Flowers and Bouquets”** (LeetCode‑style DP problem)
+  ([Glassdoor][5])
+* **Move zeros to end** (array manipulation)
+  ([Glassdoor][5])
+* **Three questions: DP, strings, and reduce number to max(A, B)**
+  ([Glassdoor][5])
+* **Pancake Sorting** (LeetCode medium)
+  ([Glassdoor][5])
+
+---
+
+### Consolidated List of Problem‑Solving & DSA Questions
+
+#### Classic DSA Problems (from GFG compilation):
+
+A long list—covers trees, graphs, strings, arrays, matrices, linked lists, dynamic programming, greedy, and more. (See bullet list above.)
+
+#### Candidate‑Reported Specific Problems:
+
+* Tree DP (“pick or don’t pick”)
+* Best Time to Buy and Sell Stock IV
+* K-th ancestor (binary lifting)
+* DSU with offline queries
+* Maximum slope geometry problem
+* Dynamic Programming (unspecified)
+* Frequency operations (min/max frequency tracking)
+* Prime‑based journey cost between numbers
+* 0/1 knapsack (bread & sauces)
+* Array value adjustment via ±k to minimize range
+* Flowers and Bouquets (DP)
+* Move zeros to end
+* DP + Strings + “Reduce number to max(A,B)”
+* Pancake Sorting
+
+---
+
+### Tips for Preparation
+
+#### Broaden Your DSA Practice:
+
+* Cover **trees**, **graphs**, **arrays**, **strings**, **matrices**, **linked lists**, and **DP** comprehensively.
+* Delve into **union-find/DSU**, **binary lifting**, **knapsack**, and **range-adjustment** problems.
+
+#### Focus on Problem Patterns:
+
+* **Stateful DP**: e.g., knapsack, stock trading, pick-or-don’t-pick in trees.
+* **Transformational problems**: apply operations under constraints to minimize/maximize targets.
+* **Query optimization**: e.g., DSU offline for deletions.
+* **Geometry and combinatorics**: slopes, arranging sets near a budget.
+* **Reconstruction**: backtrack paths, decisions (e.g., knapsack choice retrieval).
+
+---
+
+Would you like me to group these by topics—for example, all DP or graph questions together—or provide sample solutions or coding hints for any specific problem?
+
+[1]: https://www.glassdoor.co.uk/Interview/PhonePe-Interview-Questions-E2289138.htm?countryRedirect=true&utm_source=chatgpt.com "PhonePe interview questions - Glassdoor"
+[2]: https://www.geeksforgeeks.org/gfg-academy/phonepe-interview-questions/?utm_source=chatgpt.com "PhonePe Interview Questions - GeeksforGeeks"
+[3]: https://www.geeksforgeeks.org/interview-experiences/phonepe-interview-experience-1/?utm_source=chatgpt.com "PhonePe interview experience - GeeksforGeeks"
+[4]: https://www.geeksforgeeks.org/interview-experiences/phonepe-interview-experience-for-software-engineer-2023/?utm_source=chatgpt.com "PhonePe Interview Experience for Software Engineer 2023"
+[5]: https://www.glassdoor.com/Interview/PhonePe-Software-Engineer-Interview-Questions-EI_IE2289138.0%2C7_KO8%2C25.htm?utm_source=chatgpt.com "PhonePe Software Engineer Interview Questions | Glassdoor"
+
