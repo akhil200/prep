@@ -1,0 +1,28 @@
+Design a system to manage a multi level parking lot.
+
+The system should support the following requirements:
+
+The parking lot has multiple floors, with each floor having rows of parking spots.
+It can accommodate various vehicle types, such as motorcycles, cars, and buses.
+Parking spots come in different sizes (e.g., small, medium, large). A large vehicle might require multiple adjacent spots.
+The system must be able to find and assign the first available spot suitable for a vehicle upon its arrival.
+A ticket should be generated upon entry, containing unique details like vehicle information, spot number, and entry time.
+Upon exit, the system must calculate the parking fee based on the duration of the stay and process the payment.
+Display boards at the entrance should show real time counts of available spots for each vehicle type.
+Describe the classes, data models, and core algorithms you would use. Also, discuss how you would handle scalability and concurrency for a busy parking lot with many vehicles entering and exiting simultaneously.
+
+
+Spot - Type,Status(Occupied/Available),customerid, vehichle.
+ParkingSystem - List<Floor>  getAvailableSpots();reserveSpot();assignSpot();payfees()
+Floor - Spot[][] spots, floorNum;
+Vehichle - Type,id.
+Reservation/Ticket - entry time,customerid,floornum, spot, fee.
+Fee - 
+
+multiple entry/exit?
+
+Main - 
+reserveSpot(Vehichle,Customerid) - getAvailableSpots(Vehichle) - choose 1 spot - lock the spot - check if spot status is available -> yes - change the status to Occupied and create a reservation/ticket and return it. in case of no return - Please choose another spot.
+payfees() - calculate fees() and then do payment.
+calculate fees - based on time and spot type determine fees based on strategy pattern.
+

@@ -51,6 +51,8 @@ public class BookMyShow {
             Ticket ticket = new Ticket(showid,userID,seats);
             System.out.println("Tickets booked successfully by: "+ userID);
             return ticket;
+        }else{
+            // set status of seats to available
         }
         // can throw exception.
         return null;

@@ -1,0 +1,24 @@
+LLD round on how to design Train ticket booking(IRCTC). Several use cases like 
+book trains between stations, 
+find trains, 
+how to assign seats, routes, 
+letting users book tickets if user dropped in between and seat is vacant post certain station etc.
+Majorly started from DB schema and how overall usecses would work via sql queries.
+
+
+book trains(source,destination,numseats)
+check for available seats.
+
+DB 
+trains -id,name, List<Coach>, schedule,source,destination,map<station name,time> - source,destination - Primary key.
+Coach - list<seat>, no.
+seat - status, no.
+schedule - list<pair<day,time>> - 7 elements for week.
+booking - ticket number, source,destination, time, numseats.
+user - id, name,email,phonenumber.
+
+LLD round on how to create Checkout system after adding items to cart.
+Should handle authentication and authorization for all API calls. Started with entities and was asked for Producton ready code. Wrote modular services with abstraction, interfaces. Used patterns, asked for more patterns so that this could be improved. Explained on that part. Interviewer was satisfied. Didn't ask to run the code.
+
+
+Then the inteviewer asked to design an elevator system (more on the logic side rather than high level design) which is time efficient as well as energy efficient. I gathered the requirements. Wrote downt the use cases/scenarios. Explained them.

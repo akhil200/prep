@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/LLD/ElevatorMera/ElevatorMera.iml" filepath="$PROJECT_DIR$/LLD/ElevatorMera/ElevatorMera.iml" />
+      <module fileurl="file://$PROJECT_DIR$/LLD/FileSystem/FileSystem.iml" filepath="$PROJECT_DIR$/LLD/FileSystem/FileSystem.iml" />
+      <module fileurl="file://$PROJECT_DIR$/LLD/JS/JS.iml" filepath="$PROJECT_DIR$/LLD/JS/JS.iml" />
+      <module fileurl="file://$PROJECT_DIR$/LLD/LLD.iml" filepath="$PROJECT_DIR$/LLD/LLD.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/MS.iml" filepath="$PROJECT_DIR$/.idea/MS.iml" />
+      <module fileurl="file://$PROJECT_DIR$/LLD/MessageQueue/MessageQueue.iml" filepath="$PROJECT_DIR$/LLD/MessageQueue/MessageQueue.iml" />
+      <module fileurl="file://$PROJECT_DIR$/LLD/PV/PV.iml" filepath="$PROJECT_DIR$/LLD/PV/PV.iml" />
+      <module fileurl="file://$PROJECT_DIR$/LLD/SnakeLadder/SnakeLadder.iml" filepath="$PROJECT_DIR$/LLD/SnakeLadder/SnakeLadder.iml" />
+    </modules>
+  </component>
+</project>

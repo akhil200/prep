@@ -1,0 +1,200 @@
+Functional Requirements - Clarifying questions and assumptions.
+Entities/Model/DS Class Diagram?
+Code - Functionality via Services - extensible,modular,readable, Interface,Composition,Deisgn Pattern, base cases/edge cases/scenarios - OOP,Solid.
+testing,concurrency and exception handling.
+Optimisation,Followup - design choice Tradeoffs.
+
+ 
+Java proficiency
+
+4. Concurrency is heavily emphasized (not theoretical)
+Concurrency and multithreading came up constantly, and not at a whiteboard level.
+
+Topics included:
+
+Locks and synchronization
+Worker pools and queues
+Async vs threads
+Race conditions
+Backpressure and load
+Failure handling
+If you have not written concurrent code recently, this is a real gap to close.
+https://enginebogie.com/u/anomaly2104/offerings/PATH/498/zero-to-hero-in-multithreading-recorded-videos-ace-your-concurrency-interviews
+
+elevator, twitter , parking.
+
+File System done
+Rate Limiter done
+Job Scheduler revised
+InMemoryCache/LRU cache revised
+Distributed cache revised.
+Snake and ladder done.
+Elevator
+Food Delivery system
+Uber/Ride booking system
+
+
+
+LRU,
+ELEVATOR
+Rule engine for expenses -- alert
+database - done.
+trie 
+chess game.
+image serving library and hangman game , kindle - uber level.
+simplified twitter.
+
+-----
+engine bogie
+
+ -----
+  Round 4 - Low-Level Design (LLD) (60 minutes): This round focused on Low-Level Design, specifically designing an elevator system. The discussion included creating a UML diagram, implementing assignment logic, defining scheduling strategies, and ensuring a clean Object-Oriented Programming (OOP) design.
+
+You need to design the classes and logic for an elevator system. Instead of drawing diagrams, write the class structures and methods that capture the behavior.
+
+Requirements:
+
+Add requests from users.
+Assign a request to the most suitable elevator.
+Move the elevator floor by floor while updating its state.
+Open/close doors when reaching requested floors.
+Example:
+
+Building has 3 elevators:
+Elevator A: at 2nd floor, moving up.
+Elevator B: at 5th floor, idle.
+Elevator C: at 8th floor, moving down.
+Request comes from 4th floor (up).
+System should allocate Elevator B as it is idle and closest.
+
+
+Elevator - current floor, status, direction,capacity. move. open/close gate.
+System - list<Elevator> , elevator Selection strategy
+Elevator Selection Strategy -
+Main - requestElevator(floor,direction)
+
+----
+ Round 2 - Low-Level Design Round (45 minutes): This round focused on object-oriented design principles and system architecture for a password validation system.
+
+Design a low-level system for validating passwords that can apply different validation rules based on user roles (e.g., admin, regular user, super admin).
+
+Your design should prioritize extensibility, allowing for easy addition of new roles and corresponding password rules without modifying existing code. Consider common password complexity requirements (minimum length, special characters, numbers, uppercase/lowercase).
+
+Requirements:
+Role-Based Validation: Implement different password validation logic for at least three distinct user roles (e.g., 'admin', 'regular', 'super_admin').
+Extensibility: The system should be easy to extend with new roles and their specific validation rules.
+Configurable Rules: Individual validation rules (e.g., minimum length, requirement for special characters, numbers) should be configurable per role.
+Clear API: Design an intuitive API for performing password validation given a password string and a user role.
+Feedback: The system should return clear feedback on which rules were violated if validation fails.
+
+ ---
+  Round 2 - Low-Level Design (60 minutes): This round required designing an alert monitoring system for machines and various sensors, focusing on object-oriented design, data flow, and state management. The discussion also touched upon different architectural approaches for data ingestion and the inclusion of a 'View' component.
+
+
+Design a sophisticated Alert Monitoring System capable of receiving and processing alerts from various services within an ecosystem. The system should analyze these alerts based on predefined rules, which include sliding windows, tumbling windows, thresholds, and time constraints. Upon matching specific conditions, the system must trigger corresponding actions such as sending emails, SMS, or other notifications.
+
+The primary focus will be on illustrating your design approach, highlighting the application of SOLID principles and other design patterns to justify your choices. The designed system should emphasize extensibility, allowing for easy adaptation to new requirements or changes in the environment. Testability is another critical aspect, with the expectation that the system can be validated against a set of test cases provided during the review. Additionally, the design should facilitate ease of use, ensuring that new users can efficiently interact with the system without a steep learning curve.
+
+---
+Design the core object‑oriented components of a classic chess game that allows two human players to play against each other.
+
+Requirements
+
+Represent the 8x8 board and the initial placement of all pieces.
+Model each type of piece (Pawn, Rook, Knight, Bishop, Queen, King) with its movement rules.
+Provide a way to validate a move, including special moves such as castling, en passant, and pawn promotion.
+Detect check, checkmate, and stalemate conditions.
+Manage turn order and enforce that only the player whose turn it is can move.
+Allow undo of the last move.
+Expose a simple API for the UI layer to query the board state, make a move, and retrieve game status.
+Keep the design extensible for future features like AI opponent, new types of pieces/moves or networked multiplayer.
+Expectations
+
+Identify the main classes, their responsibilities, and relationships (e.g., composition, inheritance).
+List key methods for each class with brief signatures.
+Mention any design patterns that would help (e.g., Strategy for move validation, Observer for UI updates).
+Discuss how SOLID principles are applied in your design.
+Possible Extensions:
+
+Implement player matching strategy based on number of wins,scores,average time to win- strategy can be easy(use only score),medium(score and no of wins) and hard(based on all fields)
+
+
+---
+leetcode
+Problem type: Object-oriented design
+Experience: I expected live coding, but it was mostly discussion. Defined requirements, classes, functions, and explained OOP principles (SRP, encapsulation, etc.).
+Tip: Focus on design clarity and explain your decisions step by step. Use real-life examples if possible.
+
+----
+It was also a modification of leetcode hard problem. We discuss the intial design and interface of the solution and then implemented it. We solved this problem in 50 minutes but implementation was in python. Interviewer was looking for java solution. But I didn't had any expertise in java so he asked me to take a one time help of chatgpt but atleast implement the interface in java. I was able to do that as well. We wrap this round in 80 minutes.
+
+Interviewer was really good and keep giving breadcrumbs whenever I was deviating from the solution.
+
+----
+LLD: asked to design an agentic workflow
+
+---
+Second Round : Interviewer shared a problem description. It was basically a LRU cache in disguise. He asked me to code it. In middle of the interview when he saw I was using ordered dict he asked me to dont use it. I then coded LRU without ordereddict. I completed it and then we tested the code. It worked fine. He then gave me another problem description and said which approach I will use. I understood it quickly and gave approach he seemed satisfied with answers.
+
+---
+R2 - 1hr (b2b on the same day) - Random technical questions + implement thread pool & one more DSA question (time wasn't there, so approach only)
+
+---
+Design Low-level design of Cache.
+Designed the Cache using OOD principles, SOLID principles and strategy pattern for eviction policy.
+Coded for LRU Eviction policy and ran the complete code.
+Interviewer was impressed by the code quality.
+
+---
+Design Snake and Ladder game - Had to explain the design and implemented 95% of the code as well.
+Wasn't able to complete the code but overall had a good discussion with the interviewer and she seemed happy.
+
+---
+Design Parking Lot - Had to explain the design and implemented 95% of the code as well.
+Follow-up question - how will you handle concurrency
+I said I will prefer pessimistic locking - even though most web apps use optimistic locking
+Verdict - Should be Hire(/ Strong Hire)
+
+---
+Two interviews were scheduled on the same day.
+
+Unfortunately, I joined the first interview late — I had noted the time as 11 AM, but it was actually 10 AM. Around 10:10, the recruiter called to inform me that the interviewer was waiting, and I quickly joined. Thankfully, the interviewer was very understanding.
+
+We began with a brief discussion about my background and work experience.
+Then he gave me a DSA question —
+
+Check if a given linked list is a palindrome.
+
+I quickly wrote and executed the code for the given test cases. As we had less time, he didn’t go into deep follow-ups and moved on to an LLD + DSA hybrid question —
+
+Design a simplified version of Twitter.
+
+He expected a runnable code, and while explaining my approach, he also asked a few high-level design (HLD) questions around scalability.
+He seemed satisfied by the end of the discussion.
+
+---
+Design Elevator System
+
+UML diagram
+Write working code for elevator assignment logic
+Scheduling strategy
+Handling multiple requests
+Clean OOP design
+
+---
+Round 2(LLD): Design Database SDK supporting multiple databases and multiple kinds of authentication to connect to those databases. Basically, you need to create this client side SDK and the client should be able to use it to connect to their respective databases in their application.
+Standard followup like handling concurrency, handling different types of auth mechanisms, etc.
+
+CQ-
+What time period is data captured and stored?
+what is sliding and tumbling window?
+
+
+Requirements
+
+Capture data from services where alerts consist of metric,value,time range,window type.
+Analyse those alerts based on predefined rules - metric,time range,window type,threshold.
+based on the alerts,system should send notifications via SMS,email channel.
+
+
+

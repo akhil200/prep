@@ -62,10 +62,44 @@ https://www.designgurus.io/answers/detail/top-concurrency-and-multithreading-for
 
 Examples-:
 
-BMS, parking spot, similar concurrecny Problems
-odd even printer(Oracle),
-producer consumer problem
-message queue LLD.
+#1.BMS, parking spot, similar concurrecny Problems done.
+#2.Leetcode concurrency problems
+#3.odd even printer(Oracle) done.
+#4.producer consumer problem
+
+Solutions
+Semaphores: Use counting semaphores to track empty slots (for producers) and filled slots (for consumers), and mutexes for exclusive buffer access.
+Locks & Condition Variables: In multithreaded environments, locks (mutexes) ensure mutual exclusion, while condition variables signal when the buffer state (full/empty) changes. 
+
+#5.message queue LLD - done
+
+#6.problems like following(Rubrik)
+#6.1
+washroom, fixed no of urinals.
+2 type of people can use - republicans/democrats.
+ at a time, either people of 1 party or equal no of people of both the parties can be in washroom.
+
+ for each incoming request, determine wether - allowed or not.(print metadata like which people are waiting, when can be allowed next?)
+
+
+#6.2
+system calls given - read(offset,length) and write() 
+but write are much faster than read()
+task is to implement copy() functionality for a large doc from 1 memory space to another memory space.
+
+solution - multithreading of read calls.
+
+focus - size of buffer ??
+ans - equals to size of page block in main memory.(4KB for real world machines).
+
+what happens if buffer very large.
+context switching b/w system calls and ..., increased overhead etc.
+
+what happens if buffer very small.
+inefficient. multiple calls leading to higher latency.
+
+
+
 
 Study-:
 Start with Basics → Threads, synchronized, volatile, wait/notify.

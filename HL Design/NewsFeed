@@ -1,0 +1,9 @@
+https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-news-feed
+https://blog.algomaster.io/p/designing-a-scalable-news-feed-system
+https://www.hellointerview.com/community/questions/twitter-amazon-product/cm6zh0pli00053b6qfm6cd9bu
+
+drive(Twitter) and notes
+
+push vs pull tradeoffs and hybrid approach.
+Optimisation - pagination, caching most recent posts.
+

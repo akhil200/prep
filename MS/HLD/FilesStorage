@@ -1,0 +1,70 @@
+Design a system to efficiently store and query a large volume of files.
+
+large file - 1MB to 2 GBs. 
+any format  .txt 
+query based on what date - upload time.
+metadata about the files.
+10K calls/hour for upload.
+100k queries/hour.
+
+expected latency - 
+
+Requirements
+Upload a file to the system.
+mechanism for storage of file contents and metadata of the file.
+query the files based on upload date and it should return file metadata and later on the files.
+
+
+User -> LB -> Ingestion service -> DB.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Requirements:
+File Ingestion: How would files be ingested into the system, including metadata like creation or upload timestamps?
+Storage Mechanism: Choose and justify a suitable storage solution (e.g., object storage, distributed file system) considering factors like cost, durability, and access patterns.
+Indexing for Date Ranges: Design an indexing strategy that allows for quick and accurate querying of files based on their associated date range. Consider how to handle large numbers of files and wide date ranges.
+Query API: Define an API for users to specify a date range (start date, end date) and retrieve all relevant files.
+Scalability: The system should be able to scale to handle a large number of files (billions) and frequent queries.
+Exact Match: Guarantee that the query results contain exactly the files whose relevant timestamp falls within the requested range, with no false positives.
+
+
+
+type of files?
+size of files?
+no of files - 1B files.
+fetch files based on date range - file creation date? modified date?
+
+User -> LB -> Ingestion Service (accepts user request to upload file,creates entry in metadata DB and return preSigned URL to client so that client can directly upload to GCS buckets and server does not have to be involved - so that server is not a bottleneck.)
+preSigned URL are safe as well.
+              Query Service ()
+
+
+File metadata DB - fileid, upload timestamp,name,size,link to GCS buckets etc -  partitoned based on fileid for scale(1B). Indexing based on timestamp for querying.
+GCS buckets - files stored actually.
+
+Scale - 
+Support large files - chunking and uploading/downloading based on presigned URLs
+Handle large no of queries - Connection pooling, pagination,
+low latency for the query - indexing based on time range.

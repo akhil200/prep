@@ -1,14 +1,16 @@
+DPE 
+caching, language frameworks - raptor and kraken, 
+
 TDP architecture.
 
 quality gate checks like oss scan, ft pass rate, coverage threshold,active deployment, keymaker validation,sq validation before production relerase of a component.
 
+capture,store and display execution metadata and summary results which acts as a source of truth for gating criteria while production deployments.
+
 Listeners - capture test execution metadata like status,count,failure reason,execution time,correlation id,ci details, gitdetails,execution parameters, flakiness score etc.
-cataloging is done.
-publisher apis are called.
 
-
-microservice based architecture.
-publisher apis.
+publisher apis are called for tdp microservices where done the cataloging and massaging of the data.
+(microservice based architecture)
 data persisted into GCP datastore.
 queried by ui and release checklist.
 
@@ -148,3 +150,161 @@ inclusion and exclusion functionality.
 requirement gathering,
 
 designing the logic for microservices.
+
+#include <bits/stdc++.h>
+
+using namespace std;
+
+string ltrim(const string &);
+string rtrim(const string &);
+
+
+/*
+
+Example
+xample 1
+
+inputStr = "I love to play football and basketball."
+
+tagList = ["football", "basketball"]
+
+Output: "I love to play <b>football</b> and <b>basketball</b>."
+
+ 
+
+Example 2
+
+inputStr = "I enjoy reading books about science and history."
+
+tagList = ["books", "science", "history", "sports"]
+
+Output: "I enjoy reading <b>books</b> about <b>science</b> and <b>history</b>."
+
+ 
+
+Example 3
+
+inputStr = "The quick brown fox jumps over the lazy dog. The fox was clever."
+
+tagList = ["quick", "fox", "lazy dog"]
+
+Output: "The <b>quick</b> brown <b>fox</b> jumps over the <b>lazy dog</b>. The <b>fox</b> was clever."
+
+ 
+
+Example 4 (Overlapping tags):
+
+ 
+
+inputStr = "I love to play football and basketball."
+
+tagList = ["play football", "football and"]
+
+Output: "I love to <b>play football and</b> basketball."
+
+
+
+ * Complete the 'Embolden' function below.
+ *
+ * The function is expected to return a STRING.
+ * The function accepts following parameters:
+ *  1. STRING inputStr
+ *  2. STRING_ARRAY tagList
+ */
+
+bool comp(vector<int> a,vector<int> b){
+    return a[0]<b[0];
+}
+
+vector<vector<int>> mergeIntervals(vector<vector<int>> intervals){
+    vector<vector<int>> output;
+    sort(intervals.begin(),intervals.end(),comp);
+    output.push_back(intervals[0]);
+    for(int index=1;index<intervals.size();index++){
+        vector<int> prev=output[output.size()-1];
+        if(intervals[index][0]<prev[1]){
+            output.pop_back();
+            prev[1]=max(prev[1],intervals[index][1]);
+            output.push_back(prev);
+        }
+        else{
+            output.push_back(intervals[index]);
+        }
+    }
+    return output;
+}
+
+vector<int> getInterval(string inputStr,string s){
+    vector<int> output;
+    for(int index=0;index<inputStr.size()-s.size();index++){
+        if(inputStr.substr(index,s.size())==s && (inputStr[index+s.size()]==" " || inputStr[index+s.size()=="."]){
+            output.push_back(index);
+            output.push_back(index+s.size());
+        }
+    }
+    return output;
+}
+
+string Embolden(string inputStr, vector<string> tagList) {
+    vector<vector<int>> intervals;
+    for(int index=0;index<tagList.size();index++){
+        string s =tagList[index];
+        vector<int> interval = getInterval(inputStr,s);
+        intervals.push_back(interval);
+    }
+    intervals = mergeIntervals(intervals);
+    
+}
+
+
+int main()
+{
+    ofstream fout(getenv("OUTPUT_PATH"));
+
+    string inputStr;
+    getline(cin, inputStr);
+
+    string tagList_count_temp;
+    getline(cin, tagList_count_temp);
+
+    int tagList_count = stoi(ltrim(rtrim(tagList_count_temp)));
+
+    vector<string> tagList(tagList_count);
+
+    for (int i = 0; i < tagList_count; i++) {
+        string tagList_item;
+        getline(cin, tagList_item);
+
+        tagList[i] = tagList_item;
+    }
+
+    string result = Embolden(inputStr, tagList);
+
+    fout << result << "\n";
+
+    fout.close();
+
+    return 0;
+}
+
+string ltrim(const string &str) {
+    string s(str);
+
+    s.erase(
+        s.begin(),
+        find_if(s.begin(), s.end(), not1(ptr_fun<int, int>(isspace)))
+    );
+
+    return s;
+}
+
+string rtrim(const string &str) {
+    string s(str);
+
+    s.erase(
+        find_if(s.rbegin(), s.rend(), not1(ptr_fun<int, int>(isspace))).base(),
+        s.end()
+    );
+
+    return s;
+}

@@ -1,0 +1,116 @@
+LLD
+Design Parking lot.
+Just had to code the outline of all methods and classes.
+Some follow up questions like:
+
+how to make system fast while fetching empty slots.
+Deep Dive on reddis cache. Question like why it can't be used in place of DB
+Parallelism vs Concurrency
+Some question from resume.
+
+Machine Coding.
+Desing file management system with folloiwing methods:
+
+cp
+mv
+mkdir
+pwd
+Need to make fully functional code for each methods.
+
+----
+This was Food Delivery System Design. Expectation:
+
+Start with a quick HLD overview.
+Move into DB schema design, geospatial DBs for nearby restaurant queries.
+API design + service-level architecture.
+Wrap up with patterns (Factory/Observer etc).
+All done live on Excalidraw. Felt really good about this round. Positive signal
+
+------
+
+Questions to explain:
+
+SOLID Principles
+Design Patterns (then specific design patterns such as Chain of Responsibility, Decorator, Observer, PubSub)
+How do you measure a system's performance
+LLD: Design Meeting Scheduler.
+
+-------
+Design Book my show
+Discussion: detailed entity models, API contracts, concurrency control for bookings
+
+-----
+He asked me to design a system like Bookmyshow, where user could add theaters, book the seats, see all the shows and so on.
+The LLD round did not go well for me, as he asked multiple questions related to the design that I created and wasn't able to answer them.
+At the end he asked few managerial questions as well.
+
+What will you do if you are stuck with an issue and you have release of that feature coming up in next 5 days.
+What will you make sure before the production release?
+
+------
+Question: Design a Booking.com-style hotel reservation system.
+Result: Strong Hire
+
+Covered:
+
+High-Level Design (HLD): service boundaries, data flow, scaling strategies, component interactions (API Gateway, Search Service, Booking Service, Review Service, etc.)
+Low-Level Design (LLD): detailed class/data models, DB schema, API contracts, concurrency control for bookings
+Key Requirements:
+
+Search & Filtering (location, dates, price, ratings, amenities)
+Availability & Booking
+Real-time room availability, concurrency control to prevent double-booking
+Booking creation, modification, cancellation
+User Reviews & Ratings
+Scalability & Reliability
+Caching, load balancing, DB sharding by region
+High-QPS handling during peak seasons
+API Design & Data Model
+Endpoints: /search, /book, /cancel, /reviews
+Schema: Hotel, Room, Booking, User, Review tables
+
+------
+1. Vending Machine
+2. BookMyShow
+3. Zomato/Swiggy
+4. Digital Wallet
+5. Snake and Ladders
+6. Slack
+7. Elevator System
+8. Splitwise
+----
+
+The LLD round was focused on designing an Elevator System. I discussed:
+
+Entities like Elevator, Floor, Request, Controller, etc.
+Design patterns like Strategy, Observer, and Singleton
+Class relationships and interaction flow
+But I couldn’t complete the code implementation within the given time.
+
+---
+
+In the second round, I was asked to design a Google Drive-like system.
+This included discussing storage structure, sharing, file metadata, folder hierarchy, and access control.
+
+Again, I received positive feedback from the interviewer.
+
+------
+
+Low level design round - Design an audit system for different type of entities
+Round 2 - Design a lld for auction System'
+---
+Book my show in depth discussion
+----
+1. Design Airplane Booking System. Model, APIs and Seat Selection Process was discussed
+
+
+
+
+bms/booking.com/airline management, parking lot,elevator(lite).
+meeting scheduler,audit system,auction system, filesystem.
+hashmap,inmemory cache with TTL.
+
+Food delivery.
+booking.com HLD.
+google drive
+whatsapp/slack.

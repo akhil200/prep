@@ -1,0 +1,69 @@
+BQ vs Datastore for analytics use case
+
+Context - 
+Opinion A - tech lead - BQ. reason = suitable for aggregation and querying for analytics use case.
+Opinion B - me - ds - reason - data was already present in DS and we have to migrate the data to BQ if we wanted to use BQ.
+
+conflict came to light in design discussion.
+
+requirement - 
+service level agreement - latency < 10 seconds.
+
+i did POC to analyse the result.
+data dump.
+results.
+
+considered opinion of others ..
+
+we had a discussion on the poc.
+and sla was non negotiable.
+so we proceeded with this approach..
+
+
+ SITUATION
+
+  At PayPal, our team managed test execution data stored in Google Cloud Datastore, which powered analytical dashboards in PowerBI for developer teams to track pass rates, coverage, and test cycle time.
+
+  We received a new requirement to build an analytics feature with a strict SLA of latency under 10 seconds. During the design discussion, a conflict emerged between me and my tech lead:
+
+  - Tech Lead's position (BigQuery): BigQuery is purpose-built for aggregation and analytical querying, making it the right tool for this use case.
+  - My position (Datastore): The data already resided in Datastore. Migrating to BigQuery would add significant overhead—data migration effort, sync mechanisms, and additional infrastructure complexity.
+
+  The discussion became heated as we both strongly advocated for our approaches. I was convinced that avoiding migration would save time and reduce operational burden.
+
+  ---
+  TASK
+
+  My responsibility was to ensure we chose the right technical solution that met the non-negotiable SLA of <10 seconds latency while also being maintainable and scalable. Given the disagreement, I needed to objectively validate both approaches rather than let the conflict stall progress.
+
+  ---
+  ACTION
+
+  1. Conducted a POC: Instead of continuing the debate, I proposed we let data decide. I performed a proof-of-concept comparing both approaches:
+    - Executed representative analytical queries on Datastore
+    - Did a data dump to BigQuery and ran the same queries there
+    - Measured latency, query complexity, and resource utilization
+  2. Documented the Results Objectively: The POC clearly showed that Datastore struggled with complex aggregations—queries were exceeding 15-20 seconds, violating the SLA. BigQuery returned results in 2-3 seconds for the same queries.
+  3. Acknowledged I Was Wrong: I scheduled a 1:1 with my tech lead before the team discussion. I told him directly:
+  "I ran the POC, and you were right. BigQuery is clearly better suited for this use case. I was too focused on avoiding migration complexity and didn't give enough weight to the query performance requirements. I appreciate you pushing back."
+  4. Facilitated the Team Discussion: In the follow-up design meeting, I presented the POC findings transparently, including my initial stance and why the data changed my mind. I credited the tech lead for advocating the correct approach.
+  5. Committed Fully to the Chosen Path: Once we aligned on BigQuery, I actively contributed to the migration strategy and pipeline design, ensuring I was fully invested in the solution I had initially opposed.
+
+  ---
+  RESULT
+
+  - Technical Outcome: The BigQuery-based solution met the SLA comfortably with ~2-3 second query latency, well under the 10-second requirement.
+  - Relationship Outcome: By acknowledging my mistake directly and privately first, I preserved the professional relationship with my tech lead. He appreciated the honesty and the data-driven approach.
+  - Team Culture Impact: The incident reinforced a healthy team norm—disagree with data, commit once decided. It showed that ego doesn't drive decisions; evidence does.
+  - Personal Growth: I learned to separate my attachment to an idea from the objective merit of the solution. Now I actively seek to disprove my own assumptions before advocating strongly.
+
+  ---
+  Key Takeaways to Highlight in Interview
+
+  | Competency          | Demonstrated Behavior                                                  |
+  |---------------------|------------------------------------------------------------------------|
+  | Admitting Mistakes  | Proactively acknowledged being wrong in a 1:1 before the group meeting |
+  | Conflict Resolution | Used data (POC) to resolve disagreement objectively                    |
+  | Professionalism     | Credited colleague publicly, committed fully to the chosen solution    |
+  | Growth Mindset      | Reflected on the bias and changed approach for future decisions        |
+

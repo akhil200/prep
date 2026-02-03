@@ -4,8 +4,14 @@ Tree, string , combinatorial,Hybrid.
 pyq.
 https://leetcode.com/discuss/post/458695/dynamic-programming-patterns-by-aatalyk-pmgr/
 https://leetcode.com/problem-list/2k3sd0q5/
+https://www.geeksforgeeks.org/dsa/top-50-dynamic-programming-coding-problems-for-interviews/
+
+
+
+
 
 Here are the **dynamic programming (DP)**–related questions that candidates have reported encountering during PhonePe's **problem-solving / data structures rounds** for **mid-level software engineer (SDE)** roles:
+
 
 ---
 

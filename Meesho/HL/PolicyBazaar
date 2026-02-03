@@ -1,0 +1,93 @@
+Design an insurance aggregator system (Policybazaar), with a catch that we will need to manage the inventory of the insurance as well, can not have an unlimited number of insurances and had other functional requirements such that the insurance company can take some time to approve and provide insurance.
+Discussions went around failures at making payments.
+
+
+FRs
+Users can register and buy different categories of insurances.
+Users can submit a claim and then after processing,receive the payment.
+What happens on payment failed?
+inventory management of insurances also in scope.
+
+NFRs
+Scalable,Consistency and fault tolerance.
+
+Entities - 
+User - id,name.
+Insurance - category,duration,amount,id,metadata - T&C pdf.
+Policy - userid,insuranceid,payment date, start date,renewal date, metadata - T&C pdf,paymentid, List<Insurer>
+Payment - id,amount,status.
+Claim - status - Submitted/Approved/Processed, initiationdate,claimid, policyid,amount,metadata details.
+Insurers - id,name.
+Inventory?
+
+APIs
+#1. Browse available insurances - 
+GET v1/insurances?category=
+
+#2.POST v1/createPolicy
+{insurance_id,
+start date,
+payment mode}
+-
+{
+    policy_id and policy object details
+}
+
+#3.POST v1/createClaim
+{
+    claim object.
+}
+- {
+    claim object
+}
+
+#4. GET v1/claimStatus?claimid=""
+
+#5. POST v1/initiatePayment
+{
+    claim_id
+}
+{
+
+}
+
+Component diagram
+User -> lb -> Microservices ->DB
+
+Microservices->
+INsurance services - CRUD insurances. caching frequnetly accessed keys.
+Policy service - CRUD policy.
+Claim service - 
+Payment Service -
+Inventory management service - 
+
+Workflow 
+policy service - receive user request, validate the user request, check with inventory service if the policy is available, if yes create a policy, update db,
+initate payment using payment service which completes payment 
+and return response and trigger sending of policy document to users email.
+
+Claim service - 
+validate the claim request and put in queue to send it to approvers and update the DB and send confirmation to user that claim request is received.
+a daemon which will be processing the requests which are approved/rejected by the approvers whcih will initiate payment in case of approval and send rejection response to user in case of rejection.
+status updates will be taken care by this.
+
+Payment service - initiate,confirm and on failure , retry with idempotency key.
+policy payment 
+claim payment - status of payment.
+
+Inventory service 
+orderbook of demand and supply based on which allow policy creation.
+
+
+fault tolerance - 
+retry on failure with idempotency key.
+handle failure gracefully.
+services in az.
+
+scale - consistent hashing/Load balancing.
+indexing, sharding.
+
+
+
+
+

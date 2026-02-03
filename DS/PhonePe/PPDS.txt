@@ -10,7 +10,6 @@ https://leetcode.com/problem-list/n1em4gfr/ - Phonepe
 
 https://neetcode.io/practice
 
-Topic wise - Revision list in DS/PS/Lists google doc
 backtracking,memoization,sliding window/2 pointers,stack/queue,heap/hashing etc.
 
 
@@ -34,6 +33,7 @@ Minimum Cost to Cut a Stick	- revise
 Best Time to Buy and Sell Stock III	- done
 Find Minimum Time to Finish All Jobs Approach same as split array largest sum
 Decode Ways II	- done
+
 ----
 
 Number of Islands II - https://algo.monster/liteproblems/305
@@ -210,8 +210,5 @@ If you'd like, I can share similar insights on trees, dynamic programming, or sy
 [5]: https://www.glassdoor.co.in/Interview/PhonePe-Interview-Questions-E2289138.htm?utm_source=chatgpt.com "100+ PhonePe Interview Questions & Answers | Glassdoor"
 [6]: https://enginebogie.com/interview/experience/phonepe-software-development-engineer-2/141?utm_source=chatgpt.com "141. PhonePe Interview Experience for Software Development Engineer 2"
 [7]: https://www.glassdoor.ie/Interview/PhonePe-Software-Engineer-Interview-Questions-EI_IE2289138.0%2C7_KO8%2C25.htm?utm_source=chatgpt.com "PhonePe Software Engineer Interview Questions | Glassdoor"
-
-
-expedia, intuit and indeed - SDE-3
 
 

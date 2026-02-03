@@ -1,0 +1,62 @@
+notification system
+whatsapp
+URL shortener
+Scalable key value store
+file sotrage system  - custom requirements
+book my show 
+
+e-commerce website
+
+job scheduler - done.
+Top k youtube/amazon ranking system done
+Social media/twitter news feed done
+amazon/inventory revision done
+file storage system - done
+book my show done
+scalable notification system
+rate limiter
+
+---
+Design a movie ticket booking service that can be offered as a SaaS platform serving hundreds of millions of customers worldwide.
+
+The system should enable users to browse movies, view showtimes, select seats, process payments, and receive electronic tickets. Discuss the high‑level architecture, core components, data flow, storage solutions, API design, scaling strategies, fault tolerance, and any caching or load‑balancing mechanisms you would employ.
+
+---
+
+Design the backend system for a TinyURL-like service that shortens long URLs into compact, easy-to-share links. When a user provides a long URL, the system generates a short URL that redirects to the original one.
+
+Requirements:
+
+Core Functionality:
+
+Given a long URL, generate a unique short URL.
+When a short URL is accessed, it should redirect to the original long URL.
+Support both custom aliases (if provided) and auto-generated short links.
+Constraints & Scale:
+
+Assume the service has 200M daily requests.
+Should be highly available and fault tolerant.
+Short URL should be unique and not collide.
+Links should not expire unless explicitly set.
+Non-Functional Requirements:
+
+Low latency: Short URL redirection must be fast.
+High availability: System should work even if some servers are down.
+Scalability: Should handle growing user base and billions of URLs.
+Analytics (Optional): Track how many times each short URL is accessed.
+Example Flow:
+
+Input: https://www.amazon.com/some/very/long/product/url
+Output: https://tiny.in/aZ93Kd
+User clicks on tiny.in/aZ93Kd → Redirects to the Amazon product page.
+---
+Design a comprehensive policy management system for an enterprise environment (e.g., within a security team like MS 365) that handles two primary automation tasks:
+
+Policy Removal for Security Incidents: Automatically detect, quarantine, and remove policies that might have been inserted by an unauthorized entity, such as a hacker, to prevent security breaches or malicious configurations.
+Automated Policy Reset: Ensure the entire system, or specific components, automatically resets to a predefined set of default policies on a daily basis for consistent baseline enforcement.
+This is an open-ended design problem. Candidates should clarify functional and non-functional requirements by asking pertinent questions. The discussion should cover various aspects including API design, data flows, database schema (considering policy pointers and versioning), and handling multi-datacenter deployment challenges, specifically addressing issues like master-slave replication inconsistencies and resilience against corrupted policies being pushed across datacenters.
+---
+
+Design a scalable notification system that can handle millions of users receiving notifications in real-time. The system should support various types of notifications (email, SMS, push notifications) and allow users to customize their notification preferences. Consider factors such as delivery guarantees, latency, and fault tolerance in your design.
+---
+Design a rate limiter that can handle high traffic loads while ensuring fair usage among users. The rate limiter should support different strategies (e.g., fixed window, sliding window, token bucket) and be able to enforce limits based on various criteria (e.g., per user, per IP address, per API key). Discuss how you would implement this system to be scalable, reliable, and efficient.

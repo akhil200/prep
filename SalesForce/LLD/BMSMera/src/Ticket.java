@@ -1,4 +1,5 @@
 import java.util.List;
+import model.SC;
 
 public class Ticket {
     int showID;

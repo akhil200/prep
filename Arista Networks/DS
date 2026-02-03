@@ -1,0 +1,78 @@
+#include <iostream>
+#include<bits/stdc++.h>
+using namespace std;
+
+int skippedElement(vector<int> arr){
+  int lo=0;
+  int hi=arr.size()-1;
+  int n=arr.size();
+  int ans=0;
+  //0,5
+  //3 5
+  //3 4
+
+  while(lo<hi){
+    int mid=lo+(hi-lo)/2;
+    cout<<lo<<"lo"<<hi<<"hi"<<arr[mid]<<"arrmid"<<arr[lo]<<endl;
+    if((mid+1)< n && arr[mid]!=arr[mid+1]-1){
+      return arr[mid]+1;
+    }
+    if(arr[mid]-arr[lo]==(mid-lo)){
+      lo=mid+1;
+    }
+    else{
+      ans=arr[mid];
+      hi=mid;
+    }
+  }
+  return ans-1;
+}
+
+vector<vector<int>> mergeIntervals(vector<vector<int>> intervals){
+  if(intervals.size()==1)
+    return intervals;  
+  vector<vector<int>> output;
+  output.push_back(intervals[0]);
+  for(int i=1;i<intervals.size();i++){
+    vector<int> interval=output[output.size()-1];
+    pair<int,int> prev= make_pair(interval[0],interval[1]);
+    if(intervals[i][0]<prev.second){
+      output.pop_back();
+      prev.second=max(prev.second,intervals[i][1]);
+    }
+    output.push_back({prev.first,prev.second});
+  }
+  return output;
+}
+
+
+// To execute C++, please define "int main()"
+int main() {
+  auto words = { "Hello, ", "World!", "\n" };
+  for (const char* const& word : words) {
+    cout << word;
+  }
+  vector<int> arr={12,13,14,16,17,18};
+  arr={1,3};
+  //cout<<skippedElement(arr);
+//Input: n = 5, rectangles = [[1,0,5,2],[0,2,2,4],[3,2,5,3],[0,4,4,5]]
+vector<vector<int>> intervals={{0,2},{2,4},{2,3},{4,5}};
+vector<vector<int>> mergedintervals=mergeIntervals(intervals);
+if(mergedintervals.size()>=3)
+  cout<<"true";
+vector<vector<int>> intervals2={{1,5},{0,2},{3,5},{0,4}};
+vector<vector<int>> mergedintervals2=mergeIntervals(intervals);
+if(mergedintervals2.size()>=3)
+  cout<<"true";
+  return 0;
+}
+
+
+
+
+
+// Find the skipped nunber. 
+// Array : [12,13,14,16,17,18]
+// Ans: 15
+
+

@@ -1,0 +1,5 @@
+Design a movie ticket booking service that can be offered as a SaaS platform serving hundreds of millions of customers worldwide.
+
+
+The system should enable users to browse movies, view showtimes, select seats, process payments, and receive electronic tickets. Discuss the high‑level architecture, core components, data flow, storage solutions, API design, scaling strategies, fault tolerance, and any caching or load‑balancing mechanisms you would employ.
+

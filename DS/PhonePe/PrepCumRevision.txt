@@ -1,0 +1,197 @@
+Key requirement - Consistency,Competency and proficiency
+
+Prep/Revision list - https://leetcode.com/problem-list/vtfe6o9m/
+Pattern list - DS/Copy of leetcode patterns Excel.
+Neetcode
+Topic wise - Revision list in DS/PS/Lists google doc
+
+Article list(Idea/notes/template/problems)
+#1. Sliding window 
+https://leetcode.com/discuss/post/3722472/sliding-window-technique-a-comprehensive-ix2k/
+https://leetcode.com/problem-list/sliding-window/
+
+#2. Two pointer 
+https://leetcode.com/discuss/post/1688903/solved-all-two-pointers-problems-in-100-z56cn/
+
+#3. Heap
+https://leetcode.com/discuss/post/1127238/master-heap-understanding-4-patterns-whe-fb8z/
+https://leetcode.com/problem-list/heap-priority-queue/
+
+#4. Binary Search - https://leetcode.com/discuss/post/786126/python-powerful-ultimate-binary-search-t-rwv8/
+#5. Greedy - https://leetcode.com/discuss/post/5330283/mastering-greedy-algorithms-with-leetcod-d0dq/
+#6. Trees - https://leetcode.com/problem-list/2zlrh5s3/
+only for reference - https://www.techiedelight.com/binary-tree-interview-questions/
+https://www.techiedelight.com/binary-search-tree-bst-interview-questions/
+
+Tree start
+Leetcode list
+construction/diagonal traversal/top view/bottom view,iterative traversal/dfs/bfs
+Nary tree LCA,Filesystem
+combination with other techniques like TREE DP etc.
+https://leetcode.com/discuss/post/1820334/become-master-in-tree-by-hi-malik-90ky/
+https://leetcode.com/discuss/post/1094690/views-and-traversal-of-binary-tree-impor-reoj/
+/Users/akhiagrawal/Documents/def/interviewcodingpractise/src/main/java/com/conceptandcoding/Atlassian:RazorPay Prep/n-aryTreeLCA.cpp
+
+
+#include <iostream>
+using namespace std;
+
+// Define a node of the binary tree
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+
+    // Constructor
+    Node(int val) {
+        data = val;
+        left = nullptr;
+        right = nullptr;
+    }
+};
+
+int main() {
+    /*
+        We'll build this tree:
+
+                1
+               / \
+              2   3
+             / \
+            4   5
+    */
+
+    Node* root = new Node(1);      // Root
+
+    root->left = new Node(2);      // Left child of 1
+    root->right = new Node(3);     // Right child of 1
+
+    root->left->left = new Node(4);  // Left child of 2
+    root->left->right = new Node(5); // Right child of 2
+
+    // Just to verify, print some values:
+    cout << "Root: " << root->data << endl;
+    cout << "Root->left: " << root->left->data << endl;
+    cout << "Root->right: " << root->right->data << endl;
+    cout << "Root->left->left: " << root->left->left->data << endl;
+    cout << "Root->left->right: " << root->left->right->data << endl;
+
+    // (In real code, remember to delete the allocated nodes to avoid memory leaks.)
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+class Node {
+private:
+    int data;
+    Node* left;
+    Node* right;
+
+public:
+    // Constructor
+    Node(int val) : data(val), left(nullptr), right(nullptr) {}
+
+    // Getters
+    int getData() { return data; }
+    Node* getLeft() { return left; }
+    Node* getRight() { return right; }
+
+    // Setters
+    void setLeft(Node* node) { left = node; }
+    void setRight(Node* node) { right = node; }
+};
+
+int main() {
+
+    /*
+        Constructing this tree:
+
+                1
+               / \
+              2   3
+             / \
+            4   5
+    */
+
+    Node* root = new Node(1);
+
+    root->setLeft(new Node(2));
+    root->setRight(new Node(3));
+
+    root->getLeft()->setLeft(new Node(4));
+    root->getLeft()->setRight(new Node(5));
+
+    // Test prints
+    cout << "Root: " << root->getData() << endl;
+    cout << "Root->left: " << root->getLeft()->getData() << endl;
+    cout << "Root->right: " << root->getRight()->getData() << endl;
+    cout << "Root->left->left: " << root->getLeft()->getLeft()->getData() << endl;
+    cout << "Root->left->right: " << root->getLeft()->getRight()->getData() << endl;
+
+    return 0;
+}
+
+Tree end
+
+#7. DP/Recursion/Memoization - https://leetcode.com/discuss/post/7333827/the-pattern-based-approach-to-mastering-uwgbd/
+https://leetcode.com/discuss/post/458695/dynamic-programming-patterns-by-aatalyk-pmgr/
+https://leetcode.com/problem-list/2k3sd0q5/
+https://www.geeksforgeeks.org/dsa/top-50-dynamic-programming-coding-problems-for-interviews/
+LCS,LIS,REC with backtracking,Knapsack,tree, combinatorial,hybrid.
+dfs,pruning.
+
+
+#8. Backtracking - https://leetcode.com/problems/permutations/solutions/18239/A-general-approach-to-backtracking-questions-in-Java-(Subsets-Permutations-Combination-Sum-Palindrome-Partioning)/
+recursion - https://leetcode.com/discuss/post/5893690/master-the-art-of-recursion-15-essential-6uau/
+#9. DFS/BFS -  
+#10.Strings,Arrays,Matrix,LinkedList,intervals.
+2 pointer.
+
+
+Lists
+list of lists - https://leetcode.com/discuss/post/5366542/all-leetcode-articles-on-coding-patterns-1uhy/
+
+-- Number Theory/Math, bit manipulation, string matching/kmp etc.
+
+
+
+DFS BFS
+Recursion
+DP
+Heap
+
+Patterns of Hardish problems Complexity wrt what??
+
+
+Hard - 
+22 neetcode hard
+https://leetcode.com/problems/candy/description/
+https://leetcode.com/problems/ipo/
+https://leetcode.com/problems/merge-k-sorted-lists/description/
+https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii	
+https://leetcode.com/problems/lfu-cache	
+https://leetcode.com/problems/first-missing-positive	
+https://leetcode.com/problems/longest-valid-parentheses/description/
+https://leetcode.com/problems/text-justification	
+https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/description/?envType=problem-list-v2&envId=ez6zhrt3
+https://leetcode.com/problems/minimum-cost-to-merge-stones/submissions/1746428123/?envType=problem-list-v2&envId=ez6zhrt3
+https://leetcode.com/problems/frog-jump/description/?envType=problem-list-v2&envId=nxom4oih
+https://leetcode.com/problems/maximum-frequency-stack/description/?envType=problem-list-v2&envId=nxom4oih
+https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/description/?envType=problem-list-v2&envId=ah2o7hst
+https://leetcode.com/problems/split-array-largest-sum/description/?envType=problem-list-v2&envId=ah2o7hst
+https://leetcode.com/problems/sudoku-solver/description/?envType=problem-list-v2&envId=ah2o7hst
+https://leetcode.com/problems/swim-in-rising-water/description/?envType=problem-list-v2&envId=n1em4gfr
+https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/description/?envType=problem-list-v2&envId=vhcql652
+https://leetcode.com/problems/maximum-candies-allocated-to-k-children/description/?envType=problem-list-v2&envId=vhcql652
+https://leetcode.com/problems/minimum-cost-to-hire-k-workers?envType=problem-list-v2&envId=vtfe6o9m
+https://leetcode.com/problems/find-k-th-smallest-pair-distance/description/?envType=problem-list-v2&envId=vtfe6o9m
+https://leetcode.com/problems/minimum-cost-to-cut-a-stick/description/?envType=problem-list-v2&envId=2k3sd0q5
+
+Hybrid problems.
+4-5 companies archives
+Company Specific - https://github.com/malivinayak/leetcode-company-wise-problem/tree/main/eBay
+http://github.com/abimelsbk/leetcode-company-wise-problems/blob/main/LinkedIn/3.%20Six%20Months.csv
+
+Practice implementation - Haath saaf.

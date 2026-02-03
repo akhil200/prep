@@ -26,6 +26,7 @@ chat - id, sender,Participants[], type(Group/P2P) - index on participantid(find 
 Message - messageid, chatid, sender, reciever,content,time. index of sender,reciever,status.
 Last seen - user, time. index on user.
 
+casssandra for near real updates in message table.
 dynamoDB - fault tolerance, scalable, low latency, highly available.
  
 

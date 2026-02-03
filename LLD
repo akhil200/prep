@@ -1,0 +1,31 @@
+java - tpoint tech and Java print.
+theory - oop solid design pattern class diagram - LLD prep notes
+concurrency exception and unit testing - LLD folder
+examples - LLD folder
+
+java in depth
+Internal working on Streams. Streams vs Parallel streams Working of GCs. Different types of GC what actually happens when we implement an interface Internal working on concurrent hashmap.
+
+
+gaps 
+based on threads/executor service - message queue, elevator etc.
+fb,stock broker etc.
+design patterns like command, composite,chain of responsibility etc.
+
+DSA - BFS/DFS , TREE , others for intuit,ebay etc.
+
+Adobe - 
+LLD/DSA/PS/CODING/JAVA
+
+Meesho - LLD(2 hours), HLD(1 hour), HM(1 hour) - Behavioural
+
+HLD - WED THRUS
+BEHAVIOURAL - THRUS
+
+
+entities of lld 
+
+data model - following oop and solid principles.
+core concepts/tradeoffs.
+functionalities(including testing,exception handling and concurrency) following design patterns.
+scenarios and followups based on use case - latency,fault tolerance,scale etc.

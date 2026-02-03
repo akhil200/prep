@@ -1,0 +1,774 @@
+# Policy Management System - System Design
+
+## Question
+Design a comprehensive policy management system for an enterprise environment (e.g., within a security team like MS 365) that handles two primary automation tasks:
+1. Policy Removal for Security Incidents: Automatically detect, quarantine, and remove policies that might have been inserted by an unauthorized entity.
+2. Automated Policy Reset: Ensure the entire system automatically resets to a predefined set of default policies on a daily basis.
+
+---
+
+## 1. CLARIFYING QUESTIONS TO ASK
+
+### Functional Scope
+| Question | Why It Matters |
+|----------|----------------|
+| What types of policies? (Access control, firewall rules, DLP, conditional access) | Determines schema complexity |
+| How many policies per tenant? (100s, 1000s, millions?) | Affects storage and query patterns |
+| What's the policy structure? (Flat key-value vs nested hierarchical?) | Impacts schema design |
+| Who can create/modify policies? (Admins, automated systems, APIs?) | Determines auth complexity |
+| What's the detection mechanism for unauthorized policies? (Signature-based, anomaly detection, policy fingerprinting?) | Affects detection pipeline |
+
+### Non-Functional Requirements
+| Question | Why It Matters |
+|----------|----------------|
+| Latency SLA for policy enforcement? (<100ms, <1s?) | Caching strategy |
+| How many datacenters? Geographic distribution? | Replication strategy |
+| RPO/RTO requirements? | Backup and recovery design |
+| Compliance requirements? (Audit logs, immutability?) | Audit trail design |
+| Scale: How many tenants? Policies per tenant? | Partitioning strategy |
+
+### Edge Cases
+| Question | Why It Matters |
+|----------|----------------|
+| What if default policy itself is corrupted? | Need golden source |
+| Can policies have dependencies? (Policy A requires Policy B) | Ordering during reset |
+| What happens during reset if a policy is actively being used? | Graceful transition |
+
+---
+
+## 2. REQUIREMENTS SUMMARY
+
+### Functional Requirements
+1. Policy CRUD - Create, Read, Update, Delete policies
+2. Unauthorized Policy Detection - Detect anomalous/malicious policies
+3. Quarantine & Removal - Isolate and remove suspicious policies
+4. Daily Reset - Reset to baseline policies automatically
+5. Version Control - Track policy history
+6. Audit Trail - Log all changes with actor info
+7. Multi-tenant Support - Isolated policies per tenant
+
+### Non-Functional Requirements
+1. High Availability - 99.99% uptime
+2. Consistency - Strong consistency for policy enforcement
+3. Scalability - 10K+ tenants, millions of policies
+4. Low Latency - Policy read <50ms
+5. Disaster Recovery - Cross-datacenter resilience
+6. Security - Tamper-proof audit logs
+
+---
+
+## 3. HIGH-LEVEL ARCHITECTURE
+
+```
++-----------------------------------------------------------------------------+
+|                              CLIENTS                                         |
+|         (Admin Portal, Security Tools, Automated Systems)                    |
++-----------------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------------+
+|                           API GATEWAY                                        |
+|              (Auth, Rate Limiting, Request Routing)                          |
++-----------------------------------------------------------------------------+
+                                    |
+        +---------------------------+---------------------------+
+        v                           v                           v
++---------------+         +-----------------+         +-----------------+
+|    Policy     |         |    Detection    |         |     Reset       |
+|    Service    |         |    Service      |         |    Scheduler    |
+|   (CRUD API)  |         | (Anomaly Check) |         |  (Daily Reset)  |
++---------------+         +-----------------+         +-----------------+
+        |                           |                           |
+        +---------------------------+---------------------------+
+                                    v
++-----------------------------------------------------------------------------+
+|                        POLICY ENGINE (Core)                                  |
+|    +-------------+  +--------------+  +------------+  +----------------+    |
+|    |  Versioning |  |  Quarantine  |  |  Rollback  |  |   Validation   |    |
+|    |   Manager   |  |   Manager    |  |   Engine   |  |    Engine      |    |
+|    +-------------+  +--------------+  +------------+  +----------------+    |
++-----------------------------------------------------------------------------+
+                                    |
+        +---------------------------+---------------------------+
+        v                           v                           v
++---------------+         +-----------------+         +-----------------+
+|  Policy DB    |         |   Audit Log     |         |  Golden Source  |
+| (Versioned)   |         |   (Immutable)   |         |   (Baseline)    |
++---------------+         +-----------------+         +-----------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------------+
+|                    MULTI-DATACENTER REPLICATION                              |
+|         (Consensus-based, Conflict Resolution, Health Monitoring)            |
++-----------------------------------------------------------------------------+
+```
+
+---
+
+## 4. API DESIGN
+
+### Policy CRUD APIs
+
+```
+# Create Policy
+POST /api/v1/tenants/{tenantId}/policies
+Request:
+{
+    "policyName": "BlockExternalSharing",
+    "policyType": "DLP",
+    "rules": [...],
+    "priority": 100,
+    "enabled": true,
+    "effectiveFrom": "2024-01-01T00:00:00Z",
+    "expiresAt": null,
+    "metadata": {
+        "createdBy": "admin@corp.com",
+        "reason": "Compliance requirement"
+    }
+}
+Response: 201 Created
+{
+    "policyId": "pol_abc123",
+    "version": 1,
+    "status": "ACTIVE",
+    "checksum": "sha256:..."
+}
+
+# Get Policy (with version)
+GET /api/v1/tenants/{tenantId}/policies/{policyId}?version=latest
+GET /api/v1/tenants/{tenantId}/policies/{policyId}?version=5
+
+# Update Policy (creates new version)
+PUT /api/v1/tenants/{tenantId}/policies/{policyId}
+Headers: If-Match: "version-5"  # Optimistic locking
+
+# Delete Policy (soft delete)
+DELETE /api/v1/tenants/{tenantId}/policies/{policyId}
+
+# Rollback to Version
+POST /api/v1/tenants/{tenantId}/policies/{policyId}/rollback
+{
+    "targetVersion": 3,
+    "reason": "Reverting malicious change"
+}
+```
+
+### Security Incident APIs
+
+```
+# Quarantine Policy
+POST /api/v1/tenants/{tenantId}/policies/{policyId}/quarantine
+{
+    "reason": "UNAUTHORIZED_MODIFICATION",
+    "detectedBy": "anomaly_detector",
+    "severity": "HIGH",
+    "evidence": {
+        "anomalyScore": 0.95,
+        "indicators": ["unusual_time", "unknown_actor", "suspicious_rules"]
+    }
+}
+
+# Get Quarantined Policies
+GET /api/v1/tenants/{tenantId}/policies?status=QUARANTINED
+
+# Restore from Quarantine (after review)
+POST /api/v1/tenants/{tenantId}/policies/{policyId}/restore
+{
+    "approvedBy": "security-admin@corp.com",
+    "justification": "False positive confirmed"
+}
+
+# Permanent Removal
+DELETE /api/v1/tenants/{tenantId}/policies/{policyId}/purge
+{
+    "approvedBy": "security-admin@corp.com",
+    "reason": "Confirmed malicious policy"
+}
+```
+
+### Reset APIs
+
+```
+# Trigger Manual Reset
+POST /api/v1/tenants/{tenantId}/reset
+{
+    "scope": "FULL" | "PARTIAL",
+    "targetPolicyTypes": ["DLP", "ACCESS_CONTROL"],  # if PARTIAL
+    "baselineVersion": "baseline_v2.1",
+    "dryRun": true  # Preview changes without applying
+}
+
+Response:
+{
+    "resetId": "rst_xyz789",
+    "status": "IN_PROGRESS",
+    "preview": {
+        "policiesToRemove": 5,
+        "policiesToAdd": 12,
+        "policiesToModify": 3
+    }
+}
+
+# Get Reset Status
+GET /api/v1/tenants/{tenantId}/reset/{resetId}
+
+# Configure Daily Reset Schedule
+PUT /api/v1/tenants/{tenantId}/reset/schedule
+{
+    "enabled": true,
+    "cronExpression": "0 2 * * *",  # 2 AM daily
+    "timezone": "UTC",
+    "scope": "FULL",
+    "notifyOnCompletion": ["security-team@corp.com"]
+}
+```
+
+---
+
+## 5. DATABASE SCHEMA
+
+### Core Tables
+
+```sql
+-- Tenant Table
+CREATE TABLE tenants (
+    tenant_id UUID PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    tier ENUM('STANDARD', 'PREMIUM', 'ENTERPRISE'),
+    created_at TIMESTAMP DEFAULT NOW(),
+    settings JSONB  -- tenant-specific configurations
+);
+
+-- Policy Table (Current State)
+CREATE TABLE policies (
+    policy_id UUID PRIMARY KEY,
+    tenant_id UUID NOT NULL REFERENCES tenants(tenant_id),
+    policy_name VARCHAR(255) NOT NULL,
+    policy_type ENUM('DLP', 'ACCESS_CONTROL', 'FIREWALL', 'CONDITIONAL_ACCESS'),
+    current_version INT NOT NULL DEFAULT 1,
+    status ENUM('ACTIVE', 'DISABLED', 'QUARANTINED', 'DELETED') DEFAULT 'ACTIVE',
+    priority INT DEFAULT 100,
+    checksum VARCHAR(64) NOT NULL,  -- SHA-256 for integrity
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW(),
+    created_by VARCHAR(255),
+
+    UNIQUE(tenant_id, policy_name),
+    INDEX idx_tenant_status (tenant_id, status),
+    INDEX idx_tenant_type (tenant_id, policy_type)
+);
+
+-- Policy Versions (Immutable History)
+CREATE TABLE policy_versions (
+    version_id UUID PRIMARY KEY,
+    policy_id UUID NOT NULL REFERENCES policies(policy_id),
+    version_number INT NOT NULL,
+    rules JSONB NOT NULL,  -- The actual policy rules
+    metadata JSONB,
+    checksum VARCHAR(64) NOT NULL,
+    created_at TIMESTAMP DEFAULT NOW(),
+    created_by VARCHAR(255),
+    change_reason TEXT,
+
+    UNIQUE(policy_id, version_number),
+    INDEX idx_policy_version (policy_id, version_number DESC)
+);
+
+-- Pointer Table (for efficient version switching)
+CREATE TABLE policy_pointers (
+    pointer_id UUID PRIMARY KEY,
+    tenant_id UUID NOT NULL,
+    policy_id UUID NOT NULL REFERENCES policies(policy_id),
+    active_version_id UUID REFERENCES policy_versions(version_id),
+    previous_version_id UUID REFERENCES policy_versions(version_id),
+    updated_at TIMESTAMP DEFAULT NOW(),
+
+    UNIQUE(tenant_id, policy_id),
+    INDEX idx_tenant_pointer (tenant_id)
+);
+```
+
+### Security & Audit Tables
+
+```sql
+-- Quarantine Table
+CREATE TABLE quarantined_policies (
+    quarantine_id UUID PRIMARY KEY,
+    policy_id UUID NOT NULL REFERENCES policies(policy_id),
+    tenant_id UUID NOT NULL,
+    quarantine_reason ENUM('UNAUTHORIZED_MODIFICATION', 'ANOMALY_DETECTED',
+                           'SIGNATURE_MISMATCH', 'MANUAL_REVIEW'),
+    severity ENUM('LOW', 'MEDIUM', 'HIGH', 'CRITICAL'),
+    detected_by VARCHAR(255),  -- System or user that detected
+    evidence JSONB,  -- Anomaly scores, indicators
+    original_version_id UUID,  -- Version before quarantine
+    quarantined_at TIMESTAMP DEFAULT NOW(),
+    reviewed_at TIMESTAMP,
+    reviewed_by VARCHAR(255),
+    resolution ENUM('PENDING', 'RESTORED', 'DELETED'),
+
+    INDEX idx_tenant_quarantine (tenant_id, resolution)
+);
+
+-- Immutable Audit Log (Append-Only)
+CREATE TABLE audit_log (
+    log_id UUID PRIMARY KEY,
+    tenant_id UUID NOT NULL,
+    policy_id UUID,
+    action ENUM('CREATE', 'UPDATE', 'DELETE', 'QUARANTINE', 'RESTORE',
+                'RESET', 'ROLLBACK', 'REPLICATE'),
+    actor VARCHAR(255) NOT NULL,
+    actor_type ENUM('USER', 'SYSTEM', 'API', 'SCHEDULER'),
+    actor_ip VARCHAR(45),
+    datacenter VARCHAR(50),
+    before_state JSONB,
+    after_state JSONB,
+    checksum VARCHAR(64),  -- For tamper detection
+    timestamp TIMESTAMP DEFAULT NOW(),
+
+    INDEX idx_tenant_time (tenant_id, timestamp DESC),
+    INDEX idx_policy_audit (policy_id, timestamp DESC)
+) PARTITION BY RANGE (timestamp);  -- Partition by month for scalability
+
+-- Golden Source / Baseline Policies
+CREATE TABLE baseline_policies (
+    baseline_id UUID PRIMARY KEY,
+    baseline_version VARCHAR(50) NOT NULL,  -- e.g., "v2.1"
+    policy_type ENUM('DLP', 'ACCESS_CONTROL', 'FIREWALL', 'CONDITIONAL_ACCESS'),
+    policy_template JSONB NOT NULL,
+    is_current BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT NOW(),
+    approved_by VARCHAR(255),
+
+    UNIQUE(baseline_version, policy_type),
+    INDEX idx_current_baseline (policy_type, is_current)
+);
+```
+
+### Multi-Datacenter Tables
+
+```sql
+-- Datacenter Registry
+CREATE TABLE datacenters (
+    dc_id VARCHAR(50) PRIMARY KEY,
+    region VARCHAR(100),
+    is_primary BOOLEAN DEFAULT FALSE,
+    health_status ENUM('HEALTHY', 'DEGRADED', 'OFFLINE'),
+    last_heartbeat TIMESTAMP,
+    replication_lag_ms INT DEFAULT 0
+);
+
+-- Replication Log (for conflict detection)
+CREATE TABLE replication_log (
+    replication_id UUID PRIMARY KEY,
+    source_dc VARCHAR(50) NOT NULL,
+    target_dc VARCHAR(50) NOT NULL,
+    policy_id UUID NOT NULL,
+    version_id UUID NOT NULL,
+    operation ENUM('INSERT', 'UPDATE', 'DELETE'),
+    status ENUM('PENDING', 'REPLICATED', 'CONFLICT', 'FAILED'),
+    conflict_resolution ENUM('SOURCE_WINS', 'TARGET_WINS', 'MERGE', 'MANUAL'),
+    created_at TIMESTAMP DEFAULT NOW(),
+    replicated_at TIMESTAMP,
+    error_message TEXT,
+
+    INDEX idx_pending_replication (status, created_at)
+);
+```
+
+---
+
+## 6. DATA FLOWS
+
+### Flow 1: Unauthorized Policy Detection & Quarantine
+
+```
++--------------------------------------------------------------------------+
+|                    DETECTION PIPELINE                                     |
++--------------------------------------------------------------------------+
+
+     Policy Change Event
+            |
+            v
+    +---------------+
+    |  Event Stream | <--- All policy mutations published here
+    |   (Kafka)     |
+    +---------------+
+            |
+            v
+    +-------------------------------------------------------+
+    |              ANOMALY DETECTION SERVICE                 |
+    |  +-------------+ +-------------+ +-----------------+   |
+    |  |  Signature  | |  Behavioral | |   Rule-Based    |   |
+    |  |   Matcher   | |  Analyzer   | |   Validator     |   |
+    |  +-------------+ +-------------+ +-----------------+   |
+    |         |               |                |             |
+    |         +---------------+----------------+             |
+    |                         v                              |
+    |                 Anomaly Score                          |
+    |                 (0.0 - 1.0)                            |
+    +-------------------------------------------------------+
+            |
+            v
+    +---------------+
+    |  Score > 0.8? |---No---> Allow (Log for review)
+    +---------------+
+            | Yes
+            v
+    +-------------------------------------------------------+
+    |              QUARANTINE WORKFLOW                       |
+    |                                                        |
+    |  1. Mark policy status = QUARANTINED                  |
+    |  2. Disable enforcement immediately                    |
+    |  3. Store in quarantine table with evidence           |
+    |  4. Rollback to last known good version               |
+    |  5. Alert security team                                |
+    |  6. Log to immutable audit trail                      |
+    +-------------------------------------------------------+
+            |
+            v
+    +---------------+
+    | Security Team |---> Manual Review ---> Restore OR Delete
+    |    Review     |
+    +---------------+
+```
+
+**Detection Signals:**
+- Unknown actor (IP, user not in approved list)
+- Unusual time (outside business hours)
+- Bulk changes (>N policies in short window)
+- Suspicious rule patterns (overly permissive, exfiltration patterns)
+- Checksum mismatch with expected templates
+- Policy created without corresponding ticket/approval
+
+---
+
+### Flow 2: Daily Automated Reset
+
+```
++--------------------------------------------------------------------------+
+|                    DAILY RESET PIPELINE                                   |
++--------------------------------------------------------------------------+
+
+    +-----------------+
+    |  Cron Scheduler |  (2:00 AM UTC daily)
+    |  (Kubernetes    |
+    |   CronJob)      |
+    +-----------------+
+            |
+            v
+    +-------------------------------------------------------+
+    |              PRE-RESET VALIDATION                      |
+    |                                                        |
+    |  1. Acquire distributed lock (prevent concurrent runs)|
+    |  2. Health check: All DCs healthy?                    |
+    |  3. Verify baseline integrity (checksum)              |
+    |  4. Check for in-flight transactions                  |
+    +-------------------------------------------------------+
+            |
+            v
+    +---------------+
+    | Validation OK?|---No---> Abort + Alert + Retry next window
+    +---------------+
+            | Yes
+            v
+    +-------------------------------------------------------+
+    |              SNAPSHOT CURRENT STATE                    |
+    |                                                        |
+    |  1. Create point-in-time snapshot of all policies     |
+    |  2. Store snapshot with timestamp (for rollback)      |
+    |  3. Label: "pre_reset_snapshot_2024-01-15"            |
+    +-------------------------------------------------------+
+            |
+            v
+    +-------------------------------------------------------+
+    |              COMPUTE DIFF                              |
+    |                                                        |
+    |  Current Policies  vs  Baseline Policies              |
+    |         |                     |                        |
+    |         +----------+----------+                        |
+    |                    v                                   |
+    |         +-------------------+                          |
+    |         |   Diff Engine     |                          |
+    |         +-------------------+                          |
+    |                    |                                   |
+    |    +--------------++--------------+                    |
+    |    v              v               v                    |
+    |  TO_ADD       TO_MODIFY      TO_REMOVE                |
+    +-------------------------------------------------------+
+            |
+            v
+    +-------------------------------------------------------+
+    |              APPLY CHANGES (Transactional)             |
+    |                                                        |
+    |  FOR each tenant (parallelized):                      |
+    |    BEGIN TRANSACTION                                   |
+    |    1. Apply removals (mark DELETED, don't hard delete)|
+    |    2. Apply modifications (create new version)        |
+    |    3. Apply additions (from baseline template)        |
+    |    4. Update policy pointers atomically               |
+    |    5. Verify checksums                                |
+    |    COMMIT (or ROLLBACK on failure)                    |
+    +-------------------------------------------------------+
+            |
+            v
+    +-------------------------------------------------------+
+    |              POST-RESET VALIDATION                     |
+    |                                                        |
+    |  1. Compare current state with baseline (should match)|
+    |  2. Run policy consistency checks                     |
+    |  3. Verify replication to all DCs                     |
+    |  4. Generate reset report                             |
+    +-------------------------------------------------------+
+            |
+            v
+    +---------------+
+    |   Notify      |---> Email/Slack: "Reset completed.
+    |   Admins      |     X policies reset, Y removed, Z added"
+    +---------------+
+```
+
+---
+
+## 7. MULTI-DATACENTER CHALLENGES & SOLUTIONS
+
+### Challenge 1: Master-Slave Replication Inconsistency
+
+**Problem:** Writes go to master, reads can hit slaves with stale data.
+
+**Solutions:**
+
+```
++------------------------------------------------------------------+
+|  OPTION A: Single-Leader with Read-Your-Writes Guarantee         |
++------------------------------------------------------------------+
+|                                                                   |
+|  +----------+    Writes    +----------+                          |
+|  |  Client  | -----------> |  Master  |                          |
+|  +----------+              +----------+                          |
+|       |                         |                                |
+|       | Read with              | Async Replication              |
+|       | version token          v                                 |
+|       |              +------------------+                        |
+|       +------------> |  Read Replica    |                        |
+|                      |  (wait for       |                        |
+|                      |   version >= N)  |                        |
+|                      +------------------+                        |
+|                                                                   |
+|  Implementation:                                                 |
+|  - After write, return version token to client                  |
+|  - Client sends token with subsequent reads                     |
+|  - Replica waits until it has that version before responding    |
++------------------------------------------------------------------+
+
++------------------------------------------------------------------+
+|  OPTION B: Multi-Leader with Conflict Resolution                 |
++------------------------------------------------------------------+
+|                                                                   |
+|     DC-West                              DC-East                 |
+|  +----------+                         +----------+               |
+|  |  Leader  | <-------- Sync -------> |  Leader  |               |
+|  +----------+                         +----------+               |
+|                                                                   |
+|  Conflict Resolution Strategy:                                   |
+|  1. Last-Writer-Wins (LWW) with vector clocks                   |
+|  2. Policy-specific merge rules                                  |
+|  3. Escalate to manual resolution for critical conflicts        |
++------------------------------------------------------------------+
+```
+
+**Recommended Approach for Policy System:**
+- Use single-leader for writes (consistency > availability for security policies)
+- Read-your-writes guarantee via version tokens
+- Async replication to other DCs with lag monitoring
+
+---
+
+### Challenge 2: Corrupted Policy Propagation
+
+**Problem:** A corrupted/malicious policy pushed to master replicates to all DCs.
+
+**Solution: Multi-Layer Defense**
+
+```
++------------------------------------------------------------------+
+|              CORRUPTION PREVENTION PIPELINE                       |
++------------------------------------------------------------------+
+
+       Policy Write Request
+              |
+              v
+    +-----------------+
+    |  LAYER 1:       |
+    |  Schema         |---> Reject malformed policies
+    |  Validation     |
+    +-----------------+
+              |
+              v
+    +-----------------+
+    |  LAYER 2:       |
+    |  Business Rule  |---> Reject overly permissive rules
+    |  Validation     |     (e.g., "allow * from *")
+    +-----------------+
+              |
+              v
+    +-----------------+
+    |  LAYER 3:       |
+    |  Anomaly        |---> Flag suspicious patterns
+    |  Detection      |     for review before commit
+    +-----------------+
+              |
+              v
+    +-----------------+
+    |  LAYER 4:       |
+    |  Checksum +     |---> Compute and store integrity hash
+    |  Signing        |     Sign with system private key
+    +-----------------+
+              |
+              v
+       Commit to Master
+              |
+              v
+    +-------------------------------------------------------+
+    |  LAYER 5: REPLICATION GATE                             |
+    |                                                        |
+    |  Before replicating to other DCs:                     |
+    |  1. Verify checksum matches                           |
+    |  2. Verify signature is valid                         |
+    |  3. Re-run anomaly detection at destination           |
+    |  4. If suspicious, quarantine at destination          |
+    |     (don't blindly accept)                            |
+    +-------------------------------------------------------+
+              |
+              v
+    +-------------------------------------------------------+
+    |  LAYER 6: CIRCUIT BREAKER                              |
+    |                                                        |
+    |  If corruption detected post-replication:             |
+    |  1. Halt further replication immediately              |
+    |  2. Quarantine policy in affected DCs                 |
+    |  3. Trigger rollback to last known good version       |
+    |  4. Alert security team                               |
+    +-------------------------------------------------------+
+```
+
+---
+
+### Challenge 3: Split-Brain During Network Partition
+
+**Problem:** DCs lose connectivity, both accept writes, leading to divergence.
+
+**Solution:**
+
+```
++------------------------------------------------------------------+
+|                    PARTITION HANDLING                             |
++------------------------------------------------------------------+
+
+  Normal State:
+  +---------+         +---------+         +---------+
+  |  DC-A   |<------->|  DC-B   |<------->|  DC-C   |
+  |(Primary)|         |(Secondary)        |(Secondary)
+  +---------+         +---------+         +---------+
+       |
+       | All writes go to Primary
+       v
+
+  Partition Detected:
+  +---------+    X    +---------+         +---------+
+  |  DC-A   |<-- -->|  DC-B   |<------->|  DC-C   |
+  |(Primary)|         |         |         |         |
+  +---------+         +---------+         +---------+
+       |                    |
+       |                    +--> B+C form quorum, elect new primary
+       |
+       +--> A is isolated, goes READ-ONLY
+            (CAP theorem: choose Consistency over Availability)
+
+  Resolution Options:
+
+  OPTION 1: Quorum-Based (Recommended)
+  - Need majority (2/3 DCs) to accept writes
+  - Isolated DC becomes read-only
+  - Prevents split-brain
+
+  OPTION 2: Designated Primary (Simpler)
+  - Pre-designate failover order: A -> B -> C
+  - If A is unreachable, B becomes primary
+  - A rejects writes when isolated
+```
+
+---
+
+## 8. RESILIENCE PATTERNS
+
+### Golden Source Protection
+
+```
++------------------------------------------------------------------+
+|                 BASELINE/GOLDEN SOURCE ARCHITECTURE               |
++------------------------------------------------------------------+
+
+    +-------------------------------------------------------+
+    |                 GOLDEN SOURCE VAULT                    |
+    |                                                        |
+    |  +-----------------+                                  |
+    |  |  Baseline v2.1  | <-- Signed by Security Team     |
+    |  |  (Immutable)    |     with HSM-backed keys        |
+    |  +-----------------+                                  |
+    |          |                                            |
+    |          | Replicated to all DCs                     |
+    |          v                                            |
+    |  +-----------------+  +-----------------+             |
+    |  |    DC-West      |  |    DC-East      |             |
+    |  |   (Read-Only    |  |   (Read-Only    |             |
+    |  |    Replica)     |  |    Replica)     |             |
+    |  +-----------------+  +-----------------+             |
+    |                                                        |
+    |  Properties:                                          |
+    |  - Write-once, immutable                              |
+    |  - Version controlled (git-like)                      |
+    |  - Requires multi-party approval for updates          |
+    |  - Stored in separate, hardened infrastructure        |
+    |  - Checksums verified on every read                   |
+    +-------------------------------------------------------+
+```
+
+---
+
+## 9. INTERVIEW DISCUSSION POINTS
+
+### Key Tradeoffs to Discuss
+
+| Decision | Tradeoff |
+|----------|----------|
+| Single vs Multi-Leader | Consistency vs Availability. For security policies, prefer consistency. |
+| Sync vs Async Replication | Latency vs Consistency. Use sync for critical policies, async for bulk. |
+| Soft vs Hard Delete | Recoverability vs Storage. Always soft-delete for audit trail. |
+| Centralized vs Distributed Detection | Accuracy vs Latency. Centralized for better ML models. |
+
+### Scalability Considerations
+
+- Partition by tenant_id for horizontal scaling
+- Cache hot policies (most policies are read-heavy)
+- Event sourcing for audit trail (append-only, infinite retention)
+- Batch replication during off-peak for bulk changes
+
+### Security Considerations
+
+- Immutable audit logs (append-only, signed)
+- HSM for signing baseline policies
+- Zero-trust between DCs (mutual TLS, signature verification)
+- Rate limiting on policy mutations
+
+---
+
+## 10. SUMMARY
+
+This design covers:
+1. Policy CRUD with versioning and rollback
+2. Automated detection and quarantine of unauthorized policies
+3. Daily reset to baseline with transactional guarantees
+4. Multi-datacenter replication with consistency guarantees
+5. Corruption prevention and circuit breakers
+6. Immutable audit trail for compliance

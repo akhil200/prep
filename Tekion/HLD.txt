@@ -1,0 +1,82 @@
+Some question from current project.
+Components movie ticket booking system (from HDL prospective).
+Which DB to choose in Ticket booking system (MYSQL,MONGODB, Cassandra etc)
+Explain CAP theorem and which will not be possible in the DB I chose.
+
+-----
+
+This round threw me off. The question:
+
+“Design a system that accepts a continuous stream of data.”
+
+I was like… wait, that’s it? 😅
+
+I went with:
+
+Event-driven pipeline using Kafka/SQS.
+Processing layer (ECS).
+Storage → Redis for quick access, can also persist into DB.
+Interviewer pushed: “Why not a simple DB?”
+I explained trade-offs. Not my best round tbh, but managed to navigate.
+
+------
+
+Had brief discussion about my experience, few questions for clarifications and details.
+HLD: Design worksplace chat application like Slack
+
+-------
+
+Question: Design a Booking.com-style hotel reservation system.
+Result: Strong Hire
+
+Covered:
+
+High-Level Design (HLD): service boundaries, data flow, scaling strategies, component interactions (API Gateway, Search Service, Booking Service, Review Service, etc.)
+Low-Level Design (LLD): detailed class/data models, DB schema, API contracts, concurrency control for bookings
+Key Requirements:
+
+Search & Filtering (location, dates, price, ratings, amenities)
+Availability & Booking
+Real-time room availability, concurrency control to prevent double-booking
+Booking creation, modification, cancellation
+User Reviews & Ratings
+Scalability & Reliability
+Caching, load balancing, DB sharding by region
+High-QPS handling during peak seasons
+API Design & Data Model
+Endpoints: /search, /book, /cancel, /reviews
+Schema: Hotel, Room, Booking, User, Review tables
+------
+
+This was the most difficult round in my opinion. The HM asked a mix of behavioral and past-experience-based questions, along with a couple of technical deep dives.
+
+Questions which I couldn’t answer properly:
+
+API Latency Debugging (without code changes):
+“Without adding new logs or deploying changes, how would you pinpoint whether high latency is due to DB access, business logic, or network?”
+
+PATCH Endpoint Design:
+“How would you design a RESTful PATCH API for partial updates?”
+
+The interviewer was specifically focused on JSON Patch semantics.
+I was only familiar with JSON Merge Patch, which led to some confusion in articulating the request/response format.
+
+-----
+1. Design Current System
+2. URL Shortner
+2. Amazon.in (View Items, Search, Add to Cart, Make payment, Order)
+3. Ticket Master
+3. Google Drive/ Drop Box
+4. Facebook Feed
+5. Rate Limiter
+6. IRCTC. Discussion scope was Search and Booking Part only
+----
+
+Round 3 - HM Round talking about managing work pressure and current role
+Round 4 - HLD for booking system for highly popular events
+
+--
+1. HLD of your current system and discussion around it.
+2. Design IRCTC. Discussion scope was Search and Booking Part only
+
+----

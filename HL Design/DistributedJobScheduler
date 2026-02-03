@@ -1,0 +1,407 @@
+basic functionality -
+https://blog.algomaster.io/p/design-a-distributed-job-scheduler
+
+scenarios - 
+https://32840582.isolation.zscaler.com/profile/6c7bddf8-340f-4215-831a-fdc17fbad87d/zia-session/?tenant=707e34f6efc0&region=hyd&controls_id=f317373d-20e6-4b5d-b673-b9f1fa94b591&user=20b1e6f9f271b7b74946560a24377bf394e4c6dd533e6324ed079eb296acef84&original_url=https%3A%2F%2Fdocs.google.com%2Fdocument%2Fd%2F1NFHLDnYiT5P1HJA9oew9mMRLjA7xShylwfvpluJFIe0%2Fedit%3Ftab%3Dt.0&key=sh-1&hmac=a620c1b7c978cc7a341dc6e22df92a9eb18c2460a932349459ce12f9275682dd
+https://interviewwithbunny.vercel.app/systemdesign/09
+
+https://www.hellointerview.com/learn/system-design/problem-breakdowns/job-scheduler
+Hello interview
+notes in copy
+drive
+
+Clarifying questions
+
+
+
+The link is a system design interview breakdown for **“Design a Distributed Job Scheduler (like Airflow/cron-as-a-service)”**. Since most of the deep content there is paywalled, I’ll explain the problem and what a strong interview solution looks like, using the outline from the page plus standard system-design practices. ([Hello Interview][1])
+
+---
+
+## 1. What is a Job Scheduler?
+
+A **job scheduler** is a backend service that automatically runs jobs:
+
+* **Now** (immediately)
+* **At a specific time** (e.g., *2025-12-16 10:00 UTC*)
+* **On a recurring schedule** (e.g., *every day at 10:00*, *every Monday*, etc.)
+
+Two key terms from the article: ([Hello Interview][1])
+
+* **Task** – the *type* of work (e.g., “send an email”, “generate a report”). Think of this as a *template* or function.
+* **Job** – a specific instance of a task + schedule + parameters
+
+  * Example: Task = “send email”, Job = “send welcome email to [alice@example.com](mailto:alice@example.com) at 10:00 AM on Friday”.
+
+**Main responsibility**: given many jobs, execute each one according to its schedule, and let users see what happened.
+
+---
+
+## 2. Problem Requirements
+
+### Functional requirements (from the page + typical expectations)
+
+Core:
+
+1. **Create jobs**
+
+   * Run **immediately**, **at a future time**, or **on a recurring schedule** (“every day at 10:00”, CRON-like).
+2. **Monitor job status**
+
+   * See whether a job is **pending, running, succeeded, failed**, plus logs/metadata.
+
+Out of scope (below the line, optional):
+
+* Cancel jobs
+* Reschedule jobs ([Hello Interview][1])
+
+### Non-functional requirements
+
+The article suggests a scale like:
+
+* **Up to ~10k job executions per second**. ([Hello Interview][1])
+* Execute jobs **close to their scheduled time** (often within ~1–2 seconds).
+* Highly available and fault-tolerant.
+* **At-least-once execution** (a job may run twice, but should not be silently dropped).
+
+Because of at-least-once, **idempotent job handlers** (or deduplication) are crucial.
+
+---
+
+## 3. Core Entities & Data Model
+
+You typically define at least these entities:
+
+1. **Task**
+
+   * `task_id`
+   * `name`
+   * `type` (e.g., HTTP callback, internal handler, script)
+   * `config` (URL, method, headers, etc.)
+
+2. **Job**
+
+   * `job_id`
+   * `task_id` (FK to task)
+   * `schedule_type` (ONCE / RECURRING / IMMEDIATE)
+   * `scheduled_time` (for one-time jobs)
+   * `cron_expression` (for recurring)
+   * `params` (JSON)
+   * `status` (PENDING, SCHEDULED, RUNNING, SUCCEEDED, FAILED)
+   * `next_run_at` (for recurring or retry)
+   * `retry_count`, `max_retries`, `retry_strategy`
+   * `created_at`, `updated_at`
+
+3. **Job Execution / Run Log**
+
+   * `run_id`
+   * `job_id`
+   * `started_at`, `finished_at`
+   * `status`
+   * `error_message`
+   * `worker_id`
+
+This separation lets you keep **job history** while reusing a job definition for future runs.
+
+---
+
+## 4. High-Level Architecture
+
+A common design (and what the article is hinting at in “High-Level Design”) ([Hello Interview][1]) :
+
+### Components
+
+1. **API Service**
+
+   * Exposes endpoints:
+
+     * `POST /tasks`
+     * `POST /jobs`
+     * `GET /jobs/{id}`, `GET /jobs?filters…`
+   * Auth, validation, rate limiting.
+   * Writes jobs into a **persistent store**.
+
+2. **Job Store**
+
+   * Relational DB (Postgres/MySQL) or a distributed KV/NoSQL DB.
+   * Stores job metadata, schedule info, and status.
+   * Indexed by `next_run_at` for efficient queries:
+
+     * e.g., `WHERE next_run_at <= NOW() AND status='SCHEDULED' ORDER BY next_run_at LIMIT N`.
+
+3. **Scheduler Service**
+
+   * Continuously scans for **due jobs** (`next_run_at <= now + ε`).
+   * For each due job:
+
+     * Marks it as **enqueued** (or transitions status to “DISPATCHED”).
+     * Publishes a message to a **message queue** (Kafka/RabbitMQ/SQS-like).
+     * For recurring jobs, computes and updates `next_run_at` to the **next schedule time**.
+   * Runs in multiple instances; uses **sharding** / **locking** to avoid double-scheduling.
+
+4. **Message Queue**
+
+   * Buffers jobs between the scheduler and workers.
+   * Allows **backpressure**: if workers are overwhelmed, jobs wait in the queue.
+
+5. **Worker Service(s)**
+
+   * Consume job messages from the queue.
+   * Execute the task:
+
+     * e.g., HTTP callback, internal function, script execution.
+   * Periodically **heartbeat** for long-running jobs.
+   * On completion:
+
+     * Update job and run log status in the DB.
+     * On failure, apply retry logic (with backoff, jitter).
+
+6. **Monitoring / Dashboard**
+
+   * Backend service powering a UI:
+
+     * See jobs, filter by status, time range, task type.
+     * Drill down into a job’s past runs & logs.
+
+7. **Time & Coordination**
+
+   * Use a **single time standard** (UTC) to avoid timezone issues.
+   * For multiple scheduler nodes, coordinate via:
+
+     * Leader election (e.g., ZooKeeper/etcd), or
+     * Sharding using consistent hashing (e.g., bucket jobs by `job_id % N`).
+
+---
+
+## 5. Ensuring Jobs Run Within ~2 Seconds
+
+The article lists “How can we ensure the system executes jobs within 2s of their scheduled time?” as a deep-dive topic. ([Hello Interview][1])
+
+Key techniques:
+
+1. **Efficient time-based data structure**
+
+   * Use:
+
+     * DB with an index on `next_run_at`, or
+     * A **sorted set** (e.g., Redis ZSET) keyed by `next_run_at`, or
+     * A **time wheel / min-heap** in memory (with checkpointing).
+   * The scheduler always looks at the **smallest timestamps first**.
+
+2. **Frequent scheduler ticks**
+
+   * Scheduler loop runs say every **100–500 ms**, not every 10 seconds.
+   * On each tick:
+
+     * Pulls “all jobs with `next_run_at <= now + 1s`”.
+   * This guarantees low latency between due time and dispatch.
+
+3. **Time-bucketed partitions**
+
+   * Partition jobs by **time bucket** (e.g., minute, hour).
+   * Each scheduler instance owns some buckets, reducing scan size.
+   * Avoids full-table scans in the DB.
+
+4. **Dealing with clock skew**
+
+   * Use NTP-synchronized servers.
+   * When querying due jobs, include a small **grace window**:
+
+     * `next_run_at <= now + 2s` to account for minor skew.
+
+5. **Backpressure and prioritisation**
+
+   * If there are too many due jobs:
+
+     * Dispatch high-priority jobs first.
+     * Scale workers horizontally based on queue depth.
+
+---
+
+## 6. Scaling to ~10k Jobs per Second
+
+The article calls this out explicitly as a requirement. ([Hello Interview][1])
+
+Strategies:
+
+1. **Horizontally scale stateless services**
+
+   * API servers and workers are stateless; scale behind a load balancer.
+
+2. **Partition the Scheduler**
+
+   * Multiple scheduler instances:
+
+     * Each is responsible for *a subset* of jobs:
+
+       * by `job_id` hash,
+       * by tenant, or
+       * by time range.
+   * Use consistent hashing / sharding so one scheduler doesn’t handle everything.
+
+3. **Partitioned Queue**
+
+   * Multiple partitions/topics:
+
+     * e.g., one per task type, tenant, or region.
+   * Workers subscribe to relevant partitions, spreading load.
+
+4. **Efficient storage**
+
+   * Keep hot scheduling data in memory or a distributed cache like Redis.
+   * Persist metadata in a DB but avoid heavy queries in the critical path.
+
+5. **Async, eventually consistent status**
+
+   * Worker writes to DB asynchronously (or via a log/stream) to avoid blocking.
+
+6. **Autoscaling**
+
+   * Metric-based scaling:
+
+     * Worker count ∝ queue lag and job throughput.
+     * Scheduler count ∝ job creation/schedule density.
+
+---
+
+## 7. At-Least-Once Execution & Reliability
+
+The article highlights “How can we ensure at-least-once execution of jobs?” as another deep dive. ([Hello Interview][1])
+
+You usually design:
+
+### Job lifecycle states
+
+* `PENDING` – job created, not scheduled yet.
+* `SCHEDULED` – job has `next_run_at` set.
+* `DISPATCHED` – put onto a queue for workers.
+* `RUNNING` – picked up by a worker.
+* `SUCCEEDED` / `FAILED`.
+
+### Ensuring at-least-once
+
+1. **Reliable queue semantics**
+
+   * Worker:
+
+     * gets a message,
+     * processes it,
+     * then **acks** it.
+   * If worker crashes, message stays unacked and becomes visible again after a visibility timeout → **re-delivered** to another worker.
+
+2. **Job lease / lock**
+
+   * When a worker takes a job:
+
+     * Set `worker_id`, `lease_expires_at`.
+   * If the worker stops heartbeating and the lease expires:
+
+     * another worker can pick up the job.
+
+3. **Retries**
+
+   * On failure:
+
+     * Increase `retry_count`.
+     * Compute a new `next_run_at` using exponential backoff.
+   * Stop after `max_retries` and mark as permanently FAILED.
+
+4. **Idempotency & deduplication**
+
+   * Because messages may be redelivered, the underlying task must tolerate duplicates:
+
+     * Use **idempotency keys** (e.g., payment_id, email_id).
+     * Use DB unique constraints or logs to detect and ignore duplicates.
+
+---
+
+## 8. Example API Design
+
+Rough sketches:
+
+* **Create a task**
+
+```http
+POST /tasks
+{
+  "name": "send_welcome_email",
+  "type": "HTTP_CALLBACK",
+  "config": {
+    "url": "https://my-service/send-email",
+    "method": "POST"
+  }
+}
+```
+
+* **Create a one-time job**
+
+```http
+POST /jobs
+{
+  "task_id": "send_welcome_email",
+  "schedule_type": "ONCE",
+  "scheduled_time": "2025-12-16T10:00:00Z",
+  "params": { "email": "alice@example.com" }
+}
+```
+
+* **Create a recurring job**
+
+```http
+POST /jobs
+{
+  "task_id": "daily_report",
+  "schedule_type": "RECURRING",
+  "cron": "0 10 * * *",
+  "params": { "report_id": 123 }
+}
+```
+
+* **Get job status**
+
+```http
+GET /jobs/{job_id}
+```
+
+With response showing `status`, `next_run_at`, and a list of recent `runs`.
+
+---
+
+## 9. What Interviewers Expect by Level (as hinted on the page)
+
+The article has a “What is Expected at Each Level?” section (Mid-level / Senior / Staff+). ([Hello Interview][1])
+
+In practice:
+
+* **Mid-level**
+
+  * Clear requirements & constraints.
+  * A correct high-level architecture: API → DB → scheduler → queue → workers.
+  * Basic handling of retries and status.
+
+* **Senior**
+
+  * Talk knowledgeably about:
+
+    * Scaling to 10k jobs/sec (sharding, partitioned queues).
+    * Execution latency guarantees.
+    * Failure modes (worker crash, DB down, queue partition).
+    * At-least-once semantics & idempotency.
+
+* **Staff+**
+
+  * Dive into:
+
+    * Detailed scheduling data structures.
+    * Multi-region setup, disaster recovery.
+    * Correctness vs cost trade-offs.
+    * How you’d evolve this from v1 to a large-scale system over time.
+
+---
+
+If you like, I can:
+
+* Turn this into a **whiteboard-style answer** you can practice saying aloud (like a 30–40 minute interview response), or
+* Help you compare this to how **Airflow / Temporal / Celery** work in practice so you can reference real systems during interviews.
+
+[1]: https://www.hellointerview.com/learn/system-design/problem-breakdowns/job-scheduler "Design a Distributed Job Scheduler Like Airflow | Hello Interview System Design in a Hurry "

@@ -34,27 +34,21 @@ public class ElevatorCar {
     boolean moveElevator(Direction dir, int destinationFloor){
         int startFloor = currentFloor;
         if(dir == Direction.UP) {
-            for(int i = startFloor; i<=destinationFloor; i++) {
-
-                this.currentFloor = startFloor;
+            for(int i = startFloor; i <= destinationFloor; i++) {
+                this.currentFloor = i;
                 setDisplay();
                 showDisplay();
-                if(i == destinationFloor) {
-                    return true;
-                }
             }
+            return true;
         }
 
         if(dir == Direction.DOWN) {
-            for(int i = startFloor; i>=destinationFloor; i--) {
-
-                this.currentFloor = startFloor;
+            for(int i = startFloor; i >= destinationFloor; i--) {
+                this.currentFloor = i;
                 setDisplay();
                 showDisplay();
-                if(i == destinationFloor) {
-                    return true;
-                }
             }
+            return true;
         }
         return false;
     }

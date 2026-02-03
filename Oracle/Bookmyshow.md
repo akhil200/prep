@@ -33,10 +33,9 @@ POST v1/booking
 DB 
 schema - 
 Movie - Name,id. indexing based on name.
-Show - time,moviename,audi.
-seat -id, x,y, status(available/booked)
-audi - 2d array of seats,movie name,capacity. 
-Theatre - list<audi>, address, list<movie>.
+Show - time,moviename,movieid,audi,capacity,seats - index based on movieid/moviename for search service.
+seat -id, x,y, status(available/booked) 
+Theatre - list<shows>, address/location - geospatial index on location healps in search service.
 booking - id, amount, seats, status(started/completed/failed), ticketid, userid.
 Tickets - id, list<seats>, audi id, theatre id, customer, time, amount.
 
@@ -49,9 +48,11 @@ User -  service - db
 Functionalities/Flows-:
 #1.Get list of shows and details of shows.
 User - [API gateway] - show service - DB 
-cache based on frequently accessed location in redis.
+cache based on frequently accessed location/shows in redis.
 
-#2.Search service
+#2.Search service 
+This search will be parameterized based on any combination of keywords, artists/teams, location, date, or event type.
+
 Query shows db based on filters and return the response.
 details later on..
 caching can be done on most frequent filters.
@@ -117,8 +118,58 @@ payment
 Flows
 
 
+Show - list<seat>
+seat - x,y
+User - id, name.
+System 
+create shows();
+filtershows(criteria);
+getavailableseats();
+bookseats(){lock - payment - sucess - create and return reservation}
+
+
+
+Booking
+reservation/ticket 
+
+
+Main
+system.addshows()
+system.displayshows()
+system.getseats();
+system.bookseats(seats,paymentmethod)
 
 
 
 
+
+airline management- 
+requirements
+search flight by src,destination and date.
+get flight details.
+complete booking for x seats.
+choose additional paramters like baggage,food etc.
+cancel/reschedule booking.
+
+entities
+flight 
+seat
+booking
+ticket
+AirlineManagementSystem
+Main - flow: search flights by location and date, get available seats, choose seats, complete payment and booking.
+
+apis
+Get v1/flights/{flight_id} - {json details}
+Get 
+
+implementation
+searchservice
+public List<Flight> searchFlights(String source, String destination, LocalDate date) {
+        return flights.stream()
+                .filter(flight -> flight.getSource().equalsIgnoreCase(source)
+                        && flight.getDestination().equalsIgnoreCase(destination)
+                        && flight.getDepartureTime().toLocalDate().equals(date))
+                .collect(Collectors.toList());
+}
 

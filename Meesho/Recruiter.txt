@@ -1,0 +1,19 @@
+Sunny - 
+
+LLD machine coding round 2 hours.
+Java only - proudction ready code.
+Ex-: inventory management,stock broker, cab allocation.
+Concepts - Thread safety, multithreading, concurrency, locks.
+Clean code, handle edge cases.
+Expectation setting - with interviewer.
+
+System design round 90 minutes - 
+Crucial - Requirements gathering.
+Understand problem statement - not jumping onto solution.
+how you react to hints,
+justify your approach.
+
+both the Elimination rounds 
+based on feedback for these rounds - additional Design round - optional.
+
+Leadership round - projects and resume - techno cultural round.

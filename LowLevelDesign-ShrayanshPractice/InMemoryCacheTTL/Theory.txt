@@ -110,3 +110,9 @@ Tiny seam for tests (inject fake clock).
 Remove if you want absolute minimum.
 end note
 @enduml
+
+
+-----
+LRU
+
+

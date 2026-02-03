@@ -1,0 +1,824 @@
+# MS Excel Cell Dependency - Low Level Design
+
+## Problem Statement
+Design MS Excel with the feature: when we change the value of one cell,
+all dependent cells should automatically recalculate their values.
+
+Example:
+- Cell A1 = 5
+- Cell B1 = 10
+- Cell C1 = A1 + B1 (formula)  -> Value = 15
+- Cell D1 = C1 * 2 (formula)   -> Value = 30
+
+When A1 changes to 7:
+- C1 should recalculate to 17
+- D1 should recalculate to 34
+
+---
+
+## Why Composite Pattern Alone Doesn't Work
+
+### Composite Pattern Characteristics:
+- Designed for TREE structures (parent-child hierarchy)
+- Part-whole relationships
+- Single parent per child
+
+### Why it fails for Excel:
+1. Cell dependencies form a GRAPH, not a tree
+2. A cell can depend on MULTIPLE other cells (C1 = A1 + B1)
+3. Multiple cells can depend on the SAME cell (fan-out)
+4. Need to handle CIRCULAR dependencies
+5. Need CORRECT ORDER of evaluation (topological order)
+
+```
+    A1 ----+
+           |
+           v
+    B1 --> C1 --> D1
+           ^
+           |
+    E1 ----+
+
+This is a DAG (Directed Acyclic Graph), NOT a tree!
+```
+
+---
+
+## Correct Approach: Dependency Graph + Topological Sort
+
+### Key Concepts:
+
+1. **Dependency Graph**: Track which cells depend on which
+   - Forward edges: Cell A depends on Cell B (A -> B means A uses B)
+   - Reverse edges: Cell B is used by Cell A (for propagation)
+
+2. **Topological Sort**: Evaluate cells in correct order
+   - If C1 depends on A1 and B1, evaluate A1, B1 first, then C1
+   - Ensures all dependencies are resolved before evaluation
+
+3. **Cycle Detection**: Prevent circular dependencies
+   - A1 = B1 + 1, B1 = A1 + 1 (INVALID - circular)
+
+---
+
+## Class Design
+
+```
++------------------------------------------------------------------+
+|                        CLASS DIAGRAM                              |
++------------------------------------------------------------------+
+
++-------------------+       +-------------------+
+|      Sheet        |       |   FormulaParser   |
++-------------------+       +-------------------+
+| - cells: Map      |       | + parse(formula)  |
+| - graph: DepGraph |       | + extractRefs()   |
++-------------------+       +-------------------+
+| + getCell()       |               |
+| + setCell()       |               v
+| + setCellFormula()|       +-------------------+
++-------------------+       |    Expression     |
+        |                   +-------------------+
+        v                   | + evaluate(ctx)   |
++-------------------+       +-------------------+
+| DependencyGraph   |               ^
++-------------------+               |
+| - dependencies    |       +-------+-------+
+| - dependents      |       |       |       |
++-------------------+   Number  CellRef  BinaryOp
+| + addDependency() |
+| + removeDeps()    |
+| + getDependents() |
+| + topologicalSort()|
+| + hasCycle()      |
++-------------------+
+
++-------------------+
+|       Cell        |
++-------------------+
+| - id: String      |
+| - rawValue: String|
+| - computedValue   |
+| - formula: Expr   |
+| - isFormula: bool |
++-------------------+
+| + getValue()      |
+| + setValue()      |
+| + setFormula()    |
+| + recalculate()   |
++-------------------+
+```
+
+---
+
+## Implementation (Java)
+
+### 1. Cell Class
+
+```java
+public class Cell {
+    private String cellId;          // "A1", "B2", etc.
+    private String rawValue;        // Raw input (number or formula)
+    private double computedValue;   // Calculated numeric value
+    private Expression formula;     // Parsed formula expression
+    private boolean isFormula;
+
+    public Cell(String cellId) {
+        this.cellId = cellId;
+        this.computedValue = 0;
+        this.isFormula = false;
+    }
+
+    public String getCellId() {
+        return cellId;
+    }
+
+    public double getValue() {
+        return computedValue;
+    }
+
+    public void setValue(double value) {
+        this.rawValue = String.valueOf(value);
+        this.computedValue = value;
+        this.formula = null;
+        this.isFormula = false;
+    }
+
+    public void setFormula(String formulaStr, Expression parsedFormula) {
+        this.rawValue = formulaStr;
+        this.formula = parsedFormula;
+        this.isFormula = true;
+    }
+
+    public void recalculate(EvaluationContext context) {
+        if (isFormula && formula != null) {
+            this.computedValue = formula.evaluate(context);
+        }
+    }
+
+    public boolean isFormula() {
+        return isFormula;
+    }
+
+    public Expression getFormula() {
+        return formula;
+    }
+}
+```
+
+### 2. Expression Interface & Implementations
+
+```java
+// Base interface for all expressions
+public interface Expression {
+    double evaluate(EvaluationContext context);
+    Set<String> getCellReferences();  // Get all cell refs in this expression
+}
+
+// Numeric literal: 5, 10.5, etc.
+public class NumberExpression implements Expression {
+    private double value;
+
+    public NumberExpression(double value) {
+        this.value = value;
+    }
+
+    @Override
+    public double evaluate(EvaluationContext context) {
+        return value;
+    }
+
+    @Override
+    public Set<String> getCellReferences() {
+        return Collections.emptySet();
+    }
+}
+
+// Cell reference: A1, B2, etc.
+public class CellRefExpression implements Expression {
+    private String cellId;
+
+    public CellRefExpression(String cellId) {
+        this.cellId = cellId.toUpperCase();
+    }
+
+    @Override
+    public double evaluate(EvaluationContext context) {
+        return context.getCellValue(cellId);
+    }
+
+    @Override
+    public Set<String> getCellReferences() {
+        return Set.of(cellId);
+    }
+}
+
+// Binary operation: A1 + B1, C1 * 2, etc.
+public class BinaryExpression implements Expression {
+    private Expression left;
+    private Expression right;
+    private Operator operator;
+
+    public enum Operator {
+        ADD, SUBTRACT, MULTIPLY, DIVIDE
+    }
+
+    public BinaryExpression(Expression left, Operator op, Expression right) {
+        this.left = left;
+        this.operator = op;
+        this.right = right;
+    }
+
+    @Override
+    public double evaluate(EvaluationContext context) {
+        double leftVal = left.evaluate(context);
+        double rightVal = right.evaluate(context);
+
+        switch (operator) {
+            case ADD:      return leftVal + rightVal;
+            case SUBTRACT: return leftVal - rightVal;
+            case MULTIPLY: return leftVal * rightVal;
+            case DIVIDE:   return rightVal != 0 ? leftVal / rightVal : 0;
+            default:       return 0;
+        }
+    }
+
+    @Override
+    public Set<String> getCellReferences() {
+        Set<String> refs = new HashSet<>();
+        refs.addAll(left.getCellReferences());
+        refs.addAll(right.getCellReferences());
+        return refs;
+    }
+}
+
+// Evaluation context to get cell values
+public interface EvaluationContext {
+    double getCellValue(String cellId);
+}
+```
+
+### 3. Dependency Graph (THE KEY COMPONENT)
+
+```java
+public class DependencyGraph {
+    // Cell -> Set of cells it DEPENDS ON
+    // Example: C1 = A1 + B1 means dependencies.get("C1") = {A1, B1}
+    private Map<String, Set<String>> dependencies;
+
+    // Cell -> Set of cells that DEPEND ON it (reverse mapping)
+    // Example: dependents.get("A1") = {C1} means C1 uses A1
+    private Map<String, Set<String>> dependents;
+
+    public DependencyGraph() {
+        this.dependencies = new HashMap<>();
+        this.dependents = new HashMap<>();
+    }
+
+    /**
+     * Add dependency: cellId depends on dependsOn
+     * Example: addDependency("C1", "A1") means C1 uses A1
+     */
+    public void addDependency(String cellId, String dependsOn) {
+        dependencies.computeIfAbsent(cellId, k -> new HashSet<>()).add(dependsOn);
+        dependents.computeIfAbsent(dependsOn, k -> new HashSet<>()).add(cellId);
+    }
+
+    /**
+     * Remove all dependencies for a cell (when formula changes)
+     */
+    public void clearDependencies(String cellId) {
+        Set<String> oldDeps = dependencies.remove(cellId);
+        if (oldDeps != null) {
+            for (String dep : oldDeps) {
+                Set<String> depSet = dependents.get(dep);
+                if (depSet != null) {
+                    depSet.remove(cellId);
+                }
+            }
+        }
+    }
+
+    /**
+     * Get all cells that depend on the given cell (directly or indirectly)
+     * Returns them in TOPOLOGICAL ORDER for correct evaluation
+     */
+    public List<String> getAffectedCellsInOrder(String changedCell) {
+        // Step 1: Find all affected cells using BFS
+        Set<String> affected = new HashSet<>();
+        Queue<String> queue = new LinkedList<>();
+        queue.offer(changedCell);
+
+        while (!queue.isEmpty()) {
+            String current = queue.poll();
+            Set<String> deps = dependents.get(current);
+            if (deps != null) {
+                for (String dep : deps) {
+                    if (!affected.contains(dep)) {
+                        affected.add(dep);
+                        queue.offer(dep);
+                    }
+                }
+            }
+        }
+
+        // Step 2: Topological sort of affected cells
+        return topologicalSort(affected);
+    }
+
+    /**
+     * Topological sort using Kahn's algorithm
+     * Ensures cells are evaluated in correct order
+     */
+    private List<String> topologicalSort(Set<String> cells) {
+        // Calculate in-degree for affected cells only
+        Map<String, Integer> inDegree = new HashMap<>();
+        for (String cell : cells) {
+            inDegree.put(cell, 0);
+        }
+
+        // Count incoming edges from within the affected set
+        for (String cell : cells) {
+            Set<String> deps = dependencies.get(cell);
+            if (deps != null) {
+                for (String dep : deps) {
+                    if (cells.contains(dep)) {
+                        inDegree.put(cell, inDegree.get(cell) + 1);
+                    }
+                }
+            }
+        }
+
+        // Start with cells that have no dependencies within affected set
+        Queue<String> queue = new LinkedList<>();
+        for (String cell : cells) {
+            if (inDegree.get(cell) == 0) {
+                queue.offer(cell);
+            }
+        }
+
+        List<String> result = new ArrayList<>();
+        while (!queue.isEmpty()) {
+            String current = queue.poll();
+            result.add(current);
+
+            Set<String> deps = dependents.get(current);
+            if (deps != null) {
+                for (String dep : deps) {
+                    if (cells.contains(dep)) {
+                        inDegree.put(dep, inDegree.get(dep) - 1);
+                        if (inDegree.get(dep) == 0) {
+                            queue.offer(dep);
+                        }
+                    }
+                }
+            }
+        }
+
+        return result;
+    }
+
+    /**
+     * Detect if adding a dependency would create a cycle
+     * Uses DFS to check if there's a path from dependsOn back to cellId
+     */
+    public boolean wouldCreateCycle(String cellId, Set<String> newDependencies) {
+        // Check if any of the new dependencies can reach back to cellId
+        for (String dep : newDependencies) {
+            if (canReach(dep, cellId, new HashSet<>())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean canReach(String from, String to, Set<String> visited) {
+        if (from.equals(to)) {
+            return true;
+        }
+        if (visited.contains(from)) {
+            return false;
+        }
+        visited.add(from);
+
+        Set<String> deps = dependencies.get(from);
+        if (deps != null) {
+            for (String dep : deps) {
+                if (canReach(dep, to, visited)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+}
+```
+
+### 4. Formula Parser (Simplified)
+
+```java
+public class FormulaParser {
+
+    /**
+     * Parse a formula string into an Expression
+     * Supports: numbers, cell references, +, -, *, /
+     * Example: "A1 + B1 * 2"
+     */
+    public Expression parse(String formula) {
+        // Remove leading '=' if present
+        if (formula.startsWith("=")) {
+            formula = formula.substring(1);
+        }
+
+        return parseExpression(formula.trim());
+    }
+
+    private Expression parseExpression(String expr) {
+        // Simple recursive descent parser
+        // Handle + and - (lowest precedence)
+        int parenDepth = 0;
+        for (int i = expr.length() - 1; i >= 0; i--) {
+            char c = expr.charAt(i);
+            if (c == ')') parenDepth++;
+            if (c == '(') parenDepth--;
+
+            if (parenDepth == 0 && (c == '+' || c == '-')) {
+                Expression left = parseExpression(expr.substring(0, i).trim());
+                Expression right = parseTerm(expr.substring(i + 1).trim());
+                BinaryExpression.Operator op = c == '+' ?
+                    BinaryExpression.Operator.ADD :
+                    BinaryExpression.Operator.SUBTRACT;
+                return new BinaryExpression(left, op, right);
+            }
+        }
+        return parseTerm(expr);
+    }
+
+    private Expression parseTerm(String expr) {
+        // Handle * and / (higher precedence)
+        int parenDepth = 0;
+        for (int i = expr.length() - 1; i >= 0; i--) {
+            char c = expr.charAt(i);
+            if (c == ')') parenDepth++;
+            if (c == '(') parenDepth--;
+
+            if (parenDepth == 0 && (c == '*' || c == '/')) {
+                Expression left = parseTerm(expr.substring(0, i).trim());
+                Expression right = parseFactor(expr.substring(i + 1).trim());
+                BinaryExpression.Operator op = c == '*' ?
+                    BinaryExpression.Operator.MULTIPLY :
+                    BinaryExpression.Operator.DIVIDE;
+                return new BinaryExpression(left, op, right);
+            }
+        }
+        return parseFactor(expr);
+    }
+
+    private Expression parseFactor(String expr) {
+        expr = expr.trim();
+
+        // Handle parentheses
+        if (expr.startsWith("(") && expr.endsWith(")")) {
+            return parseExpression(expr.substring(1, expr.length() - 1));
+        }
+
+        // Try to parse as number
+        try {
+            double value = Double.parseDouble(expr);
+            return new NumberExpression(value);
+        } catch (NumberFormatException e) {
+            // Not a number, must be a cell reference
+            return new CellRefExpression(expr);
+        }
+    }
+
+    /**
+     * Extract all cell references from a formula
+     */
+    public Set<String> extractCellReferences(String formula) {
+        Set<String> refs = new HashSet<>();
+        // Simple regex to find cell references like A1, B2, AA10, etc.
+        Pattern pattern = Pattern.compile("[A-Za-z]+[0-9]+");
+        Matcher matcher = pattern.matcher(formula);
+        while (matcher.find()) {
+            refs.add(matcher.group().toUpperCase());
+        }
+        return refs;
+    }
+}
+```
+
+### 5. Sheet Class (Main Orchestrator)
+
+```java
+public class Sheet implements EvaluationContext {
+    private Map<String, Cell> cells;
+    private DependencyGraph dependencyGraph;
+    private FormulaParser parser;
+
+    public Sheet() {
+        this.cells = new HashMap<>();
+        this.dependencyGraph = new DependencyGraph();
+        this.parser = new FormulaParser();
+    }
+
+    /**
+     * Get or create a cell
+     */
+    public Cell getCell(String cellId) {
+        cellId = cellId.toUpperCase();
+        return cells.computeIfAbsent(cellId, Cell::new);
+    }
+
+    /**
+     * Set a numeric value in a cell
+     */
+    public void setCellValue(String cellId, double value) {
+        cellId = cellId.toUpperCase();
+        Cell cell = getCell(cellId);
+
+        // Clear old dependencies
+        dependencyGraph.clearDependencies(cellId);
+
+        // Set the value
+        cell.setValue(value);
+
+        // Propagate changes to dependent cells
+        propagateChanges(cellId);
+    }
+
+    /**
+     * Set a formula in a cell
+     * Example: setCellFormula("C1", "=A1+B1")
+     */
+    public void setCellFormula(String cellId, String formula)
+            throws CircularDependencyException {
+        cellId = cellId.toUpperCase();
+        Cell cell = getCell(cellId);
+
+        // Parse the formula
+        Expression expr = parser.parse(formula);
+        Set<String> refs = expr.getCellReferences();
+
+        // Check for circular dependency BEFORE applying
+        if (dependencyGraph.wouldCreateCycle(cellId, refs)) {
+            throw new CircularDependencyException(
+                "Circular dependency detected for cell " + cellId);
+        }
+
+        // Clear old dependencies
+        dependencyGraph.clearDependencies(cellId);
+
+        // Add new dependencies
+        for (String ref : refs) {
+            dependencyGraph.addDependency(cellId, ref);
+            // Ensure referenced cells exist
+            getCell(ref);
+        }
+
+        // Set the formula
+        cell.setFormula(formula, expr);
+
+        // Calculate initial value
+        cell.recalculate(this);
+
+        // No need to propagate here since we just set the formula
+        // But if other cells depend on this one, propagate
+        propagateChanges(cellId);
+    }
+
+    /**
+     * THE KEY METHOD: Propagate changes after a cell value changes
+     * Uses topological sort to ensure correct evaluation order
+     */
+    private void propagateChanges(String changedCellId) {
+        // Get all affected cells in topological order
+        List<String> affectedCells =
+            dependencyGraph.getAffectedCellsInOrder(changedCellId);
+
+        // Recalculate each affected cell in order
+        for (String cellId : affectedCells) {
+            Cell cell = cells.get(cellId);
+            if (cell != null && cell.isFormula()) {
+                cell.recalculate(this);
+            }
+        }
+    }
+
+    // EvaluationContext implementation
+    @Override
+    public double getCellValue(String cellId) {
+        Cell cell = cells.get(cellId.toUpperCase());
+        return cell != null ? cell.getValue() : 0;
+    }
+
+    /**
+     * Print sheet state (for debugging)
+     */
+    public void printSheet() {
+        System.out.println("=== Sheet State ===");
+        for (Map.Entry<String, Cell> entry : cells.entrySet()) {
+            Cell cell = entry.getValue();
+            System.out.printf("%s = %.2f%n", entry.getKey(), cell.getValue());
+        }
+        System.out.println("==================");
+    }
+}
+
+// Custom exception for circular dependencies
+public class CircularDependencyException extends Exception {
+    public CircularDependencyException(String message) {
+        super(message);
+    }
+}
+```
+
+### 6. Main - Demo Usage
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        Sheet sheet = new Sheet();
+
+        try {
+            // Set initial values
+            sheet.setCellValue("A1", 5);
+            sheet.setCellValue("B1", 10);
+
+            // Set formulas
+            sheet.setCellFormula("C1", "=A1+B1");      // C1 = 15
+            sheet.setCellFormula("D1", "=C1*2");       // D1 = 30
+            sheet.setCellFormula("E1", "=A1+D1");      // E1 = 35
+
+            System.out.println("Initial state:");
+            sheet.printSheet();
+            // Output:
+            // A1 = 5.00
+            // B1 = 10.00
+            // C1 = 15.00
+            // D1 = 30.00
+            // E1 = 35.00
+
+            // Change A1 - should cascade to C1, D1, E1
+            System.out.println("\nAfter changing A1 to 7:");
+            sheet.setCellValue("A1", 7);
+            sheet.printSheet();
+            // Output:
+            // A1 = 7.00
+            // B1 = 10.00
+            // C1 = 17.00  (7 + 10)
+            // D1 = 34.00  (17 * 2)
+            // E1 = 41.00  (7 + 34)
+
+            // Try circular dependency
+            System.out.println("\nTrying circular dependency (A1 = E1 + 1):");
+            sheet.setCellFormula("A1", "=E1+1");  // Should throw exception!
+
+        } catch (CircularDependencyException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
+```
+
+---
+
+## Flow Diagram: Cell Value Change Propagation
+
+```
+User changes A1 from 5 to 7
+         |
+         v
++-------------------+
+|  setCellValue()   |
+|  A1 = 7           |
++-------------------+
+         |
+         v
++-------------------+
+|  propagateChanges |
+|  (A1)             |
++-------------------+
+         |
+         v
++-----------------------------------+
+|  dependencyGraph                  |
+|  .getAffectedCellsInOrder("A1")   |
++-----------------------------------+
+         |
+         |  Step 1: BFS to find all affected cells
+         |  A1 -> C1 -> D1
+         |  A1 -> E1
+         |  Affected = {C1, D1, E1}
+         |
+         |  Step 2: Topological Sort
+         |  Result = [C1, E1, D1] or [C1, D1, E1]
+         |  (C1 must come before D1 since D1 depends on C1)
+         v
++-------------------+
+|  For each cell    |
+|  in topo order:   |
+|  cell.recalculate |
++-------------------+
+         |
+         |  1. C1.recalculate() -> A1(7) + B1(10) = 17
+         |  2. D1.recalculate() -> C1(17) * 2 = 34
+         |  3. E1.recalculate() -> A1(7) + D1(34) = 41
+         v
++-------------------+
+|  All dependents   |
+|  updated!         |
++-------------------+
+```
+
+---
+
+## Why Topological Sort is Essential
+
+### Without Topo Sort (Wrong Order):
+
+```
+If we evaluate E1 before D1:
+- E1 = A1 + D1 = 7 + 30 = 37  (WRONG! D1 still has old value)
+- D1 = C1 * 2 = 17 * 2 = 34
+- E1 is now stale!
+```
+
+### With Topo Sort (Correct Order):
+
+```
+Topo order ensures: C1 -> D1 -> E1
+- C1 = A1 + B1 = 7 + 10 = 17
+- D1 = C1 * 2 = 17 * 2 = 34
+- E1 = A1 + D1 = 7 + 34 = 41  (CORRECT!)
+```
+
+---
+
+## Interview Discussion Points
+
+### 1. Why not Observer Pattern alone?
+
+Observer pattern CAN work but:
+- Doesn't guarantee evaluation ORDER
+- If C1 notifies both D1 and E1, which evaluates first?
+- Need topo sort to determine correct order
+
+### 2. Time Complexity
+
+| Operation | Complexity |
+|-----------|------------|
+| Set cell value | O(V + E) where V = affected cells, E = dependencies |
+| Topological sort | O(V + E) |
+| Cycle detection | O(V + E) |
+
+### 3. Space Complexity
+
+- O(V + E) for dependency graph
+- O(V) for cells
+
+### 4. Handling Large Sheets
+
+- Lazy evaluation: Only recalculate when cell is READ
+- Dirty flag: Mark cells as dirty, batch recalculation
+- Incremental updates: Only traverse affected subgraph
+
+### 5. Thread Safety
+
+```java
+// For concurrent access:
+private final ReentrantReadWriteLock lock = new ReentrantReadWriteLock();
+
+public void setCellValue(String cellId, double value) {
+    lock.writeLock().lock();
+    try {
+        // ... existing logic
+    } finally {
+        lock.writeLock().unlock();
+    }
+}
+
+public double getCellValue(String cellId) {
+    lock.readLock().lock();
+    try {
+        return cells.get(cellId).getValue();
+    } finally {
+        lock.readLock().unlock();
+    }
+}
+```
+
+---
+
+## Summary
+
+| Aspect | Approach |
+|--------|----------|
+| Data Structure | Dependency Graph (adjacency list) |
+| Algorithm | Topological Sort (Kahn's algorithm) |
+| Cycle Detection | DFS-based path finding |
+| Expression Eval | Recursive descent parser + Composite pattern for expressions |
+| Propagation | BFS to find affected cells + Topo sort for order |
+
+The key insight: **Composite pattern works for the EXPRESSION TREE (A1 + B1 * 2),
+but DEPENDENCY GRAPH + TOPOLOGICAL SORT is needed for cell-to-cell dependencies.**

@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="ead9deb5-697f-40ee-8a60-194e43ffb7c9" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/../../MS/LLD/FileSystem/Readme.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../MS/LLD/FileSystem/src/FSNode.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../MS/LLD/FileSystem/src/FileSystem.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Meesho/LLDRepo/SP/src/SprintPlanner.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Meesho/LLDRepo/SP/src/enums/Status.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Meesho/LLDRepo/SP/src/enums/TaskType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Meesho/LLDRepo/SP/src/exceptions/StateChangeNotAllowed.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Meesho/LLDRepo/SP/src/model/Sprint.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Meesho/LLDRepo/SP/src/model/Task.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Tekion/TK/src/Cache.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Tekion/TK/src/CacheKey.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Tekion/TK/src/FrequencyBasedRanking.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Tekion/TK/src/RankingStrategy.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../Tekion/TK/src/RecommendationEngine.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AllonePS.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Amazon Bar Raiser" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AtlKarat.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ContentPopularity.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../CourtAllocation.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../CourtAllocation/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../CourtAllocation/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../CourtAllocation/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../CourtAllocation/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../CourtAllocation/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../CourtAllocation/CourtAllocation.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../CourtAllocation/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../CourtAllocation/src/CourtAllocation.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../CourtAllocation/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Design a system which ranks the interact.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../DocumentDB/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../DocumentDB/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../DocumentDB/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../DocumentDB/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../DocumentDB/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../DocumentDB/DocumentDB.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../DocumentDB/Readme.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../DocumentDB/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../DocumentDB/src/CollectionC.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../DocumentDB/src/CustomException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../DocumentDB/src/Database.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../DocumentDB/src/Document.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../DocumentDB/src/FieldFilter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../DocumentDB/src/Index.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../DocumentDB/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../DocumentDB/src/QueryEngine.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FileSystem/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FileSystem/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FileSystem/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FileSystem/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FileSystem/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FileSystem/FileSystem.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FileSystem/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FileSystem/src/CollectionC.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FileSystem/src/FileSystem.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FileSystem/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/RL.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Credit.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/CreditRateLimiter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/FixedWindowCounter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/LeakyBucketRateLimiter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/RateLimiter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/SlidingWindowLog.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/TokenBucketRateLimiter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Untitled-1.ini" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/er" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Sample/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Sample/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Sample/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Sample/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Sample/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Sample/Sample.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Sample/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Sample/src/CostSystem.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Sample/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Snake/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Snake/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Snake/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Snake/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Snake/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Snake/Snake.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Snake/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Snake/src/Cell.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Snake/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Snake/src/Readme.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Snake/src/Snake.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Snake/src/SnakeGame.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Snake/src/SnakeGameImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SplitWiseMera/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SplitWiseMera/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SplitWiseMera/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SplitWiseMera/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SplitWiseMera/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SplitWiseMera/Readme.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SplitWiseMera/SplitWiseMera.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SplitWiseMera/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SplitWiseMera/src/EqualSplit.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SplitWiseMera/src/Expense.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SplitWiseMera/src/ExpenseDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SplitWiseMera/src/ExpenseManagementSystem.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SplitWiseMera/src/ExpenseService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SplitWiseMera/src/InvalidExpenseException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SplitWiseMera/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SplitWiseMera/src/OweService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SplitWiseMera/src/SplitStrategy.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Untitled-1.dart" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Untitled-4.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VC/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VC/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VC/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VC/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VC/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VC/VC.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VC/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VC/src/Branch.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VC/src/Commit.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VC/src/File.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VC/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VC/src/Readme.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VC/src/Repository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VC/src/SimpleVersionControlSystem.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VC/src/StagingArea.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VC/src/VersionControlSystem.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VCS/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VCS/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VCS/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VCS/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VCS/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VCS/VCS.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VCS/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VCS/src/Branch.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VCS/src/Commit.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VCS/src/File.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VCS/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VCS/src/Readme.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VCS/src/Repository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VCS/src/VCS.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VotingSystem.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VotingSystem/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VotingSystem/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VotingSystem/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VotingSystem/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VotingSystem/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VotingSystem/VotingSystem.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VotingSystem/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VotingSystem/src/Ballot.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VotingSystem/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VotingSystem/src/Readme.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VotingSystem/src/VotingSystem.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../VotingSystemApproach2.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../content popularity" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../ds.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../n-aryTreeLCA.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../DS/PhonePe/Basic - neetcode.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../DS/PhonePe/DP.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../../DS/PhonePe/DP.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../DS/PhonePe/PPDS.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../../DS/PhonePe/PPDS.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../HL Design/Atl.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../LowLevelDesign-ShrayanshPractice/HashMapMera/HashMap.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../LowLevelDesign-ShrayanshPractice/HashMapMera/HashMap.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Oracle/Bookmyshow.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../Oracle/Bookmyshow.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Oracle/WhatsappChat.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../Oracle/WhatsappChat.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../SalesForce/LLD/BMSMera/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../SalesForce/LLD/BMSMera/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../SalesForce/LLD/BMSMera/logs/browserstack-plugin.log" beforeDir="false" afterPath="$PROJECT_DIR$/../../SalesForce/LLD/BMSMera/logs/browserstack-plugin.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../SalesForce/LLD/BMSMera/src/BookMyShow.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../SalesForce/LLD/BMSMera/src/BookMyShow.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../SalesForce/LLD/BMSMera/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../SalesForce/LLD/BMSMera/src/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../SalesForce/LLD/BMSMera/src/Ticket.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../SalesForce/LLD/BMSMera/src/Ticket.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../TDP architecture.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../TDP architecture.md" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Interface" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4
+}</component>
+  <component name="ProjectId" id="2yUfnLjwwn72EABSCT6BCDZNDAT" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Main.executor": "Run",
+    "Application.Unnamed.executor": "Debug",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "master",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/Users/akhiagrawal/Documents/def/interviewcodingpractise/src/main/java/com/conceptandcoding/Atlassian:RazorPay Prep/RL",
+    "settings.editor.selected.configurable": "preferences.pluginManager"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="Main" type="Application" factoryName="Application" nameIsGenerated="true">
+      <option name="ALTERNATIVE_JRE_PATH" value="1.8 (2)" />
+      <option name="MAIN_CLASS_NAME" value="Main" />
+      <module name="RL" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="ead9deb5-697f-40ee-8a60-194e43ffb7c9" name="Changes" comment="" />
+      <created>1749894240652</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1749894240652</updated>
+    </task>
+    <servers />
+  </component>
+</project>

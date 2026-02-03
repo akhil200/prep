@@ -1,0 +1,106 @@
+Design an insurance aggregator system (Policybazaar), with a catch that we will need to manage the inventory of the insurance as well, can not have an unlimited number of insurances and had other functional requirements such that the insurance company can take some time to approve and provide insurance.
+Discussions went around failures at making payments.
+
+This was an HLD round.
+
+----
+Task: Design a custom ad service
+Emphasis: Scalability and microservices architecture
+Note: Interviewer was supportive and helpful
+
+The interviewer asked me to design a dayparting system. He provided some written functional requirements and assumptions.
+
+Someone from the advertisement domain might know what a dayparting system is, but how was I supposed to know? I asked him questions about what dayparting is and its context. He responded, "Just read the question, and you will understand."
+
+I thought, okay, I have to make sense of this question on my own. Somehow, I managed to formulate an understanding and started asking clarifying questions. My understanding was incorrect, given that he wasn't providing any context. Then, he started asking business questions like, "How will a dayparting system make money?" and so on.
+
+Finally, after 30 minutes, he decided to explain the problem statement to me.
+
+I started designing. At one point, I was using DynamoDB. He asked me questions about DynamoDB, and I answered them correctly.
+Then, he asked what DynamoDB uses internally for indexes. I said Hashing and B-trees. I specifically remembered this from an AWS re:Invent video I had watched. He asked if I had heard of LSM trees and mockingly asked how long I had been using DynamoDB. He then decided to end the interview 30 minutes early.
+
+I felt so bad about myself for not knowing that DynamoDB used LSM trees (and about dayparting as well). However, after the interview, I checked again, and DynamoDB does use Hashing and B-trees for indexing.
+I checked his LinkedIn profile and discovered that he had once worked on a dayparting system and apparently assumed everyone was familiar with it.
+
+Again, no hate towards the interviewer. But please if you are an interviewer, be mindful that candidates may not share your specific domain expertise. Ambiguity is not same as providing no context.
+
+--
+
+The interviewer seemed friendly, but his expectations were unclear. He asked resume-based questions, HLD of a recent project, and a scenario-based architecture question. The question lacked clarity. When I sought clarification, he contradicted himself, seemingly making it up on the spot. Initially, he said the DB table had 2 rows, so I assumed each entry was in bytes. Then he said one column could be huge. The interview ended in 50 minutes.
+
+Question:- Design a cloud based file sync system(similar to DropBox)
+Deatil problem statement:- User can login from multiple devices. when user create a new file on local device, it should be synced to cloud and should be synced back to all other devices.
+
+Solution:- Discussed Functional/Non-functional requirements, Core entities, APIs. Started with a basic design with file upload/download capability. Later enhanced for the design to support large file, also if a new device is getting added in the user account, all files will be synced.
+For Syncing back file to device, I was using push based approach.
+Interviewer asked multiple questions, I was able to answer some of them, he seemed satiesfied.
+Time : 60 mins
+
+DB - 
+DynamoDB - Scalable,Fault tolerance, low latency.
+Indexing,Sharding.
+Schema - Table, indexes.
+Write heavy systems.
+
+SQL - structured schema,Consistent/ACID properties,Queries and joins.
+Schema - Table - datatype, field name, Primary key, foreign key.
+Normalisation.
+
+Cassandra
+elastic search
+graphdb
+mongodb
+blob storage
+timeseries DB
+
+
+Techniques 
+Sharding/Consistent hashing for scalability.
+Queues for write heavy patterns so as to streamline the load.
+Read replicas for read scalability. Master slave acrhitecture.
+
+Fault tolerance 
+avoid spof, handle failure gracefully, deploy in multiple az and do a health check periodically and autoscale the faulty instances.
+it will lead to high reliability and availabilty.
+retry on failures with idempotency.
+
+Consistency - 
+Strong consistency,eventual consistency.
+
+CAP theorem 
+
+latency - caching,pagination,lazy loading etc.
+
+caching - eviction logic,population logic, contents,and usage of those.
+Write through etc . strategies.
+Redis - inmemory,fast,sorted sets for leader board.
+distributed lock with redis.
+key value store/db.
+geohash for location indexes.
+
+Kafka - stream,queue. ??
+
+components - CDN,Ratelimiter,API gateway,
+standouts - bloom filter.
+
+FR/NFR - clarifying questions.
+Entities/APIs - good schema.
+Use case/functionality- Component diagram along with key components like client,lb,service,DB - schema - mention the reason behind the usage.
+Followup, deep dive - choice of technologies, optimisation - tradeoffs and be specific.
+
+Focus on failure scenarios.
+
+
+whatsapp
+fb/insta/twitter
+uber
+amazon/swiggy/inventory management/book my show/hotel booking 
+top k youtube videos/ amazon sales Ranking
+file sharing system/dropbox etc.
+web crawler 
+distributed cache/rate limiter 
+cloud scheduler/google docs etc.
+monitoring and logging system/url shortener/scalable notification system
+
+
+amazon,topk, filesharing.

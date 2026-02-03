@@ -1,0 +1,157 @@
+We were put in a room with 2 DSA problems:
+
+DFS-based problem.
+Sliding window problem with a small trick.
+I solved both, then discussed my approach with a Staff SWE (since all SSEs were busy). Recruiter confirmed later: Positive feedback 
+
+----
+Count sub-sequences having sum of their elements equal to K
+Input: arr[] = {5, 5, 1}, K = 6
+Output: 2
+Input: arr[] = {3, 2, 5, 1, 2, 4}, K = 5
+Output: 5 | Explaination [3,2], [5], [1,4],[2,1,2],[3,2]
+
+func(vector<int> arr,int index,int target,int& count){
+if(index>=n)return;
+if(index==n-1){
+    if(taget==0)
+        count++;
+    return;
+}
+func(arr,index+1,target-arr[index],count);
+func(arr,index+1,target,count);
+}
+int count =0;
+func(arr,0,target,count);
+return count;
+
+Design a data structure / class that supports the following operations in O (1) time.
+void insert(Object x): Inserts an item x to the data structure if not already present
+void remove(Object x): Removes an item x from the data structure if present
+boolean search(Object x): Searches an item x in the data structure
+Object getRandom(): Returns a random element from current set of elements
+
+map<object,index>
+arr[object]
+
+-----
+1 hour of DSA discussion.
+I was given below problem to solve with slight variation, instead of returning the length, I had to return the start and the end indices of the subarray.
+
+https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/description/
+
+I solved using sliding window pattern, but didn't work out as I received rejection email a day later.
+-------
+https://leetcode.com/problems/jump-game-ii/description/
+https://leetcode.com/problems/rotting-oranges/description/
+Interviewer started the discussion with brute force approach and then went on to discuss optimized soln.
+
+if(index==end)
+jump++;
+end=max(end,index+arr[index])
+
+return jump;
+
+-----
+I recently interviewed at Tekion for the SDE1 position. I’m a 2023 graduate, and I got this opportunity after reaching out to a friend who kindly shared my profile with the HR team, also applied on job portal. The position was for the Chennai location.
+
+Round 1 - DSA
+Q1 - Find Peak Element
+
+Q2 - Find Leaves of binary tree
+
+I was able to solve both the questions within 45 mins.
+
+-----------
+Solving Questions With Brainpower
+Largest Divisible Subset
+Result: Strong Hire
+
+
+---------
+1.https://leetcode.com/problems/minimum-equal-sum-of-two-arrays-after-replacing-zeros/description/
+
+
+sum1<sum2
+zeros1 zeros2
+
+zeros1> sum2+zeors2-sum1 => -1
+sum2+zeores2
+
+sum2+zeros2;
+
+max(sum1+zeroes1, sum2+zeroes2)
+
+2.https://leetcode.com/problems/minimum-cost-to-make-array-equal/description/
+
+-----
+PS/DS
+1.Minimum steps for knight to reach Destination
+follow up : print Paths
+
+Process vs Thread
+Context switching
+PCB(Process control Board)
+polymorphism with code
+
+------
+This round had 2 coding questions and 1 puzzle:
+
+Construct Binary Tree from Preorder and Inorder Traversals
+Largest Rectangle in Histogram
+Camel and Banana Puzzle
+
+------
+The first round included two DSA problems and one puzzle:
+
+Course Schedule (Topological sort)
+Search in a Sorted 2D Matrix (Binary search)
+Puzzle:
+
+You have 25 horses and need to determine the top 3 fastest horses. What's the minimum number of races required?
+
+✅ I completed the round in about 30–40 minutes, and the feedback was super positive.
+
+------
+Given a string A denoting a stream of lowercase alphabets. You have to make new string B.
+B is formed such that we have to find first non-repeating character each time a character is inserted to the stream and append it at the end to B.
+If no non-repeating character is found then append '#'.
+Input : abadbc
+Output : aabbdd
+Input : abcabc
+Output : aaabc#
+Input : aabb
+Output : a#b#
+
+You are given two integers m and n representing a 0-indexed m x n grid. You are also given two 2D integer arrays guards and walls where guards[i] = [rowi, coli] and walls[j] = [rowj, colj] represent the positions of the ith guard and jth wall respectively.
+A guard can see every cell in the four cardinal directions (north, east, south, or west) starting from their position unless obstructed by a wall or another guard. A cell is guarded if there is at least one guard that can see it.
+
+Return the number of unoccupied cells that are not guarded.
+
+Example 1:
+
+Input: m = 4, n = 6, guards = [[0,0],[1,1],[2,3]], walls = [[0,1],[2,2],[1,4]]
+Output: 7
+
+Explanation: The guarded and unguarded cells are shown in red and green respectively in the above diagram.
+There are a total of 7 unguarded cells, so we return 7.
+
+Example 2:
+
+Input: m = 3, n = 3, guards = [[1,1]], walls = [[0,1],[1,0],[2,1],[1,2]]
+Output: 4
+Explanation: The unguarded cells are shown in green in the above diagram.
+There are a total of
+
+----
+given an array of CPU tasks, each represented by letters A to Z, and a cooling time, n.
+Each cycle or interval allows the completion of one task. Tasks can be completed in any order, but there's a constraint:
+identical tasks must be separated by at least n intervals due to cooling time.
+Return the minimum number of intervals required to complete all tasks.
+Constraints:
+1 <= tasks.length <= 10^4
+tasks[i] is an uppercase English letter.
+0 <= n <= 100
+
+----
+variation of stock buy and sell

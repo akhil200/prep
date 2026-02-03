@@ -41,7 +41,6 @@ public class HashMap<K, V> implements Iterable<HashMap.Entry<K, V>> {
                 return oldValue;
             }
         }
-
         // Add new entry
         buckets[bucketIndex].add(new Entry<>(key, value));
         size++;

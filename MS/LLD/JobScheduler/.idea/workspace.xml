@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="7ca360a8-89f4-4991-bdc8-e491be67c4d5" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/../FileSystem/Readme.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../FileSystem/src/FSNode.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../FileSystem/src/FileSystem.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../../Meesho/LLDRepo/SP/src/SprintPlanner.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../../Meesho/LLDRepo/SP/src/enums/Status.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../../Meesho/LLDRepo/SP/src/enums/TaskType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../../Meesho/LLDRepo/SP/src/exceptions/StateChangeNotAllowed.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../../Meesho/LLDRepo/SP/src/model/Sprint.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../../Meesho/LLDRepo/SP/src/model/Task.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../../Tekion/TK/src/Cache.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../../Tekion/TK/src/CacheKey.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../../Tekion/TK/src/FrequencyBasedRanking.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../../Tekion/TK/src/RankingStrategy.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../../Tekion/TK/src/RecommendationEngine.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../../.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/AllonePS.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Amazon Bar Raiser" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/AtlKarat.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/ContentPopularity.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/CourtAllocation.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/CourtAllocation/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/CourtAllocation/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/CourtAllocation/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/CourtAllocation/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/CourtAllocation/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/CourtAllocation/CourtAllocation.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/CourtAllocation/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/CourtAllocation/src/CourtAllocation.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/CourtAllocation/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Design a system which ranks the interact.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/DocumentDB/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/DocumentDB/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/DocumentDB/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/DocumentDB/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/DocumentDB/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/DocumentDB/DocumentDB.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/DocumentDB/Readme.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/DocumentDB/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/DocumentDB/src/CollectionC.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/DocumentDB/src/CustomException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/DocumentDB/src/Database.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/DocumentDB/src/Document.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/DocumentDB/src/FieldFilter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/DocumentDB/src/Index.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/DocumentDB/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/DocumentDB/src/QueryEngine.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/FileSystem/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/FileSystem/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/FileSystem/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/FileSystem/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/FileSystem/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/FileSystem/FileSystem.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/FileSystem/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/FileSystem/src/CollectionC.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/FileSystem/src/FileSystem.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/FileSystem/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/RL/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/RL/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/RL/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/RL/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/RL/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/RL/RL.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/RL/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/RL/src/Credit.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/RL/src/CreditRateLimiter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/RL/src/FixedWindowCounter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/RL/src/LeakyBucketRateLimiter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/RL/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/RL/src/RateLimiter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/RL/src/SlidingWindowLog.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/RL/src/TokenBucketRateLimiter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/RL/src/Untitled-1.ini" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/RL/src/er" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Sample/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Sample/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Sample/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Sample/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Sample/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Sample/Sample.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Sample/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Sample/src/CostSystem.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Sample/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Snake/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Snake/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Snake/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Snake/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Snake/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Snake/Snake.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Snake/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Snake/src/Cell.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Snake/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Snake/src/Readme.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Snake/src/Snake.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Snake/src/SnakeGame.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Snake/src/SnakeGameImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/SplitWiseMera/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/SplitWiseMera/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/SplitWiseMera/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/SplitWiseMera/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/SplitWiseMera/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/SplitWiseMera/Readme.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/SplitWiseMera/SplitWiseMera.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/SplitWiseMera/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/SplitWiseMera/src/EqualSplit.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/SplitWiseMera/src/Expense.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/SplitWiseMera/src/ExpenseDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/SplitWiseMera/src/ExpenseManagementSystem.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/SplitWiseMera/src/ExpenseService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/SplitWiseMera/src/InvalidExpenseException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/SplitWiseMera/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/SplitWiseMera/src/OweService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/SplitWiseMera/src/SplitStrategy.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Untitled-1.dart" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/Untitled-4.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VC/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VC/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VC/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VC/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VC/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VC/VC.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VC/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VC/src/Branch.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VC/src/Commit.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VC/src/File.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VC/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VC/src/Readme.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VC/src/Repository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VC/src/SimpleVersionControlSystem.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VC/src/StagingArea.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VC/src/VersionControlSystem.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VCS/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VCS/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VCS/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VCS/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VCS/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VCS/VCS.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VCS/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VCS/src/Branch.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VCS/src/Commit.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VCS/src/File.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VCS/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VCS/src/Readme.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VCS/src/Repository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VCS/src/VCS.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VotingSystem.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VotingSystem/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VotingSystem/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VotingSystem/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VotingSystem/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VotingSystem/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VotingSystem/VotingSystem.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VotingSystem/logs/browserstack-plugin.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VotingSystem/src/Ballot.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VotingSystem/src/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VotingSystem/src/Readme.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VotingSystem/src/VotingSystem.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/VotingSystemApproach2.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/content popularity" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/ds.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Atlassian:RazorPay Prep/n-aryTreeLCA.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../DS/PhonePe/Basic - neetcode.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../DS/PhonePe/DP.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../../../DS/PhonePe/DP.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../DS/PhonePe/PPDS.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../../../DS/PhonePe/PPDS.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../HL Design/Atl.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../LowLevelDesign-ShrayanshPractice/HashMapMera/HashMap.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../LowLevelDesign-ShrayanshPractice/HashMapMera/HashMap.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Oracle/Bookmyshow.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../Oracle/Bookmyshow.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Oracle/WhatsappChat.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../Oracle/WhatsappChat.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../SalesForce/LLD/BMSMera/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../../SalesForce/LLD/BMSMera/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../SalesForce/LLD/BMSMera/logs/browserstack-plugin.log" beforeDir="false" afterPath="$PROJECT_DIR$/../../../SalesForce/LLD/BMSMera/logs/browserstack-plugin.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../SalesForce/LLD/BMSMera/src/BookMyShow.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../SalesForce/LLD/BMSMera/src/BookMyShow.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../SalesForce/LLD/BMSMera/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../SalesForce/LLD/BMSMera/src/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../SalesForce/LLD/BMSMera/src/Ticket.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../../SalesForce/LLD/BMSMera/src/Ticket.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../TDP architecture.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../TDP architecture.md" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../../.." />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 2
+}]]></component>
+  <component name="ProjectId" id="36mlGuytLFDT7ASVIsecbbGFThT" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.JobScheduler.executor": "Debug",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "master",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/Users/akhiagrawal/Documents/def/interviewcodingpractise/src/main/java/com/conceptandcoding/MS/LLD/JobScheduler",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "com.poratu.idea.plugins.tomcat.setting.TomcatServersConfigurable"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="JobScheduler" type="Application" factoryName="Application">
+      <module name="JobScheduler" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="7ca360a8-89f4-4991-bdc8-e491be67c4d5" name="Changes" comment="" />
+      <created>1765619535236</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1765619535236</updated>
+    </task>
+    <servers />
+  </component>
+</project>

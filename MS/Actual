@@ -1,0 +1,299 @@
+array of 0s and 1s
+queries - wether zeros in range l,r
+extension - second type of query - flip value at index.
+
+elevator system 
+
+
+
+HLD
+DESIGN AN applciato wihtc works offlien as welll
+lets say simple use case - emsi
+user must be be ble to perofrom opeation lije veiew/search/edit/
+delete while being offline as well.
+focus was on sync service and conflict resolution.
+
+application can work offline as well.
+simple use case -: ems - search, view edit and delete data.
+
+assumption - there are servers/db hadnling management system
+
+
+
+UI  client (JS code + local storage      )         -       SERVER - DB
+
+
+application can connect to servers when device comes online.
+
+
+
+
+
+
+
+
+
+based on the roles of the user, keep subset of data at client side.
+
+TABLE - EDIT 1 row.
+
+v1 = data/
+
+
+
+v100.
+
+
+
+
+
+
+separate module - sync module - sync offline and online copies of data.
+
+case1 - update notificatification not received when data was being updated.
+
+
+#1. identify the section which section - 
+#2. client will send the sections.
+
+
+
+
+challenge - which version to keep at central db for edit operations. 
+
+approach - mimic 
+
+AA round 
+Embolden – Hash Tag Highlighter
+Description
+
+Given a string inputStr and a set of sub-strings in tagList, wrap all such sub-strings in the input string with the HTML bold tag (<b> and </b>).
+If two bold tags overlap or are contiguous, then they should be merged.
+
+Examples
+Example 1
+
+Input
+
+inputStr = "I love to play football and basketball."
+tagList = ["football", "basketball"]
+
+
+Output
+
+"I love to play <b>football</b> and <b>basketball</b>."
+
+Example 2
+
+Input
+
+inputStr = "I enjoy reading books about science and history."
+tagList = ["books", "science", "history", "sports"]
+
+
+Output
+
+"I enjoy reading <b>books</b> about <b>science</b> and <b>history</b>."
+
+Example 3
+
+Input
+
+inputStr = "The quick brown fox jumps over the lazy dog. The fox was clever."
+tagList = ["quick", "fox", "lazy dog"]
+
+
+Output
+
+"The <b>quick</b> brown <b>fox</b> jumps over the <b>lazy dog</b>. 
+The <b>fox</b> was clever."
+
+Example 4 (Overlapping tags)
+
+Input
+
+inputStr = "I love to play football and basketball."
+tagList = ["play football", "football and"]
+
+
+Output
+
+"I love to <b>play football and</b> basketball."
+
+
+Explanation:
+The tags "play football" and "football and" overlap in the string, so they are merged into a single bold segment.
+
+Function Description
+// Wraps all occurrences of sub-strings in inputStr with HTML bold tag.
+String Embolden(String inputStr, String[] tagList)
+
+Key Requirements (Implicit)
+
+All occurrences of each tag must be bolded
+
+Overlapping or contiguous matches must be merged
+
+Tags can contain spaces
+
+Order of tags in tagList does not matter
+
+Output must contain valid HTML <b> tags
+
+#include <bits/stdc++.h>
+
+using namespace std;
+
+string ltrim(const string &);
+string rtrim(const string &);
+
+
+/*
+
+Example
+xample 1
+
+inputStr = "I love to play football and basketball."
+
+tagList = ["football", "basketball"]
+
+Output: "I love to play <b>football</b> and <b>basketball</b>."
+
+ 
+
+Example 2
+
+inputStr = "I enjoy reading books about science and history."
+
+tagList = ["books", "science", "history", "sports"]
+
+Output: "I enjoy reading <b>books</b> about <b>science</b> and <b>history</b>."
+
+ 
+
+Example 3
+
+inputStr = "The quick brown fox jumps over the lazy dog. The fox was clever."
+
+tagList = ["quick", "fox", "lazy dog"]
+
+Output: "The <b>quick</b> brown <b>fox</b> jumps over the <b>lazy dog</b>. The <b>fox</b> was clever."
+
+ 
+
+Example 4 (Overlapping tags):
+
+ 
+
+inputStr = "I love to play football and basketball."
+
+tagList = ["play football", "football and"]
+
+Output: "I love to <b>play football and</b> basketball."
+
+
+
+ * Complete the 'Embolden' function below.
+ *
+ * The function is expected to return a STRING.
+ * The function accepts following parameters:
+ *  1. STRING inputStr
+ *  2. STRING_ARRAY tagList
+ */
+
+bool comp(vector<int> a,vector<int> b){
+    return a[0]<b[0];
+}
+
+vector<vector<int>> mergeIntervals(vector<vector<int>> intervals){
+    vector<vector<int>> output;
+    sort(intervals.begin(),intervals.end(),comp);
+    output.push_back(intervals[0]);
+    for(int index=1;index<intervals.size();index++){
+        vector<int> prev=output[output.size()-1];
+        if(intervals[index][0]<prev[1]){
+            output.pop_back();
+            prev[1]=max(prev[1],intervals[index][1]);
+            output.push_back(prev);
+        }
+        else{
+            output.push_back(intervals[index]);
+        }
+    }
+    return output;
+}
+
+vector<int> getInterval(string inputStr,string s){
+    vector<int> output;
+    for(int index=0;index<inputStr.size()-s.size();index++){
+        if(inputStr.substr(index,s.size())==s && (inputStr[index+s.size()]==" " || inputStr[index+s.size()=="."]){
+            output.push_back(index);
+            output.push_back(index+s.size());
+        }
+    }
+    return output;
+}
+
+string Embolden(string inputStr, vector<string> tagList) {
+    vector<vector<int>> intervals;
+    for(int index=0;index<tagList.size();index++){
+        string s =tagList[index];
+        vector<int> interval = getInterval(inputStr,s);
+        intervals.push_back(interval);
+    }
+    intervals = mergeIntervals(intervals);
+    
+}
+
+
+int main()
+{
+    ofstream fout(getenv("OUTPUT_PATH"));
+
+    string inputStr;
+    getline(cin, inputStr);
+
+    string tagList_count_temp;
+    getline(cin, tagList_count_temp);
+
+    int tagList_count = stoi(ltrim(rtrim(tagList_count_temp)));
+
+    vector<string> tagList(tagList_count);
+
+    for (int i = 0; i < tagList_count; i++) {
+        string tagList_item;
+        getline(cin, tagList_item);
+
+        tagList[i] = tagList_item;
+    }
+
+    string result = Embolden(inputStr, tagList);
+
+    fout << result << "\n";
+
+    fout.close();
+
+    return 0;
+}
+
+string ltrim(const string &str) {
+    string s(str);
+
+    s.erase(
+        s.begin(),
+        find_if(s.begin(), s.end(), not1(ptr_fun<int, int>(isspace)))
+    );
+
+    return s;
+}
+
+string rtrim(const string &str) {
+    string s(str);
+
+    s.erase(
+        find_if(s.rbegin(), s.rend(), not1(ptr_fun<int, int>(isspace))).base(),
+        s.end()
+    );
+
+    return s;
+}

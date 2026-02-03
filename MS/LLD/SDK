@@ -1,0 +1,171 @@
+Design Database SDK supporting multiple databases and multiple kinds of authentication to connect to those databases. Basically, you need to create this client side SDK and the client should be able to use it to connect to their respective databases in their application.
+
+Standard followup like handling concurrency, handling different types of auth mechanisms, etc.
+
+different auth
+basic - user name and password - sql, jdbc etc.
+IAM - "IAM auth replaces static passwords with temporary tokens generated from cloud roles. The app never stores credentials - it asks the cloud 'who am I?' and gets a short-lived token to authenticate with the database."
+      cloud based like gcp,aws,azure.
+
+
+# Database SDK - LLD
+
+**Problem:** Design client-side SDK supporting multiple databases + multiple auth mechanisms.
+
+---
+
+## 1. Core Components
+
+```
+User → DatabaseSDK (Facade) → AuthStrategy + DBProvider → ConnectionPool → Database
+```
+
+| Component | Responsibility |
+|-----------|---------------|
+| `DatabaseSDK` | Entry point, factory for clients |
+| `AuthStrategy` | Authentication (Strategy Pattern) |
+| `DBProvider` | DB-specific connection/query logic |
+| `ConnectionPool` | Thread-safe connection reuse |
+| `DatabaseClient` | User-facing API |
+
+---
+
+## 2. Class Design
+
+### Auth Strategy (Strategy Pattern)
+```java
+interface AuthStrategy {
+    AuthCredentials authenticate(AuthRequest request);
+    void refreshCredentials();
+    boolean isExpired();
+}
+
+class BasicAuthStrategy implements AuthStrategy { }    // username/password
+class OAuth2AuthStrategy implements AuthStrategy { }   // token-based, auto-refresh
+class IAMAuthStrategy implements AuthStrategy { }      // AWS IAM
+class APIKeyAuthStrategy implements AuthStrategy { }   // API key
+```
+
+### DB Provider (Factory Pattern)
+```java
+interface DBProvider {
+    Connection connect(String url, AuthCredentials creds);
+    QueryResult execute(Connection conn, Query query);
+    void disconnect(Connection conn);
+}
+
+class MySQLProvider implements DBProvider { }
+class PostgreSQLProvider implements DBProvider { }
+class MongoDBProvider implements DBProvider { }
+```
+
+### Connection Pool (Thread-Safe)
+```java
+class ConnectionPool {
+    private BlockingQueue<Connection> available;      // thread-safe queue
+    private Set<Connection> inUse;                    // ConcurrentHashSet
+    private ReentrantLock createLock;                 // for creating new connections
+
+    Connection getConnection();      // blocks if pool empty, with timeout
+    void releaseConnection(conn);    // returns to pool
+}
+```
+
+### SDK Entry Point
+```java
+class DatabaseSDK {
+    public static DatabaseClient getClient(DatabaseConfig config) {
+        AuthStrategy auth = AuthFactory.create(config.authType, config.authParams);
+        DBProvider provider = ProviderFactory.get(config.dbType);
+        return new DatabaseClient(provider, auth, config.poolConfig);
+    }
+}
+```
+
+---
+
+## 3. Data Flow
+
+```
+1. User calls DatabaseSDK.getClient(config)
+2. SDK creates AuthStrategy based on config.authType
+3. SDK gets DBProvider based on config.dbType
+4. Returns DatabaseClient to user
+
+5. User calls client.connect()
+6. AuthStrategy.authenticate() → gets credentials (may call OAuth server)
+7. ConnectionPool initialized with min connections
+
+8. User calls client.executeQuery(sql)
+9. Pool.getConnection() → returns available or creates new
+10. Provider.execute(conn, query) → runs on DB
+11. Pool.releaseConnection() → returns to pool
+```
+
+---
+
+## 4. Concurrency Handling
+
+| Concern | Solution |
+|---------|----------|
+| Connection Pool access | `BlockingQueue` (thread-safe) |
+| Creating new connections | `ReentrantLock` to prevent over-creation |
+| OAuth token refresh | Double-checked locking + `volatile` |
+| Client cache | `ConcurrentHashMap.computeIfAbsent()` |
+
+```java
+// OAuth token refresh - avoids thundering herd
+public AuthCredentials authenticate() {
+    if (cachedCreds != null && !isExpired()) return cachedCreds;  // fast path
+
+    lock.lock();
+    try {
+        if (cachedCreds == null || isExpired()) {  // double-check
+            cachedCreds = fetchNewToken();
+        }
+        return cachedCreds;
+    } finally { lock.unlock(); }
+}
+```
+
+---
+
+## 5. Sample Usage
+
+```java
+// MySQL with basic auth
+DatabaseClient client = DatabaseSDK.getClient(
+    new Config(DatabaseType.MYSQL, AuthType.BASIC, "localhost", 3306)
+        .auth("user", "pass")
+        .poolSize(5, 20)
+);
+client.connect();
+QueryResult result = client.executeQuery("SELECT * FROM users WHERE id = ?", 123);
+
+// PostgreSQL with OAuth
+DatabaseClient pgClient = DatabaseSDK.getClient(
+    new Config(DatabaseType.POSTGRESQL, AuthType.OAUTH2, "db.example.com", 5432)
+        .oauth("clientId", "secret", "https://auth.example.com/token")
+);
+```
+
+---
+
+## 6. Extensibility (Open/Closed Principle)
+
+**Adding new DB:** Create `RedisProvider implements DBProvider` → register in factory
+**Adding new Auth:** Create `KerberosAuth implements AuthStrategy` → register in factory
+
+No changes to existing code.
+
+---
+
+## 7. Key Interview Points
+
+1. **Why Strategy for Auth?** - Swap auth without changing client code, testable independently
+2. **Why Connection Pooling?** - DB connections are expensive (TCP + auth), reuse = 10-100x faster
+3. **OAuth token expiry?** - Check before each request, thread-safe refresh with double-checked locking
+4. **Thread safety in pool?** - BlockingQueue + ReentrantLock + AtomicInteger for counts
+5. **Connection failures?** - Health check before returning, retry with exponential backoff
+
+

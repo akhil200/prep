@@ -1,0 +1,38 @@
+
+Use case - analytics for execution data based on following metrics.
+trends of pass rate and coverage over time and across  releases.
+top 5 longest running test cases
+top 5 failing test cases/failure reasons.
+flaky test cases.
+
+technical workflow
+
+meta data for test cases is already stored in datastore which had details like test caseid, name,status(pass,failed),execution time,coverage, corrid.
+
+daemon scan datastore table every 30 minutes and aggregates the data and puts in BQ.
+
+
+
+top 5 failing test cases
+
+  -- BQ Table: test_case_failure_stats
+  -- Schema: test_case_id, name, total_runs, failure_count, failure_rate, last_updated
+
+similar for top 5 longest running test cases.
+
+
+trends of pass rate and coverage
+scan ds every 1 day for new entries, aggregate pass rate and coverage and put in bq tables.
+  Each day's pass rate is a point-in-time snapshot. You never update yesterday's data - you just keep appending.
+
+  -- BQ Table: daily_pass_rate_trend
+  -- Schema: date, release_version, pass_rate, total_executions, created_at
+
+
+
+
+apis are exposed on top of BQ tables which help populating trends chart on ui.
+
+limitations of analytics trends on UI??
+
+later on BQ tables acted as a source of data for POWERBI dashboards.

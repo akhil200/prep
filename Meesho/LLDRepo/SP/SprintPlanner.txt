@@ -1,0 +1,16 @@
+Sprint planner
+
+Sprint can have 20 tasks,
+developer can have at max 2 inprogress tasks,
+state changes allowed - limited.
+
+Sprint - name,List<Task>,
+Task - name,type,status.
+
+code - validation,edge cases,functionality, modular, readable, interface/abstraction,extensibility,Solid.
+followup - caching, parallel, pagination
+design choices..
+testing, concurrency, exception handling.
+design pattern - 
+oop - 
+solid -

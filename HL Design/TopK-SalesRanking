@@ -1,0 +1,15 @@
+basic version
+https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/sales_rank/README.md
+
+good solution 
+https://www.hellointerview.com/learn/system-design/problem-breakdowns/top-k
+
+discussion
+https://www.hellointerview.com/community/questions/top-k-counts/cm4t0twp0004pvszmvb2qeg0u
+
+notes and drive.
+
+
+“For each fixed window (hour/day/month), we write aggregated counts to a time-partitioned store keyed by (window_id, item_id).
+A background job computes the Top-K for each window and stores just the Top-K list in Redis.
+We set TTLs on Redis keys and configure data retention on the underlying partitions, so as windows age out of our query horizon, they’re automatically dropped.”

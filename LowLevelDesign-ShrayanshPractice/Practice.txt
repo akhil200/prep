@@ -81,6 +81,8 @@ Composite,Adapter,Decorator
 Composition over inheritance
 Abstractionism
 
+
+
 In Memory DB - 
 key,value? ya list<objects>
 SQl or Nosql?
@@ -162,3 +164,69 @@ for (List<Object> chunk : chunks) {
 
 put(key,value)
 get(key,value)
+
+Design Pattern
+
+Strategy
+
+
+
+
+
+
+
+Facede 
+
+
+
+
+Auction system 
+
+
+Movie booking 
+
+
+
+Splitwise
+
+
+Elevator
+
+
+
+Message Queue
+
+
+HashMap 
+
+
+Cache
+
+
+Ride Sharing Service
+
+
+
+
+
+Food delivery service UML
+
+
+
+
+
+Download Manager 
+
+
+
+Word processor 
+
+
+
+
+Ranking System
+
+
+
+
+
