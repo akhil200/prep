@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(javac *.java)",
+      "Bash(timeout 5 java Main)"
+    ]
+  }
+}
